@@ -439,7 +439,7 @@ div.hero {
     width: 1000px;
     max-width: 95%;
     margin: auto;
-    height: 300px;
+    height: auto;
     border: none;
     cursor: pointer;
     color: #fff;
