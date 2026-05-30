@@ -133,10 +133,6 @@ div#page {
     box-sizing: border-box;
 }
 
-.topbar{
-    padding:25px 0 10px;
-}
-
 .topbar-inner{
     display:flex;
     justify-content:space-between;
@@ -149,27 +145,19 @@ div#page {
     display:flex;
     align-items:center;
     gap:14px;
+    color: #FFF;
 }
 
 .logo-icon{
     width:40px;
     height:40px;
-    border-radius:50%;
-    background:linear-gradient(135deg,#00a2ff,#005eff);
+    background-image: url(/assets/i/SORBITOL.png);
+    background-size: contain;
     display:flex;
     justify-content:center;
     align-items:center;
     font-size:18px;
     font-weight:bold;
-}
-
-.logo h1{
-    font-size:38px;
-    font-weight:300;
-}
-
-.logo h1 span{
-    font-weight:700;
 }
 
 .user-links{
