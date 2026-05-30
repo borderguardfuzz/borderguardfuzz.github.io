@@ -162,7 +162,7 @@ header{
 .logo img{
     width:48px;
     height:48px;
-    object-fit:contain;
+    background-size: contain;
 }
 
 /* SEARCH FORM */
@@ -206,6 +206,7 @@ header{
     border-radius:18px;
     background:linear-gradient(to bottom,#707070,#2f2f2f);
     box-shadow:0 0 20px rgba(0,0,0,0.45);
+    border-radius: 7px;
 }
 
 .menu a{
