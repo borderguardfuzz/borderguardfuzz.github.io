@@ -6,5 +6,4 @@
 # See: https://jekyllrb.com/docs/themes/#overriding-theme-defaults
 #
 layout: home
-robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
