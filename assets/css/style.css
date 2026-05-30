@@ -133,117 +133,128 @@ div#page {
     box-sizing: border-box;
 }
 
-/* HEADER */
 header{
-    width:1000px;
-    margin:auto;
-}
-
-/* TOP ROW */
-.header-top{
+    width:100%;
+    padding:20px;
     display:flex;
-    justify-content:space-between;
-    align-items:center;
-    margin-bottom:12px;
-    margin-top: 12px;
+    justify-content:center;
 }
 
-/* LOGO LINK */
+.header-inner{
+    width:100%;
+    max-width:1200px;
+    background:#5d5d5d;
+    border-radius:24px;
+    padding:18px 25px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
 .logo{
     display:flex;
     align-items:center;
-    gap:14px;
+    gap:12px;
     text-decoration:none;
-    color:white;
-    font-size:34px;
+    color:#fff;
+    font-size:22px;
     font-weight:bold;
+    flex-shrink:0;
 }
 
-/* LOGO IMAGE */
 .logo img{
-    width:48px;
-    height:48px;
-    background-size: contain;
+    width:42px;
+    height:42px;
+    object-fit:cover;
+    border-radius:12px;
 }
 
-/* SEARCH FORM */
+.right-side{
+    display:flex;
+    align-items:center;
+    gap:25px;
+    margin-left:auto;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:20px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:#fff;
+    font-size:15px;
+    transition:0.2s;
+}
+
+nav ul li a:hover{
+    opacity:0.7;
+}
+
 .search-form{
     display:flex;
     align-items:center;
-    gap:10px;
 }
 
 .search-form input{
-    width:280px;
+    width:220px;
     height:42px;
     border:none;
     outline:none;
-    border-radius:12px;
-    padding:0 16px;
-    background:#ececec;
-    font-size:15px;
+    border-radius:14px 0 0 14px;
+    padding:0 14px;
+    font-size:14px;
 }
 
 .search-form button{
     height:42px;
-    padding:0 18px;
     border:none;
-    border-radius:12px;
-    background:#4a4a4a;
-    color:white;
+    padding:0 18px;
+    background:#222;
+    color:#fff;
     cursor:pointer;
-    transition:0.2s;
+    border-radius:0 14px 14px 0;
+    font-size:14px;
 }
 
-.search-form button:hover{
-    background:#2e2e2e;
+.mobile-toggle{
+    display:none;
+    width:42px;
+    height:42px;
+    border:none;
+    background:#222;
+    color:#fff;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:20px;
 }
 
-/* MENU */
-.menu{
-    width:100%;
-    display:flex;
-    overflow:hidden;
-    border-radius:18px;
-    background:linear-gradient(to bottom,#707070,#2f2f2f);
-    box-shadow:0 0 20px rgba(0,0,0,0.45);
-    border-radius: 7px;
-}
+@media (max-width: 900px){
 
-.menu a{
-    flex:1;
-    text-align:center;
-    padding:22px 10px;
-    text-decoration:none;
-    color:white;
-    font-size:18px;
-    border-right:1px solid rgba(255,255,255,0.08);
-    transition:0.2s;
-}
-
-.menu a:last-child{
-    border-right:none;
-}
-
-.menu a:hover{
-    background:rgba(255,255,255,0.08);
-}
-
-/* RESPONSIVE */
-@media(max-width:1050px){
-
-    header{
-        width:calc(100% - 30px);
+    .header-inner{
+        flex-wrap:wrap;
     }
 
-}
+    .mobile-toggle{
+        display:block;
+        margin-left:auto;
+    }
 
-@media(max-width:760px){
-
-    .header-top{
+    .right-side{
+        width:100%;
+        display:none;
         flex-direction:column;
-        align-items:flex-start;
-        gap:18px;
+        align-items:stretch;
+        gap:20px;
+        padding-top:15px;
+    }
+
+    nav ul{
+        flex-direction:column;
+        gap:15px;
     }
 
     .search-form{
@@ -253,25 +264,4 @@ header{
     .search-form input{
         width:100%;
     }
-
-    .menu{
-        flex-wrap:wrap;
-    }
-
-    .menu a{
-        flex:1 1 50%;
-    }
-
-}
-
-@media(max-width:500px){
-
-    .logo{
-        font-size:26px;
-    }
-
-    .menu a{
-        flex:1 1 100%;
-    }
-
 }

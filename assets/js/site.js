@@ -31,3 +31,19 @@ $(document).ready(function () {
     });
 
 });
+
+$(document).ready(function(){
+
+    $(".mobile-toggle").click(function(){
+        $(".right-side").slideToggle(250);
+    });
+
+    $(window).resize(function(){
+
+        if($(window).width() > 900){
+            $(".right-side").removeAttr("style");
+        }
+
+    });
+
+});
