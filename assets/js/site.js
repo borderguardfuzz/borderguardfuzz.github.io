@@ -31,23 +31,3 @@ $(document).ready(function () {
     });
 
 });
-
-$(document).ready(function () {
-
-    $('.menu-toggle').click(function () {
-        $('.nav-wrapper').stop(true, true).slideToggle(300);
-        $(this).toggleClass('active');
-    });
-
-    $(window).resize(function () {
-
-        if ($(window).width() > 900) {
-            $('.nav-wrapper').show();
-        } else {
-            $('.nav-wrapper').hide();
-            $('.menu-toggle').removeClass('active');
-        }
-
-    });
-
-});
