@@ -15,6 +15,10 @@ body {
   background-attachment: fixed;
 }
 
+p, h1, h2 {
+    color:#FFF
+}
+
 .site-notice {
     position: relative;
     z-index: 40;
