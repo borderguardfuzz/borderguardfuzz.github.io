@@ -105,7 +105,7 @@ body {
     text-decoration: underline;
 }
 
-@media(max-width:1200px) {
+@media(max-width:1000px) {
 
 
     .site-notice-content {
@@ -323,7 +323,7 @@ border: 1px solid rgba(255, 255, 255, 0.3);
 
 /* MOBILE */
 
-@media(max-width:1200px) {
+@media(max-width:1000px) {
 
     .navbar {
         display: block;
@@ -402,7 +402,7 @@ border-right: 1px solid rgba(255, 255, 255, 0.3);
 border-bottom: 1px solid rgba(255, 255, 255, 0.3);
 }
 
-@media(max-width:1200px) {
+@media(max-width:1000px) {
 
     .logo-area {
         flex-direction: column;
@@ -484,7 +484,7 @@ div.hero {
     border-radius: 6px;
 }
 
-@media(max-width: 1200px) {
+@media(max-width: 1000px) {
 
     div.hero {
         flex-direction: column;
@@ -510,7 +510,7 @@ div.hero {
 }
 
 div#page {
-    width: 1200px;
+    width: 1000px;
     height: 600px;
     margin: auto;
 }
