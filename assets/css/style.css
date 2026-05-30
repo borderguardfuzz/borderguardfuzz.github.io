@@ -483,7 +483,7 @@ div.hero {
 
 .hero img {
     width: 350px;
-    height: 240px;
+    height: auto;
     object-fit: cover;
     border-radius: 6px;
 }
