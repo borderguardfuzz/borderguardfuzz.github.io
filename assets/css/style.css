@@ -127,8 +127,10 @@ div#page {
     display: block;
     position: relative;
     background-color: #000;
-    width: 100%;
+    width: 1000px;
     height: 100%;
+    margin: auto;
+    box-sizing: border-box;
 }
 
 .topbar{
