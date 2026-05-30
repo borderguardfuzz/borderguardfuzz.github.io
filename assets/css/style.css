@@ -225,8 +225,6 @@ body {
 background: rgba(255, 255, 255, 0.18);
 border-radius: 7px;
 box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-backdrop-filter: blur(3.6px);
--webkit-backdrop-filter: blur(3.6px);
 border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
@@ -382,8 +380,6 @@ border: 1px solid rgba(255, 255, 255, 0.3);
     border-bottom-left-radius: 7px;/* From https://css.glass */
 background: rgba(255, 255, 255, 0.18);
 box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-backdrop-filter: blur(3.6px);
--webkit-backdrop-filter: blur(3.6px);
 border-top: 1px solid rgba(255, 255, 255, 0.3);
 border-left: 1px solid rgba(255, 255, 255, 0.3);
 border-bottom: 1px solid rgba(255, 255, 255, 0.3);
@@ -400,8 +396,6 @@ background: rgba(255, 255, 255, 0.18);
 border-top-right-radius: 7px;
 border-bottom-right-radius: 7px;
 box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-backdrop-filter: blur(3.6px);
--webkit-backdrop-filter: blur(3.6px);
 border-top: 1px solid rgba(255, 255, 255, 0.3);
 border-right: 1px solid rgba(255, 255, 255, 0.3);
 border-bottom: 1px solid rgba(255, 255, 255, 0.3);
