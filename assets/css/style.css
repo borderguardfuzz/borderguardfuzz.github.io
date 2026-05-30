@@ -158,7 +158,7 @@ div#page {
 }
 
 /* LOGO */
-.logo {
+a.logo {
     display: flex;
     align-items: center;
     gap: 12px;
@@ -167,7 +167,7 @@ div#page {
     font-weight: bold;
 }
 
-.logo-circle {
+div.logo-img {
     width: 45px;
     height: 45px;
     background-image: url(/assets/i/SORBITOL.png);
