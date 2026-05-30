@@ -124,6 +124,10 @@ html, body {
     
 }
 
+.topbar {
+    margin-top: 15px;
+}
+
 div#page {
     display: block;
     position: relative;
