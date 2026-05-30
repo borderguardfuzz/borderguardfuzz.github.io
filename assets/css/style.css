@@ -134,145 +134,142 @@ div#page {
 }
 
 /* HEADER */
-.header-wrapper {
-    width: 100%;
-    display: flex;
-    justify-content: center;
-}
-
-.header {
-    width: 1000px;
-    background: linear-gradient(to bottom, #6d6d6d, #3f3f3f);
-    border-radius: 18px;
-    overflow: hidden;
-    box-shadow: 0 0 20px rgba(0,0,0,0.4);
+header{
+    width:1000px;
+    margin:auto;
 }
 
 /* TOP ROW */
-.header-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 25px;
-    background: rgba(0,0,0,0.15);
+.header-top{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
 }
 
-/* LOGO */
-a.logo {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    color: #fff;
-    font-size: 30px;
-    font-weight: bold;
+/* LOGO LINK */
+.logo{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    text-decoration:none;
+    color:white;
+    font-size:34px;
+    font-weight:bold;
 }
 
-div.logo-img {
-    width: 45px;
-    height: 45px;
-    background-image: url(/assets/i/SORBITOL.png);
-    background-size: contain;
+/* LOGO IMAGE */
+.logo img{
+    width:48px;
+    height:48px;
+    object-fit:contain;
 }
 
-/* SEARCH */
-.search-box {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+/* SEARCH FORM */
+.search-form{
+    display:flex;
+    align-items:center;
+    gap:10px;
 }
 
-.search-box input {
-    width: 250px;
-    height: 40px;
-    border: none;
-    outline: none;
-    border-radius: 10px;
-    padding: 0 15px;
-    font-size: 15px;
-    background: #ececec;
+.search-form input{
+    width:280px;
+    height:42px;
+    border:none;
+    outline:none;
+    border-radius:12px;
+    padding:0 16px;
+    background:#ececec;
+    font-size:15px;
 }
 
-.search-box button {
-    height: 40px;
-    padding: 0 18px;
-    border: none;
-    border-radius: 10px;
-    background: #2f2f2f;
-    color: white;
-    cursor: pointer;
-    transition: 0.2s;
+.search-form button{
+    height:42px;
+    padding:0 18px;
+    border:none;
+    border-radius:12px;
+    background:#4a4a4a;
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
 }
 
-.search-box button:hover {
-    background: #1f1f1f;
+.search-form button:hover{
+    background:#2e2e2e;
 }
 
 /* MENU */
-.menu {
-    display: flex;
-    justify-content: center;
-    background: linear-gradient(to bottom, #5b5b5b, #2f2f2f);
-    border-top: 1px solid rgba(255,255,255,0.08);
+.menu{
+    width:100%;
+    display:flex;
+    overflow:hidden;
+    border-radius:18px;
+    background:linear-gradient(to bottom,#707070,#2f2f2f);
+    box-shadow:0 0 20px rgba(0,0,0,0.45);
 }
 
-.menu a {
-    color: white;
-    text-decoration: none;
-    padding: 18px 35px;
-    font-size: 17px;
-    transition: 0.2s;
-    border-right: 1px solid rgba(255,255,255,0.08);
+.menu a{
+    flex:1;
+    text-align:center;
+    padding:22px 10px;
+    text-decoration:none;
+    color:white;
+    font-size:18px;
+    border-right:1px solid rgba(255,255,255,0.08);
+    transition:0.2s;
 }
 
-.menu a:last-child {
-    border-right: none;
+.menu a:last-child{
+    border-right:none;
 }
 
-.menu a:hover {
-    background: rgba(255,255,255,0.08);
+.menu a:hover{
+    background:rgba(255,255,255,0.08);
 }
 
 /* RESPONSIVE */
-@media (max-width: 1100px) {
+@media(max-width:1050px){
 
-    .header {
-        width: calc(100% - 40px);
+    header{
+        width:calc(100% - 30px);
     }
 
-    .header-top {
-        flex-direction: column;
-        gap: 15px;
-    }
-
-    .menu {
-        flex-wrap: wrap;
-    }
-
-    .menu a {
-        flex: 1 1 50%;
-        text-align: center;
-    }
-
-    .search-box input {
-        width: 100%;
-    }
 }
 
-@media (max-width: 600px) {
+@media(max-width:760px){
 
-    .menu a {
-        flex: 1 1 100%;
+    .header-top{
+        flex-direction:column;
+        align-items:flex-start;
+        gap:18px;
     }
 
-    .logo {
-        font-size: 24px;
+    .search-form{
+        width:100%;
     }
 
-    .search-box {
-        width: 100%;
+    .search-form input{
+        width:100%;
     }
 
-    .search-box input {
-        width: 100%;
+    .menu{
+        flex-wrap:wrap;
     }
+
+    .menu a{
+        flex:1 1 50%;
+    }
+
+}
+
+@media(max-width:500px){
+
+    .logo{
+        font-size:26px;
+    }
+
+    .menu a{
+        flex:1 1 100%;
+    }
+
 }
