@@ -1,0 +1,7 @@
+---
+layout: post
+robots: noindex, nofollow, noimageindex, noarchive, nosnippet, notranslate, noai
+heroimage: https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/83ad379d-2875-4992-a002-639f8e59c049/00%2Bcopy.png
+---
+
+I am happy to announce the unofficial Hungarian translation for Labirhin's web comic: Mau Makan Apa?. Work begins soon.
