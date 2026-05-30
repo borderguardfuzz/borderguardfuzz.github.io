@@ -122,3 +122,7 @@ html, body {
     }
     
 }
+
+div#page {
+    background-color: #000;
+}
