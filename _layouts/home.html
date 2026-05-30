@@ -6,7 +6,7 @@ title: home
 
 <div class="hero">
          {% for post in site.posts limit: 1 %}
-        <img src="{{ page.heroimage }}" alt="">
+        <img src="{{ post.heroimage }}" alt="">
         
         <div class="hero-content">
             <h1>{{ post.title }}</h1>
