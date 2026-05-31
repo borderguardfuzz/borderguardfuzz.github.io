@@ -14,12 +14,13 @@ Hello. It's good to see you! My name is bacsMegyeiLakos... No it's not my reside
         <p>As of May 31st 2026 I am still waiting for a physical copy of GTA 4 / Episodes from Liberty City, COD WaW and COD 3.</p>
         <div class="imageList">
 			<div class="rounded">
-                <img class="rounded" src="/assets/images/gamez.jpg" title="Click to open" alt="" longdesc="My Xbox 360 game collection" index="2" view="/assets/images/gamez.jpg">
+                <img class="rounded" src="/assets/images/gamez.jpg" title="My Xbox 360 game collection" alt="" longdesc="Click to open" index="2" view="/assets/images/gamez.jpg">
                 <div class="tl"></div>
                 <div class="bl"></div>
                 <div class="tr"></div>
                 <div class="br"></div>
             </div>
 	    </div>
+        <p>Click on the image to increase its size.</p>
     </div>
 </div>
