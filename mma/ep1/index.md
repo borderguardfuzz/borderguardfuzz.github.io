@@ -42,6 +42,6 @@ robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 
 <img src="/mma/ep1/img/19.png" width="760px" alt="">
 
-<img src="/mma/ep1/img/20.jpg" width="760px" alt="">
+<img src="/mma/ep1/img/20.png" width="760px" alt="">
 
 <p>Készítette: <b>Bajra Gadha Panglima Balangga <a href="https://labirhin.art" target="_blank">Labirhin</a></b><br>Magyarra fordította: bacsMegyeiLakos</p>
