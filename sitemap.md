@@ -27,14 +27,6 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
     {% endunless %}
   {% endfor %}
 
-  {% for post in site.posts %}
-    <li>
-      <a href="{{ post.url | relative_url }}">
-        {{ post.title }}
-      </a>
-    </li>
-  {% endfor %}
-
   {% for collection in site.collections %}
     {% for doc in collection.docs %}
       <li>
