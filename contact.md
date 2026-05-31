@@ -4,17 +4,7 @@ title: Contact
 permalink: /contact/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
-
-<style>
-form {
-    display: block;
-}
-
-label {
-    margin-bottom: 10px;
-}
-</style>
-<form action="https://formspree.io/f/xbdbevpy" method="POST">
+<forms style="display: inline-grid;" action="https://formspree.io/f/xbdbevpy" method="POST">
   <label>
     <input type="email" placeholder="Email" name="email">
   </label>
