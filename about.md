@@ -24,6 +24,7 @@ Hello. It's good to see you! My name is bacsMegyeiLakos... No it's not my reside
         <p>Click on the image to increase its size.</p>
     </div>
 </div>
+</div>
 
 <div align="right" style="border: 1px solid #c0c0c0; margin-bottom: 20px;">
     <a href="https://www.uber.com/" target="_blank"><img src="/assets/adset/IMG_3444.jpg" width="228px" height alt=""><p style="color: #c0c0c0; padding-left: 50px; margin-top: 5px; margin-bottom: 5px;">advertisement</p></a>
