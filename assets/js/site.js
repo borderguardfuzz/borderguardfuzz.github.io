@@ -815,13 +815,6 @@ $.fn.embedVideoPlayer = function(videoData, thumbData, titleData) {
 };
 
 $(function() {
-
-	// terkep
-	$('#mapoverlay').click(function(e){
-		site.showMap();
-	});
-
-
 	// toolbar archivum dropdown select
 	$("div.cont div.content div.toolbar div.archive div.archiveList div.drop").click(function(){
 		$(this).toggleClass('on');
@@ -833,7 +826,7 @@ $(function() {
 			e.preventDefault();
 			if(IE)
 			{
-				$('#popupwrp .popup, .androidApp').hide(0,function(){
+				$('#popupwrp .popup').hide(0,function(){
 					$('#fader').fadeOut(function(){
 						$(this).remove();
 					})
@@ -842,25 +835,12 @@ $(function() {
 			}
 			else
 			{
-				$('#popupwrp .popup, .androidApp').fadeOut(function(){
+				$('#popupwrp .popup').fadeOut(function(){
 					$('#fader').fadeOut(function(){
 						$(this).remove();
 					})
 				});
 			}
-		});
-	});
-
-	// sajtoszoba login popup
-	$(".cont .content .pressBox a.login").each(function(){
-		$(this).click(function(e){
-			e.preventDefault();
-			$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function(){
-					if(IE)
-						$('#popupwrp .pressForm').show();
-					else
-						$('#popupwrp .pressForm').fadeIn();
-			});
 		});
 	});
 
@@ -903,10 +883,10 @@ $(function() {
 
 				$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function()
 				{
-						if(IE)
-							$('#popupwrp .imageBox').show();
-						else
-							$('#popupwrp .imageBox').fadeIn();
+					if(IE)
+						$('#popupwrp .imageBox').show();
+					else
+						$('#popupwrp .imageBox').fadeIn();
 				});
 			});
 		});
@@ -1016,10 +996,10 @@ $(function() {
 
 				$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function()
 				{
-						if(IE)
-							$('#popupwrp .videoBox').show();
-						else
-							$('#popupwrp .videoBox').fadeIn();
+					if(IE)
+						$('#popupwrp .videoBox').show();
+					else
+						$('#popupwrp .videoBox').fadeIn();
 				});
 			});
 		});
@@ -1074,12 +1054,9 @@ $(function() {
 			}
 		});
 	}
-
 });
 
-
 function scroller() {
-
 	// scrollozhato tartalmak
 	var scroll = $('#news-scroll, #apps-scroll');
 
@@ -1119,26 +1096,16 @@ function scroller() {
 			$('.indicator ul li:eq('+page+')', el).addClass('sel').siblings().removeClass('sel');
 		}
 
-
 		// lap poziciok meghatarozasa
 		$('ul.items li', el).each(function(j){
-
 			if(j % itemPerPage == 0 &&  j > 0) {
-
 				if ($(this).nextAll().length >= itemPerPage){
-
 					pagePositions[k] = elWidth * k * itemPerPage;
-
 				} else {
-
 					pagePositions[k] = elWidth *  ((k-1) * itemPerPage + $(this).nextAll().length+1);
-
 				}
 				k++;
-
 			}
-
-
 		});
 
 		// ha dupla magas
@@ -1149,7 +1116,6 @@ function scroller() {
 			// levagjuk a pagePositions "maradekat"
 			pagePositions = pagePositions.slice(0, Math.ceil($('ul.items li', el).length/2));
 		}
-
 
 		// lapszamok
 		if (pagePositions.length>1){
@@ -1171,7 +1137,6 @@ function scroller() {
 			});
 			pagerwidth+=$(this).outerWidth();
 		});
-
 
 		// lapozo kozeprerendezes
 		$('div.indicator ul', el).css({
@@ -1197,21 +1162,18 @@ function scroller() {
 				currentPage++;
 				gotoPage(currentPage);
 			}
-
 		});
 	});
-
 }
-
 
 function setCookie(c_name,value,expiredays,path,domain) {
 	expiredays = parseInt(expiredays);
 	var exdate=new Date();
 	exdate.setDate(exdate.getDate()+expiredays);
 	document.cookie = c_name + "=" +escape(value)
-						+((expiredays==null) ? "" : ";expires="+exdate.toUTCString())
-						+";path="+(typeof(path)=="undefined" ? "/" : path)
-						+(typeof(domain) != 'undefined' ? ";domain="+domain : "");
+	+((expiredays==null) ? "" : ";expires="+exdate.toUTCString())
+	+";path="+(typeof(path)=="undefined" ? "/" : path)
+	+(typeof(domain) != 'undefined' ? ";domain="+domain : "");
 }
 
 function getCookie(c_name) {
@@ -1227,14 +1189,10 @@ function getCookie(c_name) {
 	return "";
 }
 
-
-
-
 // overlay handling
 Overlay = new function() {
 
 	var _tmp = null;
-
 
 	// overlay main elements
 	var _overlayTpl = '<div class="overlay"><div class="cover"></div></div>';
