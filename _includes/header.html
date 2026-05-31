@@ -1,35 +1,62 @@
-<header class="main-header">
-            <div class="container">
-                <div class="logo-area">
-                    <a href="/" class="logo">
-                        <span>bacsMegyeiLakos</span>
-                    </a>
-                    <div class="top-right">
-                        <form class="search-form" action="/search" method="post">
-                        <input type="text" placeholder="Enter a search term...">
-                        <button type="submit">
-                            <i class="fa-solid fa-magnifying-glass"></i>
-                        </button>
-                    </form>
-                    </div>
-                </div>
-                <nav class="navbar">
-                    <div style="display: flex;">
-                        <h2 class="menuTitle">Menu</h2>
-                        <button class="menu-toggle">
-                                <span></span>
-                                <span></span>
-                                <span></span>
-                        </button>
-                    </div>
-                    <ul class="menu">
-                        <li><a href="/">Home</a></li>
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/contact">Contact</a></li>
-                        <li><a href="/newswire">Newswire</a></li>
-                        <li><a href="/support">Support & Help</a></li>
-                        <li><a href="/mma"><img src="https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/4fe44e09-e639-4cb3-b4cf-63efbfb5ea44/KEYCHAIN_TIPOGRAFI_MMA2+copy.png" width="150px" alt=""> Hungarian translation</a></li>
+<!-- head -->
+            <div class="head">
+                <strong><a href="/"><span>bacsMegyeiLakos</span></a></strong>
+                <div class="smallmenu">
+                    <ul>
+                        <li class="active"><a href="/"><b>Home</b></a></li>
+                        <li><a href="about/"><b>About</b></a></li>
+                        <li><a href="contact/"><b>Contact</b></a></li>
+                        <li><a href="newswire/"><b>Newswire</b></a></li>
+                        <li><a href="help/"><b>Help and Support</b></a></li>
+                        <li class="lang"><a href="javascript: ;"><b>HU</b></a></li>
+                        <li class="accessibility"><a href="javascript: ;" class="accessibility" title="Partially sighted"><b>High-contrast mode</b></a></li>
                     </ul>
-                </nav>
+                </div>
+                <div class="loggedin-topbox hidden">
+                    <strong><span class="nar"></span><span class="lock"></span>Logged in</strong>
+                    <ul>
+                        <li><a href="#">Profile</a></li>
+                        <li><a href="#">User details</a></li>
+                        <li><a href="#">Log off</a></li>
+                    </ul>
+                </div>
+                <div class="search">
+                    <form id="head_search_form" action="/search" method="get">
+                        <fieldset>
+                            <div class="field keyword"><input type="text" id="q" name="q" class="autocomplete" value="" placeholder="Enter a search term..."/></div>
+                            <div class="field submit"><input type="submit" value="Enter search term..."/></div>
+                        </fieldset>
+                    </form>
+                    <div class="results" id="search_result"></div>
+                </div>
+                <div class="menu">
+                    <ul>
+                        <li>
+                            <a href="mma/"><b><img style="display: inline;" src="https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/a1971be2-fda4-41fe-ada5-fdc52fe79125/KEYCHAIN_TIPOGRAFI_MMA2+copy.png?" width="150px" alt=""> Hungarian translation</b></a>
+                            <div class="submenu">
+                                    <img src="https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/f255c312-e23d-4f95-a6da-1366ac70a79b/xenobot2.png" width="200px" style="position: absolute; top: 135px; left: 10px;" alt="">
+                                <div class="menuitems">
+                                    <ul>
+                                        <li><a href="mma/"><b>Episode selector</b></a></li>
+                                        <li><a href="mma/ep1/"><b>Episode 1</b></a></li>
+                                    </ul>
+                                </div>
+                                <div class="additional">
+                                    <div class="promo">
+                                        <a href="https://labirhin.art" target="_blank">
+                                            <span class="text">
+                                                <big class="title">Check out Labirhin's website</big>
+                                                Read the English version, watch the animated series and many more!
+                                            </span>
+                                            <span class="img"><img src="https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/1ddb5b48-e0be-430d-8db3-bac80f0d08c5/xenobot+everything.png" alt="" width="144" height="81"/><span></span></span>
+                                        </a>
+                                    </div>
+                                </div>
+                                <div class="bg"></div>
+                                <div class="submenu-end"></div>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
             </div>
-        </header>
+            <!-- /head -->
