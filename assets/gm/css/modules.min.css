@@ -5,11 +5,11 @@
 }
 
 .gm-bulletin.blue li {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/bullet-blue.png) 1px 5px no-repeat !important
+    background: url(/assets/gm/i/bullet-blue.png) 1px 5px no-repeat !important
 }
 
 .gm-bulletin.orange li {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/bullet-orange.png) 1px 5px no-repeat !important
+    background: url(/assets/gm/i/bullet-orange.png) 1px 5px no-repeat !important
 }
 
 .gm-link-list {
@@ -22,11 +22,11 @@
     margin: 4px 0 0;
     padding: 0 0 0 20px;
     font-weight: bold;
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/link-list-narrows.png) 0px -32px no-repeat !important
+    background: url(/assets/gm/i/link-list-narrows.png) 0px -32px no-repeat !important
 }
 
 .gm-link-list li.black {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/link-list-narrows.png) -33px 1px no-repeat !important
+    background: url(/assets/gm/i/link-list-narrows.png) -33px 1px no-repeat !important
 }
 
 .gm-link-list li.black a {
@@ -34,7 +34,7 @@
 }
 
 .gm-link-list li.orange {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/link-list-narrows.png) -16px -16px no-repeat !important
+    background: url(/assets/gm/i/link-list-narrows.png) -16px -16px no-repeat !important
 }
 
 .gm-link-list li.orange a {
