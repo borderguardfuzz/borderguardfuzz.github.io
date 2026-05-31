@@ -6,10 +6,12 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 ---
 <forms style="display: inline-grid;" action="https://formspree.io/f/xbdbevpy" method="POST">
   <label>
-    <input type="email" placeholder="Email" name="email">
+    Your email:
+    <input type="email" name="email">
   </label>
   <label>
-    <textarea placeholder="Message" name="message"></textarea>
+    Your message:
+    <textarea name="message"></textarea>
   </label>
   <!-- your other form fields go here -->
   <button type="submit">Send</button>
