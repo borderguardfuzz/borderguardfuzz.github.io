@@ -684,8 +684,6 @@ var site = function() {
 			site.IE6fix();
 			site.IE7fix();
 
-			site.devicegallery();
-
 			// overlay handling
 			Overlay.initialize();
 			// /overlay handling
