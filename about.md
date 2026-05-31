@@ -11,7 +11,7 @@ Hello. It's good to see you! My name is bacsMegyeiLakos... No it's not my reside
 <div class="openable">
     <p><a class="opener" href="#"><strong>My Xbox 360 game collection</strong></a></p>
     <div class="inner">
-        <p></p>
-        <p></p>
+        <p>As of May 31st 2026 I am still waiting for a physical copy of GTA 4 / Episodes from Liberty City, COD WaW and COD 3.</p>
+        <p><img src="/assets/images/gamez.jpg" width="200px"></p>
     </div>
 </div>
