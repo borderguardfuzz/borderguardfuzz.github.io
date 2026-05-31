@@ -1556,3 +1556,162 @@ $(document).ready(function () {
     });
 
 });
+
+$(document).ready(function() {
+
+/* floating form */
+	if (dl.f.length) {
+		dl.s = $(window).scrollTop(); // prev to decide up or down
+		dl.S = $(window).scrollTop();
+		dl.H = $(window).height();
+		dl.t0 = dl.f.offset().top;
+		dl.t = -1;
+		dl.f.data('s', dl.s);
+		dl.timer = null;
+	}
+
+	dlscroll = function() {
+		dl.S = $(window).scrollTop();
+		dl.H = $(window).height();
+		if (dl.f.height() < dl.H) {
+			dl.t = dl.S - dl.t0;
+		} else {
+			if (dl.S > dl.s) { // scroll down
+				if (dl.t + dl.f.height() + dl.t0 < dl.H + dl.S) {
+					dl.t = dl.H + dl.S - dl.f.height() - dl.t0 ;
+				}
+			} else { // scroll up
+				if (dl.t + dl.t0 > dl.S) {
+					dl.t = dl.S - dl.t0;
+				}
+			}
+		}
+		dl.t = Math.max(0, Math.min(dl.f.parent().innerHeight() - dl.f.height() - (dl.t0 - dl.f.parent().offset().top), dl.t));
+		dl.f.stop(true,false).animate({top: dl.t + 'px'}, 750);
+		dl.s = dl.S;
+	};
+
+	$(window).scroll(function() {
+		clearTimeout(dl.timer);
+		dl.timer = setTimeout(function() {dlscroll();}, 133);
+	});
+
+	$(window).scrollTo(0);
+
+	/* /floating form */
+
+	setupUI();
+
+});
+// /ready
+
+function setupUI() {
+	$('input.compare').button({
+		icons: {
+			primary: 'icon-plusminus'
+		}
+	});
+	$('#search-form select:not([multiple]):not(.hidden)').each(function() {
+		$(this).parent().find('input:text').attr('readonly', 'readonly');
+		$(this).parent().find('input:text').attr('value', $(this).find('option:selected').text());
+		$(this).parent().find('span.optiontext').text($(this).find('option:selected').text());
+		$(this).change(function() {
+			$(this).parent().find('input:text').attr('value', $(this).find('option:selected').text());
+			$(this).parent().find('span.optiontext').text($(this).find('option:selected').text());
+		});
+	});
+	$('div#devlist div.left ul').each(function() {
+		$(this).buttonset('refresh');
+	});
+}
+
+function getSearchCount() {
+	$('#max-price').val($('#max-price').val().replace(/ /g, ''));
+	$('#min-price').val($('#min-price').val().replace(/ /g, ''));
+	var data = $("#search-form").serialize();		
+	$('#max-price, #min-price').trigger('change');
+	data += (data ? "&" : "") + "count=1";
+	$.get($phoneSearchPage, data, function(res) {
+		if (!isNaN(parseInt(res))) {
+			$("#search-form span.search-count").html('(' + res + ' találat)');
+		}
+	});
+}
+
+function ajaxSearch(data) {
+	$("#phone-grid").append('<div id="phonelist-loading"><div class="ovrly"></div><div class="logo-holder" id="logo-waiting"><img src="/i/logo_waiting.gif" alt="" /> Keresés</div></div>');
+	$("#logo-waiting").css('top', 200 + $(window).scrollTop());
+
+	if (typeof(data) == 'undefined' || !data) {
+		var data = $("#search-form").serialize();
+	}
+	data = data.replace(/^#/, '');
+	window.location.hash = data;
+	$("#search-form").deserialize(data);
+	$("#phone-grid").load($pageurl, data, function() {
+		setupUI();
+	});
+}
+
+$(function() {
+	
+	if (window.location.hash) {
+		ajaxSearch(window.location.hash);
+	}
+
+	var onDeviceComparisonLoad = function(){
+	};
+
+	$('div.left div.settings div.settings-box span.delete-settings').each(function() {
+		$(this).click(function(e) {
+			$('div#devlist div.left ul input').attr('checked', false);
+			$('div#devlist div.left ul').each(function() {
+				$(this).buttonset('refresh');
+			});
+			$('#min-price, #max-price, div.left select').val('');
+			ajaxSearch();
+		});
+	});
+
+	$('div.right ul.order-type li.all').each(function() {
+		$(this).click(function(e) {
+			e.preventDefault();
+			$('div.cont div#devlist input:checkbox').attr('checked', false);
+			$('#search-form').submit();
+		});
+	});
+
+	$("input:checkbox:not(.nojs), div.mobile-holder ul li, div.brands ul li").click(function() {
+		ajaxSearch();
+	});
+
+	$("#search-features input:checkbox").click(function() {
+		ajaxSearch();
+	});
+	$("#search-features select, #search-features input[type=text]").change(function() {
+		ajaxSearch();
+	});
+
+	$(function(){
+		$("input.compare:checkbox").live('click', function() {
+			if ($(this).get(0).checked) {
+				$("#device-comparison").load($deviceComparisonPage + "?action=add&id=" + $(this).attr("value"), onDeviceComparisonLoad);
+			} else {
+				$("#device-comparison").load($deviceComparisonPage + "?action=remove&id=" + $(this).attr("value"), onDeviceComparisonLoad);
+			}
+		});
+	})
+	$("a.remove-compare-device").live("click", function(e) {
+		e.preventDefault();
+		var id = $(this).attr("data-device_id"),
+			$checkbox = $("input.compare:checkbox[value="+id+"]");
+
+		if($checkbox.size() > 0){
+			$checkbox.get(0).checked = false;
+			$checkbox.button('refresh');
+		}
+
+		$("#device-comparison").load($(this).attr("href"), onDeviceComparisonLoad);
+		return false;
+	});
+});
