@@ -17,3 +17,5 @@ permalink: /mma/
 <h1>Válassz epizódot:</h1>
 
 <a href="mma/ep1/">Epizód 1: Deus Ex Machina</a>
+
+<a href="mma/ep2/">Epizód 2: Ez volt az utolsó hely ahol látták az apámat</a>
