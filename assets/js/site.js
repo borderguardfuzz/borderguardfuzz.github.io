@@ -421,7 +421,7 @@ var site = function() {
 							pos = pos - ((pos + sm.width() + 130) - 940);
 						}
 						sm.css({left: pos});
-//						sm.find('div.submenu-end').css({right: -10});
+						sm.find('div.submenu-end').css({right: -10});
 //						sm.addClass('col' + Math.floor(sm.width() / 188));
 					}
 
