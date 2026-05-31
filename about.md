@@ -2,17 +2,17 @@
 layout: page
 title: About
 permalink: /about/
+robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
-This is the base Jekyll theme. You can find out more info about customizing your Jekyll theme, as well as basic Jekyll usage documentation at [jekyllrb.com](https://jekyllrb.com/)
+Hello. It's good to see you! My name is bacsMegyeiLakos... No it's not my residental name, thanks for asking. I am a 19 year old Hungarian who works as a pastry chef as a second job, the first one is secret so shhh... In my freetime I do code, translate, sport and being with family. I speak three languages: Hungarian, English and Serbian. Thanks to my good language-learning skills I easily can learn new languages, but the same thing can't be said about my mathematical skills. I like collecting stuff; for example Xbox 360 games and rare coins. I like listening music from the 90s, 00s and 2010s. Just to mention a few artists: <b>David Guetta, George Michael, Pitbull, Major Lazer, The Black Eyed Peas and Robin Schulz</b> The <i>wolfacine</i> you see next to this writing is Sorbitol, a character created by Labirhin. The reason why I use it is because that character shares almost the same, burned-out lifestyle as me. Don't get me wrong, all my respect to Labirhin because he has very good skills of modeling, storywriting, making music and animation... But that topic doesn't belong here.
 
-You can find the source code for Minima at GitHub:
-[jekyll][jekyll-organization] /
-[minima](https://github.com/jekyll/minima)
+<img src="/assets/i/SORBITOL.png" width="200px" align="right" alt="">
 
-You can find the source code for Jekyll at GitHub:
-[jekyll][jekyll-organization] /
-[jekyll](https://github.com/jekyll/jekyll)
-
-
-[jekyll-organization]: https://github.com/jekyll
+<div class="openable">
+    <p><a class="opener" href="#"><strong>My Xbox 360 game collection</strong></a></p>
+    <div class="inner">
+        <p></p>
+        <p></p>
+    </div>
+</div>

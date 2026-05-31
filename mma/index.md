@@ -2,6 +2,8 @@
 layout: page
 title: Mau Makan Apa Hungarian translation
 robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+keywords: mma, mau makan apa, magyar, képregény, labirhin, fordítás
+permalink: /mma/
 ---
 
 <img src="https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/a1971be2-fda4-41fe-ada5-fdc52fe79125/KEYCHAIN_TIPOGRAFI_MMA2+copy.png" width="760px" alt="">
