@@ -321,9 +321,9 @@ div.cont div.mainPromoRotator.dark-theme ul.menuItems li.active {background: tra
 div.cont div.mainPromoRotator.light-theme ul.menuItems li.active {background: transparent url(/assets/i/bg_mainpromo-menuitems-light.png) no-repeat center 0; }
 
 div.cont div.mainPromoRotator div.herocontent .image {position: absolute; top: 33px;left: -190px; }
-div.cont div.mainPromoRotator div.herocontent {position: absolute; top: 33px;left: 219px; z-index: 696969;line-height: 30px;}
-div.cont div.mainPromoRotator div.herocontent h3.title {color: #fee703;font-weight: bold;font-size: 31px;}
-div.cont div.mainPromoRotator div.herocontent h3.subtitle {color: #009ee0;font-size: 20px;margin:8px 20px 0px 20px}
+div.cont div.mainPromoRotator div.herocontent {position: absolute; top: 33px;left: 219px; z-index: 696969;}
+div.cont div.mainPromoRotator div.herocontent h3.title {color: #fee703;font-weight: bold;font-size: 31px;line-height: 30px;}
+div.cont div.mainPromoRotator div.herocontent h3.subtitle {color: #009ee0;font-size: 20px;margin:8px 20px 0px 20px;line-height: 30px;}
 div.cont div.mainPromoRotator div.herocontent a.bttn {top: 210px; left: 20px; position: absolute;}
 /* /mainpromo */
 
