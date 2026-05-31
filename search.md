@@ -11,7 +11,6 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
             <div class="field keyword">
                 <input type="text" name="q" id="search-input" value="" title="Search" placeholder="Enter a search term..."/>
             </div>
-
             <div class="field submit">
                 <label>Search</label>
                 <input type="submit" value="Search"/>
@@ -33,10 +32,10 @@ document.addEventListener("DOMContentLoaded", function () {
         {% for page in site.pages %}
         {% unless page.search == false %}
         {
-            title: {{ page.title | jsonify }},
+            title: {{ page.title | default: "" | jsonify }},
             url: {{ page.url | relative_url | jsonify }},
-            content: {{ page.content | strip_html | normalize_whitespace | jsonify }},
-            description: {{ page.description | default: page.excerpt | strip_html | normalize_whitespace | jsonify }}
+            content: {{ page.content | default: "" | strip_html | normalize_whitespace | jsonify }},
+            description: {{ page.description | default: page.excerpt | default: "" | strip_html | normalize_whitespace | jsonify }}
         },
         {% endunless %}
         {% endfor %}
@@ -44,10 +43,10 @@ document.addEventListener("DOMContentLoaded", function () {
         {% for post in site.posts %}
         {% unless post.search == false %}
         {
-            title: {{ post.title | jsonify }},
+            title: {{ post.title | default: "" | jsonify }},
             url: {{ post.url | relative_url | jsonify }},
-            content: {{ post.content | strip_html | normalize_whitespace | jsonify }},
-            description: {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | jsonify }}
+            content: {{ post.content | default: "" | strip_html | normalize_whitespace | jsonify }},
+            description: {{ post.description | default: post.excerpt | default: "" | strip_html | normalize_whitespace | jsonify }}
         },
         {% endunless %}
         {% endfor %}
@@ -55,34 +54,49 @@ document.addEventListener("DOMContentLoaded", function () {
     ];
 
     const params = new URLSearchParams(window.location.search);
-    const query = params.get("q");
-
-    const searchInput = document.querySelector('input[name="q"]');
-    const results = document.querySelector(".results");
-
-    if (!query || !results) {
-        return;
-    }
-
-    if (searchInput) {
-        searchInput.value = query;
-    }
+    const query = params.get("q") || "";
 
     const keyword = query.toLowerCase();
 
-    const matches = searchableContent.filter(item => {
+    const allSearchInputs = document.querySelectorAll('input[name="q"]');
 
-    const title = (item.title || "").toLowerCase();
-    const content = (item.content || "").toLowerCase();
+    allSearchInputs.forEach(input => {
+        input.value = query;
+    });
 
-    return (
-        title.includes(keyword) ||
-        content.includes(keyword)
-    );
+    const results = document.querySelector(".results");
 
-});
+    if (!results) {
+        return;
+    }
 
     let html = '<h5 class="roundedleft">Matches found:</h5>';
+
+    if (keyword.length < 1) {
+
+        html += `
+            <div class="item rounded">
+                <h6>Search the website</h6>
+                <p>Enter a search term above.</p>
+            </div>
+        `;
+
+        results.innerHTML = html;
+        return;
+
+    }
+
+    const matches = searchableContent.filter(item => {
+
+        const title = (item.title || "").toLowerCase();
+        const content = (item.content || "").toLowerCase();
+
+        return (
+            title.includes(keyword) ||
+            content.includes(keyword)
+        );
+
+    });
 
     if (matches.length > 0) {
 
@@ -109,6 +123,7 @@ document.addEventListener("DOMContentLoaded", function () {
                     </p>
                 </div>
             `;
+
         });
 
     } else {
