@@ -188,68 +188,6 @@ var site = function() {
 		},
 		// /showImage
 
-		// android app popup
-		showAndroidApp: function(id){
-
-			$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function(){
-
-				if (IE){
-					$('.androidApp:eq('+id+')').fadeIn();
-				} else {
-					$('.androidApp:eq('+id+')').show();
-				}
-			});
-
-		},
-		// /android app popup
-
-		// showMap
-		showMap: function(title, desc, lat, lng) {
-			$('#fader').remove();
-			$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function() {
-				/*
-				if(IE)
-					$('div#popupwrp div.imageBox').show(0,site.showMapG(title, desc, lat, lng));
-				else
-					$('div#popupwrp div.imageBox').fadeIn(300,site.showMapG(title, desc, lat, lng));
-				*/
-				$('div#popupwrp div.imageBox').show(0);
-				site.showMapG(title, desc, lat, lng);
-			});
-			$('div#popupwrp div.imageBox').addClass('nonav');
-		},
-
-		showMapG: function(title, desc, lat, lng){
-			if (!title) title = 'Telenor Magyarország Zrt.';
-			if (!desc) desc = 'Törökbálint, Pannon út 1.';
-			if (!lat) lat = 47.43037;
-			if (!lng) lng = 18.93657;
-
-			var imbox = $('#popupwrp .imageBox');
-			$('span.title', imbox).html(title);
-			$('span.description', imbox).html(desc);
-			$('span.counter', imbox).empty();
-
-			var latlng = new google.maps.LatLng(lat, lng);
-			var myOptions = {
-				zoom: 15,
-				center: latlng,
-				mapTypeId: ((lat == 47.43037) && (lng = 18.93657)) ? google.maps.MapTypeId.SATELLITE : google.maps.MapTypeId.ROADMAP
-			};
-			var map = new google.maps.Map($('#popupwrp div.image')[0], myOptions);
-				var marker = new google.maps.Marker({
-				position: new google.maps.LatLng(latlng.lat(), latlng.lng()),
-				map: map
-			});
-			var infowindow = new google.maps.InfoWindow({
-				content: '<b>' + title + '</b><br />' + desc
-			});
-			google.maps.event.addListener(marker, 'click', function() {
-				infowindow.open(map,marker);
-			});
-		},
-		// /showMap
-
 		// IE fixes
 		IEfix: function() {
 			if (IE) {
@@ -288,17 +226,7 @@ var site = function() {
 			}
 		},
 		// /IE fixes
-
-		/*setTabsheet: function(ts, obj) {
-			var tabsheet = $(obj).hasClass('tabsheet') ? $(obj).eq(0) : $('body .tabsheet').eq(0);
-			var ts0 = tabsheet.attr('class').split('ts')[1];
-			ts0 = (ts0) ? ts0.substr(0,1) : '';
-			var ts1 = String(ts);
-			ts1 = (ts1) ? ts1.substr(0,1) : '';
-			tabsheet.removeClass('ts'+ts0);
-			tabsheet.addClass('ts'+ts1);
-			site.IEfix();
-		},*/
+		
 		pngFix: function(el){
 			el.each(function(){
 				if ($(this).is('img')){
@@ -492,9 +420,9 @@ var site = function() {
 //						} else if (pos + sm.width() + 130 > 940) {
 //							pos = pos - ((pos + sm.width() + 130) - 940);
 //						}
-//						sm.css({left: pos});
-//						sm.find('div.submenu-end').css({right: -10});
-//						sm.addClass('col' + Math.floor(sm.width() / 188));
+						sm.css({left: pos});
+						sm.find('div.submenu-end').css({right: -10});
+						sm.addClass('col' + Math.floor(sm.width() / 188));
 					}
 
 					$(this).mouseenter(function(e) {
