@@ -5,6 +5,7 @@ herosmallimage: https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc
 heroshorttitle: Mau Makan Apa Hungarian traslation
 herobgimage: https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/ac97a357-1d11-429d-a2ba-8e621c6c49a6/POSTER+THING.jpg
 herotheme: dark-theme
+title: Mau Makan Apa Hungarian translation
 ---
 
 I am happy to announce the unofficial Hungarian translation for Labirhin's web comic: Mau Makan Apa?. Work begins soon.
