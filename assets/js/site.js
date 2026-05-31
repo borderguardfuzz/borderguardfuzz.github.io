@@ -415,14 +415,14 @@ var site = function() {
 						if (Math.floor(sm.width() / 188) == 1) {
 							pos = pos - 10;
 						}
-//						if (pos < -120) {
-//							pos = -120;
-//						} else if (pos + sm.width() + 130 > 940) {
-//							pos = pos - ((pos + sm.width() + 130) - 940);
-//						}
+						if (pos < -120) {
+							pos = -120;
+						} else if (pos + sm.width() + 130 > 940) {
+							pos = pos - ((pos + sm.width() + 130) - 940);
+						}
 						sm.css({left: pos});
-						sm.find('div.submenu-end').css({right: -10});
-						sm.addClass('col' + Math.floor(sm.width() / 188));
+//						sm.find('div.submenu-end').css({right: -10});
+//						sm.addClass('col' + Math.floor(sm.width() / 188));
 					}
 
 					$(this).mouseenter(function(e) {
