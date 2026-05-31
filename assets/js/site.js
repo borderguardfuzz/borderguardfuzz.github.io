@@ -597,44 +597,12 @@ var site = function() {
 			);
 			// /hint
 
-			
-
-			// internet csomag valaszto gombok
-			if ($('#package_net').length > 0){
-
-				var _package_net = $('#package_net');
-
-				Calculator.init();
-
-				$('button', _package_net).click(function(e){
-					$(this).addClass('sel').siblings('button').removeClass('sel');
-					var idx = $(this).parents('div.value').find('button').index(this);
-					$(this).parents('div.value').find('input:radio').eq(idx).click();
-
-				});
-			}
-
-			// fooldal akcios mobilok
-			if ($('body.indexpage div.mobile, body.mobilelist div.mobile').length > 0){
-				$('body.indexpage div.mobile, body.mobilelist div.mobile').click(function(e){
-
-					if (IE){
-						window.location.href = '/'+$(this).find('a').attr('href');
-					} else {
-						window.location.href = $(this).find('a').attr('href');
-					}
-
-				});
-			}
-
 			// surveymonkey bezaro cucc
 			$('#survey-close').click(function(e){
 				e.preventDefault();
 				$('#surveyMonkeyInfo').hide();
 				setCookie($(this).attr("class"), 1, 365 * 5);
 			});
-
-
 
 			// altalanos egykepes felugro
 			if ($('a.zoomable').length > 0){
@@ -655,15 +623,13 @@ var site = function() {
 
 					$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function()
 					{
-							if(IE)
-								$('#popupwrp div.imageBox').show();
-							else
-								$('#popupwrp div.imageBox').fadeIn();
+						if(IE)
+							$('#popupwrp div.imageBox').show();
+						else
+							$('#popupwrp div.imageBox').fadeIn();
 					});
-
 				});
 			}
-
 
 			// galeria csukas
 			$('#fader').live('click', function(e){
@@ -675,124 +641,8 @@ var site = function() {
 				$("#popupwrp .popup .close").click();
 			});
 
-
-			// android tips and tricks
-			if ($('.android #tipstricks').length > 0){
-
-				var tipstricks = $('.android #tipstricks');
-
-				$('ul li', tipstricks).click(function(e){
-					var th = $(this);
-					th.addClass('open').siblings().find('p').slideUp(300, function(){
-						th.find('p').slideDown(300,function(){
-							th.siblings().removeClass('open');
-						});
-					 });
-
-				});
-				$('ul li h4 a', tipstricks).click(function(e){
-					e.preventDefault();
-					e.stopPropagation();
-					var th = $(this).parents('li:eq(0)');
-					th.find('p').slideUp(300, function(){
-						th.removeClass('open');
-					});
-				});
-
-				setTimeout(function(){
-					$('.android #tipstricks ul li:eq(0)').trigger('click');
-				},369);
-
-			}
-
-			// android apps
-			if ($('.androidApp').length>0){
-
-				$('.androidApp').appendTo('body');
-
-				$('.android a.install').click(function(e){
-					e.preventDefault();
-					//var index = $(".android a.install").index(this);
-					//var index = $(this).closest('.item').index();
-					var index = $(this).parents(".item").index();
-					site.showAndroidApp(index);
-					if (IE6){
-						$(window).scrollTop(0);
-					}
-
-
-				});
-
-				$('.androidApp a.close').click(function(e){
-					e.preventDefault();
-					$(this).parents('.androidApp').fadeOut(500);
-					$("#popupwrp .popup .close").click();
-
-				});
-			}
-
-
-
-/*/*/
-			$('div.cont div.phone_listing div.result-list h3').each(function() {
-				if ($(this).height() > 52) {
-					$(this).find('span.rating').addClass('inline');
-				}
-			});
-
-			$('div.cont div.phone_listing ul.order-type li.list a, div.cont div.phone_listing ul.order-type li.grid a').each(function() {
-				$(this).click(function(e) {
-					e.preventDefault();
-					$('div.cont div.phone_listing ul.order-type li.list, div.cont div.phone_listing ul.order-type li.grid').removeClass('active');
-					$(this).parent().addClass('active');
-					var is_list = $(this).parent().hasClass('list') ? true : false;
-					$('div.cont div.phone_listing div.result-list div').each(function() {
-						if (!$(this).hasClass('sticky') && is_list) {
-							$(this).addClass('list');
-						}
-						else {
-							$(this).removeClass('list');
-						}
-					});
-					$('div.cont div.phone_listing div.result-list h3').each(function() {
-						if ($(this).height() > 44) {
-							$(this).find('span.rating').addClass('inline');
-						}
-					});
-				});
-			});
-
-			$('div.phone_listing div.left ul.manufacturers').each(function() {
-				$(this).buttonset();
-			});
-
-			$('div.phone_listing div.left ul.style').each(function() {
-				$(this).buttonset();
-			});
-
-			$('div.phone_listing div.left div.settings-box.price div.tariff').each(function() {
-				$(this).buttonset();
-			});
-
-			$('div.phone_listing div.left div.settings-box.properties').each(function() {
-				$(this).buttonset();
-			});
-
-			$('div.cont div.phone_listing select#order-select').each(function() {
-				$(this).selectmenu({
-					select: function(event){
-						$('#order').val($('select#order-select').val());
-						$('#search-form').submit();
-					}
-				});
-			});
-/*/*/
-
-
 			site.selMainPage();
-
 			scroller();
-
 			site.IEfix();
 			site.IE6fix();
 			site.IE7fix();
@@ -802,7 +652,6 @@ var site = function() {
 			// /overlay handling
 
 		}, // /initialize
-
 	}
 	// /return
 
@@ -810,7 +659,7 @@ var site = function() {
 // /site
 
 $.fn.embedVideoPlayer = function(videoData, thumbData, titleData) {
-	swfobject.embedSWF("swf/telenor_player.swf", "flashcontent", "390", "220", "9.0.0","swf/expressInstall.swf", {video: videoData, thumb: thumbData, title: titleData, colors: "0B9CD5,FFFFFF", autoplay: true}, {allowfullscreen: true, wmode: "transparent", bgcolor: "#FFFFFF", menu: true}, {id: "telenor"});
+	swfobject.embedSWF("assets/swf/player.swf", "flashcontent", "390", "220", "9.0.0","assets/swf/expressInstall.swf", {video: videoData, thumb: thumbData, title: titleData, colors: "0B9CD5,FFFFFF", autoplay: true}, {allowfullscreen: true, wmode: "transparent", bgcolor: "#FFFFFF", menu: true}, {id: "flashPlayer"});
 	return $(this);
 };
 
