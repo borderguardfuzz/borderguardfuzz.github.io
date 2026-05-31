@@ -1,0 +1,123 @@
+---
+layout: page
+title: Search
+permalink: /search/
+robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+---
+
+<div class="search roundedleft">
+    <form action="/search/" method="get" id="search-page-form">
+        <fieldset class="keyword">
+            <div class="field keyword">
+                <input type="text" name="q" id="search-input" value="" title="Search" placeholder="Enter a search term..."/>
+            </div>
+
+            <div class="field submit">
+                <label>Search</label>
+                <input type="submit" value="Search"/>
+            </div>
+        </fieldset>
+    </form>
+</div>
+
+<div class="results" id="search-results">
+    <h5 class="roundedleft">Matches found:</h5>
+    <div id="results-container"></div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchableContent = [
+
+        {% for page in site.pages %}
+        {% unless page.search == false %}
+        {
+            title: {{ page.title | jsonify }},
+            url: {{ page.url | relative_url | jsonify }},
+            content: {{ page.content | strip_html | normalize_whitespace | jsonify }},
+            description: {{ page.description | default: page.excerpt | strip_html | normalize_whitespace | jsonify }}
+        },
+        {% endunless %}
+        {% endfor %}
+
+        {% for post in site.posts %}
+        {% unless post.search == false %}
+        {
+            title: {{ post.title | jsonify }},
+            url: {{ post.url | relative_url | jsonify }},
+            content: {{ post.content | strip_html | normalize_whitespace | jsonify }},
+            description: {{ post.description | default: post.excerpt | strip_html | normalize_whitespace | jsonify }}
+        },
+        {% endunless %}
+        {% endfor %}
+
+    ];
+
+    const params = new URLSearchParams(window.location.search);
+    const query = params.get("q");
+
+    const searchInput = document.querySelector('input[name="q"]');
+    const results = document.querySelector(".results");
+
+    if (!query || !results) {
+        return;
+    }
+
+    if (searchInput) {
+        searchInput.value = query;
+    }
+
+    const keyword = query.toLowerCase();
+
+    const matches = searchableContent.filter(item => {
+        return (
+            item.title.toLowerCase().includes(keyword) ||
+            item.content.toLowerCase().includes(keyword)
+        );
+    });
+
+    let html = '<h5 class="roundedleft">Matches found:</h5>';
+
+    if (matches.length > 0) {
+
+        matches.forEach(item => {
+
+            let excerpt = item.description;
+
+            if (!excerpt || excerpt.length < 10) {
+                excerpt = item.content.substring(0, 200) + "...";
+            }
+
+            html += `
+                <div class="item rounded">
+                    <h6>
+                        <a href="${item.url}">${item.title}</a>
+                    </h6>
+
+                    <p>${excerpt}</p>
+
+                    <p>
+                        <a href="${item.url}">
+                            ${window.location.origin + item.url}
+                        </a>
+                    </p>
+                </div>
+            `;
+        });
+
+    } else {
+
+        html += `
+            <div class="item rounded">
+                <h6>No matches found</h6>
+                <p>Try another keyword.</p>
+            </div>
+        `;
+
+    }
+
+    results.innerHTML = html;
+
+});
+</script>
