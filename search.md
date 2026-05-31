@@ -71,11 +71,16 @@ document.addEventListener("DOMContentLoaded", function () {
     const keyword = query.toLowerCase();
 
     const matches = searchableContent.filter(item => {
-        return (
-            item.title.toLowerCase().includes(keyword) ||
-            item.content.toLowerCase().includes(keyword)
-        );
-    });
+
+    const title = (item.title || "").toLowerCase();
+    const content = (item.content || "").toLowerCase();
+
+    return (
+        title.includes(keyword) ||
+        content.includes(keyword)
+    );
+
+});
 
     let html = '<h5 class="roundedleft">Matches found:</h5>';
 
