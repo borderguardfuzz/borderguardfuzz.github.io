@@ -1,3 +1,21 @@
+var Cufon = {
+	// just for if cufon called somewhere, dont trow exception
+	replace : function(){
+		console.log('cufon called!');
+	}
+};
+var IE = /*@cc_on!@*/false;
+var IE5 = (IE && (navigator['appVersion'].indexOf('MSIE 5') > 0)) ? true : false;
+var IE6 = (IE && (navigator['appVersion'].indexOf('MSIE 6') > 0)) ? true : false;
+var IE7 = (IE && (navigator['appVersion'].indexOf('MSIE 7') > 0)) ? true : false;
+var IE8 = (IE && (navigator['appVersion'].indexOf('MSIE 8') > 0)) ? true : false;
+var IE9 = (IE && (navigator['appVersion'].indexOf('MSIE 9') > 0)) ? true : false;
+
+
+if (IE5 || IE6 || IE7 || IE8) {
+	var console = {log: function(){}};
+}
+
 var site = function() {
 
 	$(document).ready(function() {
@@ -40,7 +58,6 @@ var site = function() {
 			$('div#galleryhidden div.item a.' + img).trigger('click');
 			return true;
 			// /new gallery
-
 
 			var imgPos = 0;
 
@@ -1125,8 +1142,6 @@ var site = function() {
 			site.IE6fix();
 			site.IE7fix();
 
-			site.devicegallery();
-
 			// phone listings functions
 
 			setTimeout(function() {
@@ -1136,24 +1151,9 @@ var site = function() {
 					}
 				})}, 500);
 
-			site.pageTracker();
-
 			// overlay handling
 			Overlay.initialize();
 			// /overlay handling
-
-			/* TEST *
-			$('div.cont div.side div.menu a').click(function() {
-				this.blur();
-				$('div.cont div.side div.menu li:has(ul):has(a.active)').removeClass('open');
-				$('div.cont div.side div.menu a').removeClass('active');
-				$(this).addClass('active');
-				$('div.cont div.side div.menu li:has(ul):has(a.active)').addClass('open');
-				return false;
-			});
-			/* /TEST */
-
-			Basket.init();
 
 		}, // /initialize
 
@@ -1164,17 +1164,11 @@ var site = function() {
 // /site
 
 $.fn.embedVideoPlayer = function(videoData, thumbData, titleData) {
-	swfobject.embedSWF("swf/telenor_player.swf", "flashcontent", "390", "220", "9.0.0","swf/expressInstall.swf", {video: videoData, thumb: thumbData, title: titleData, colors: "0B9CD5,FFFFFF", autoplay: true}, {allowfullscreen: true, wmode: "transparent", bgcolor: "#FFFFFF", menu: true}, {id: "telenor"});
+	swfobject.embedSWF("assets/swf/player.swf", "flashcontent", "390", "220", "9.0.0","assets/swf/expressInstall.swf", {video: videoData, thumb: thumbData, title: titleData, colors: "0B9CD5,FFFFFF", autoplay: true}, {allowfullscreen: true, wmode: "transparent", bgcolor: "#FFFFFF", menu: true}, {id: "flashPlayer"});
 	return $(this);
 };
 
 $(function() {
-
-	// terkep
-	$('#mapoverlay').click(function(e){
-		site.showMap();
-	});
-
 
 	// toolbar archivum dropdown select
 	$("div.cont div.content div.toolbar div.archive div.archiveList div.drop").click(function(){
@@ -1205,18 +1199,6 @@ $(function() {
 		});
 	});
 
-	// sajtoszoba login popup
-	$(".cont .content .pressBox a.login").each(function(){
-		$(this).click(function(e){
-			e.preventDefault();
-			$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function(){
-					if(IE)
-						$('#popupwrp .pressForm').show();
-					else
-						$('#popupwrp .pressForm').fadeIn();
-			});
-		});
-	});
 
 	// galeria kep popup
 	if($(".cont .content .imageList").length > 0)
@@ -1971,6 +1953,416 @@ Overlay = new function() {
 }();
 // /overlay handling
 
+
+/* campaigns */
+$(document).ready(function() {
+	$('.popeye2 .details').click(function(e){
+		this.blur();
+		e.preventDefault();
+		$.scrollTo($(this).attr('href'),400);
+		return false;
+	});
+});
+/* /campaigns */
+
+
+/* removable lines */
+
+var phone = new function() {
+
+	this.pContainer;
+	this.p0; // package
+	this.p1; // makeups
+	this.p2; // buying
+
+
+	this.phase0Handler = function() {
+
+		// package selection handler
+		phone.p0.find('div.packsel a').click(function() {
+			this.blur();
+			$(this).parents('ul:eq(0)').find('li').removeClass('active');
+			$(this).parents('div:eq(0)').find('ul.sheet:not(.s0) li').removeClass('active');
+			$(this).parent('li').addClass('active');
+			eval('var packsel = {' + this.rel + '}');
+			phone.p0.find('div.package.sheet').removeClass('s0');
+			for (var i=0; i<packsel.packageIds.length; i++) {
+				phone.p0.find('div.package.sheet.id' + packsel.packageIds[i]).eq(0).addClass('s0');
+			}
+			return false;
+		});
+
+		// package events and settings
+		// jump to phase1 when selected a package
+		phone.p0.find('div.package div.inside p.btn a.btn, div.package div.inside div.prices a.basket').click(function() {
+			this.blur();
+
+			if ($(this).hasClass('gotoNetshop')) {
+				return true;
+			} else {
+				phone.phase1Handler(this.rel);
+				return false;
+			}
+		});
+
+		// url hash check for auto trigger
+		var urlHash = parseInt(String(location.hash).split('tariffId=')[1], 10);
+		if (urlHash > 0) {
+			phone.p0.find('div.package.id'+urlHash+' div.inside p.btn a.btn, div.package.id'+urlHash+' div.inside div.prices a.basket').eq(0).trigger('click');
+		}
+
+		// jump back here from phase1 or phase2 when selecting a new package
+		phone.p0.find('div.package div.inside a.btn.del').click(function() {
+			this.blur();
+			phone.pContainer.removeClass('ts0 ts1 ts2 ts3').addClass('ts0');
+			return false;
+		});
+
+		// insert selectable packages to select
+		phone.p0.find('div.package.packages select option').remove();
+		phone.p0.find('div.package.selectable.sheet h2').each(function(i) {
+			phone.p0.find('div.package.packages select').append('<option value=' + i + '>' + this.title + '</option>');
+		});
+
+		// show selected package
+		phone.p0.find('div.package.packages select').change(function() {
+			phone.p0.find('div.package.packages div.inside').remove();
+			phone.p0.find('div.package.selectable.sheet div.inside').eq(this.value).clone(true).appendTo(phone.p0.find('div.package.packages'));
+		});
+		phone.p0.find('div.package.packages select').trigger('change');
+
+		if (phone.p0.find('div.package.selectable.sheet.s0 div.inside').length == phone.p0.find('div.package.selectable.sheet div.inside').length) {
+			phone.p0.find('div.package.packages').hide();
+		}
+
+
+		// makeup events and settings
+		// makeup append to selected
+		phone.p1.find('div.package.sheet div.inside p.btn a.btn.add').click(function(e) {
+
+			e.preventDefault();
+
+			this.blur();
+			var makeupIndex = 'makeupIndex' + parseInt($(this).parents('div.inside:eq(0)').attr('class').split('makeupIndex')[1], 10);
+			if (!phone.p1.find('div.package div.inside.' + makeupIndex).hasClass('added')) {
+				$(this).parents('div.inside:eq(0)').addClass('added').clone(true).appendTo(phone.p1.find('div.package.selected'));
+				$(this).parents('div.inside:eq(0)').parent().addClass('added');
+			}
+			return false;
+		});
+
+		// makeup remove from selected
+		phone.p1.find('div.package.sheet div.inside a.btn.del').click(function() {
+			this.blur();
+			var makeupIndex = 'makeupIndex' + parseInt($(this).parents('div.inside:eq(0)').attr('class').split('makeupIndex')[1], 10);
+			phone.p1.find('div.package div.inside.added.' + makeupIndex).parent().removeClass('added');
+			phone.p1.find('div.package div.inside.added.' + makeupIndex).removeClass('added');
+			$(this).parents('div.inside:eq(0)').remove();
+			return false;
+		});
+
+		// add makeupIndex
+		phone.p1.find('div.package.sheet h2').each(function(i) {
+			$(this).parent().find('p.btn a.btn').attr('rel', function() {return this.rel + ', makeupIndex: ' + i;});
+			$(this).parent().addClass('makeupIndex' + i);
+		});
+
+		// select default package
+//		if (phone.p0.find('div.package.iamtheone').length > 0) {
+//			phone.p0.find('div.package.iamtheone p.btn a.btn').trigger('click');
+//		}
+		// select default package/offer
+		phone.p0.find('div.package.selectable a.iamtheone:eq(0)').trigger('click');
+
+		// buying events and settings
+		phone.p1.find('div.insert a.button').click(function() {
+			this.blur();
+			phone.pContainer.removeClass('ts0 ts1 ts2 ts3').addClass('ts1 ts2');
+			phone.phase2Handler(true);
+			return false;
+		});
+
+		phone.p2.find('div.form a.button').click(function() {
+			this.blur();
+
+			var submitable = false;
+			var selected = phone.p1.find('div.package.selected').eq(0);
+
+			$('#packageID').val('');
+			$('#makeupIDs').val('');
+			$('#phoneOwnerName').val('');
+			$('#phoneNumber').val('');
+			$('#emailAddress').val('');
+			$('#submitType').val('');
+			$('#OfferID').val('');
+
+			selected.find('div.inside p.btn a.btn').each(function(i) {
+				eval('var pitem = {' + this.rel + '}');
+				if (i == 0) {
+					$('#packageID').val((pitem.packageId) ? pitem.packageId : 'null');
+					$('#OfferID').val((pitem.OfferID) ? pitem.OfferID : 'null');
+				} else {
+					$('#makeupIDs').val((pitem.makeupId) ? $('#makeupIDs').val() + (($('#makeupIDs').val().length > 0) ? ',' : '') + pitem.makeupId : 'null');
+				}
+			});
+
+//			$('#phoneNumber').val( phone.p2.find('div.form0 div.select select').val() + String(parseInt('0' + phone.p2.find('div.form0 div.input input').val(), 10)) );
+			$('#phoneOwnerName').val( phone.p2.find('div.form0 div.input input').eq(0).val() );
+			$('#phoneNumber').val( phone.p2.find('div.form0 div.input input').eq(1).val() );
+			$('#emailAddress').val( phone.p2.find('div.form2 div.input input').val() );
+
+			if ($(this).hasClass('submit_phone')) {
+				$('#submitType').val('P');
+				if ($('#phoneNumber').val().length < 11) {
+					phone.p2.find('div.form0').addClass('error');
+				} else {
+					phone.p2.find('div.form0').removeClass('error');
+					submitable = true;
+					$(this).parents('div.submit:eq(0)').find('div.form0.thx0').addClass('s0');
+					$(this).parents('div.form0:eq(0)').removeClass('s0');
+					$(this).parents('div.submit:eq(0)').find('div.form1').removeClass('s0');
+				}
+			}
+
+			if ($(this).hasClass('submit_netshop')) {
+				$('#submitType').val('I');
+				submitable = true;
+			}
+
+			if ($(this).hasClass('submit_email')) {
+				$('#submitType').val('E');
+				if (($('#emailAddress').val().length < 6) || ($('#emailAddress').val().indexOf('@') < 0) || ($('#emailAddress').val().indexOf('.') < 0) ) {
+					phone.p2.find('div.form2').addClass('error');
+				} else {
+					phone.p2.find('div.form2').removeClass('error');
+					submitable = true;
+					$(this).parents('div.submit:eq(0)').find('div.form2.thx2').addClass('s0');
+					$(this).parents('div.form2:eq(0)').removeClass('s0');
+				}
+			}
+
+			if (submitable) {
+				$('form#packageForm').submit();
+			}
+
+			return false;
+		});
+
+		if ($('form#packageForm').length > 0) {
+			$('form#packageForm').ajaxForm({
+				success: function(data) {
+					if (data != '') {
+						if (data.match(/^http/)) {
+							document.location = data;
+						} else {
+							$('#purchase').val(data);
+						}
+					}
+				}
+			});
+		}
+	};
+
+
+
+	this.phase1Handler = function(packageSelected) {
+
+		scroll(0,0);
+
+		eval('var package = {' + packageSelected + '}');
+
+		if (package.makeupIds != null) {
+
+			if (package.makeupIds.length > 0) {
+
+				// show the selected package
+				phone.p1.find('div.package.selected div.inside').remove();
+				phone.p0.find('div#OfferID_' + package.OfferID + '.package.sheet div.inside').clone(true).appendTo(phone.p1.find('div.package.selected'));
+
+				// show suggested makeups for the selected packege
+				phone.p1.find('div.package.sheet').removeClass('s0');
+				for (var i=0; i<package.makeupIds.length; i++) {
+					phone.p1.find('div.package.sheet.id' + package.makeupIds[i]).eq(0).addClass('s0');
+				}
+
+				// insert all makeups to select
+				phone.p1.find('div.package.packages select option').remove();
+				phone.p1.find('div.package.sheet h2').each(function(i) {
+					phone.p1.find('div.package.packages select').append('<option value=' + i + '>' + this.title + '</option>');
+				});
+
+				// show selected makeup
+				phone.p1.find('div.package.packages select').change(function() {
+					phone.p1.find('div.package.packages div.inside').remove();
+					phone.p1.find('div.package.sheet div.inside').eq(this.value).clone(true).appendTo(phone.p1.find('div.package.packages'));
+				});
+				phone.p1.find('div.package.packages select').trigger('change');
+
+				if (phone.p1.find('div.package.sheet.s0 div.inside').length == phone.p1.find('div.package.sheet div.inside').length) {
+					phone.p1.find('div.package.packages').hide();
+				}
+				if (phone.p1.find('div.package.sheet div.inside').length == 0) {
+					phone.p1.find('div.makeups').hide();
+				}
+
+				// set visible phase1
+				phone.pContainer.removeClass('ts0 ts1 ts2 ts3').addClass('ts1');
+
+
+			} else {
+
+				// show the selected package
+				phone.p1.find('div.package.selected div.inside').remove();
+				phone.p0.find('div#OfferID_' + package.OfferID + '.package.sheet div.inside').clone(true).appendTo(phone.p1.find('div.package.selected'));
+
+				// set visible phase1
+				phone.pContainer.removeClass('ts0 ts1 ts2 ts3').addClass('ts1 ts2');
+				phone.p1.find('div.makeups').hide();
+				phone.phase2Handler(false);
+
+			}
+
+		} else {
+
+			phone.p1.find('div.package.selected div.inside').remove();
+			phone.p0.find('div.package div.inside.onlydevice').eq(0).clone(true).appendTo(phone.p1.find('div.package.selected'));
+
+			phone.pContainer.removeClass('ts0 ts1 ts2 ts3').addClass('ts1 ts2 ts3');
+			phone.phase2Handler(false);
+
+		}
+
+	};
+
+	this.phase2Handler = function(ispackage) {
+
+		if (ispackage) {
+
+			phone.p1.find('div.makeups.open').removeClass('open');
+
+		} else {
+
+//			phone.p1.find('').
+
+		}
+
+	}
+
+
+
+	this.initialize = function() {
+
+		if (($('div#phoneAttr').length > 0) && ($('div#phonePack').length > 0)) {
+
+			phone.pContainer = $('div#phonePack'); // form container
+			phone.p0 = $('div#phonePackPhase0'); // package
+			phone.p1 = $('div#phonePackPhase1'); // makeups
+			phone.p2 = $('div#phonePackPhase2'); // buying
+
+			var feature = $('div#phoneAttr div.feature');
+			var a = Array();
+			var tmp = null;
+			feature.find('div.item').each(function(i) {
+				if (a[$(this).offset().left]) {
+					tmp = a[$(this).offset().left];
+					$(this).css({'marginTop': - ($(this).offset().top - (tmp.offset().top + tmp.outerHeight())) + 'px'});
+				}
+				a[$(this).offset().left] = $(this);
+			});
+
+			$('div#phonePack div.packages h3').click(function() {$(this).parent().toggleClass('open');});
+			$('div#phonePack div.makeups h5').click(function() {$(this).parent().toggleClass('open');});
+
+			phone.phase0Handler();
+
+		}
+
+	};
+
+
+
+}(); // /phone
+/* /removable lines */
+
+function initRotator(xml)
+{
+	$tpl = $('.rotator-holder #rotator .item').remove()
+
+	$(xml).find('phone').each(function(){
+		var t = $tpl.clone();
+		$('h3',t).html('<a href="' + $('url', $(this)).text() + '">' + $('manufacturer', $(this)).text() + ' <strong>' + $('type', $(this)).text() + '</strong></a>');
+		$('.price',t).html($('price', $(this)).text());
+		$('img',t).attr('src', $('image', $(this)).text());
+		$('.btn a',t).attr('href', $('url', $(this)).text());
+		$('.tariff',t).html('<a href="' + $('tariff_url', $(this)).text() + '">' + $('tariff', $(this)).text() + '</a>');
+		$('.commitment',t).html($('commitment', $(this)).text().split(' és 2').join(' és<br /> 2'));
+
+
+		if($('android', $(this)).text() == 'false')
+		{
+			$('.android',t).hide()
+		}
+
+		if($('new', $(this)).text() == 'false')
+		{
+			$('.new',t).hide()
+		}
+
+/*		var features = $('features', $(this)).text().split(' | ');
+
+		for(f in features){
+			$('ul.features',t).append('<li>'+features[f]+'</li>')
+		}*/
+
+		$('.rotator-holder #rotator').append(t)
+	})
+
+	if ($('#rotator').length < 1) {return false;}
+
+	$('#rotator').cycle({
+	    fx:     'scrollHorz',
+	    speed:  'fast',
+	    timeout: 8000,
+	    next:   '.cycle_next',
+	    prev:   '.cycle_prev'
+	});
+}
+
+var Basket = {
+	init: function() {
+		$("a.kosar").click(function() {
+			var matches = /\?(.*)$/.exec($(this).attr("href"));
+			return Basket.add(matches[1]);
+		});
+	},
+
+	add: function(OfferID) {
+		/*
+		var cookie;
+		if ((cookie = getCookie("basket"))) {
+			var match = /SegmentID=(\w+)/.exec(OfferID);
+			if (!confirm(match.length && match[1] == "LAKO" ? "Ha folytatod, a kosár korábbi tartalma törlődik.\n\nFolytatod?" : "Ha folytatja, a kosár korábbi tartalma törlődik.\n\nFolytatja?")) {
+				return false;
+			}
+		}
+		setCookie("basket", OfferID, 30, "/", document.location.hostname.replace(/www/, ''));
+		*/
+		return true;
+	},
+
+	remove: function() {
+		setCookie("basket", null, -1);
+	},
+
+	isEmpty: function() {
+		return getCookie("basket") == "";
+	}
+
+};
+
+
+
+
 /* main promo rotator */
 (function($){
 
@@ -2091,7 +2483,6 @@ Overlay = new function() {
 
 })(jQuery);
 /* /main promo rotator */
-
 /* fix that in ie8 and lower, menu dont visible to hover */
 $(document).ready(function() {
 	/*if (IE8 || IE7 || IE6)*/ $('body.en .has-single-column-submenu').removeClass('has-single-column-submenu')
@@ -2106,7 +2497,6 @@ $(document).ready(function() {
 	}
 });
 /* / ie fallbacks*/
-
 /* video player */
 $(document).ready(function(){
 	$("#play-popup-video").each(function(index, element) {
