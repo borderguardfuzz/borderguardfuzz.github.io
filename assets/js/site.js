@@ -1558,8 +1558,74 @@ $(document).ready(function () {
 });
 
 $(document).ready(function() {
+	
 
-/* floating form */
+	$('div#devlist div.left ul').each(function() {
+		$(this).buttonset();
+	});
+	
+	$('div.cont div#devlist select#order-select').live('change', function() {
+		$('#order').val($(this).val());
+		ajaxSearch();
+	});
+	var dl = {};
+	dl.f = $('#float');
+	if(dl.f.length > 0 && $('#min-price').length > 0){
+		mxpslider = function($this, min, max) {
+			$('#min-price').attr('value', min);
+			$('#max-price').attr('value', max);
+			// Max price label
+			var mxp = $('#mxp');
+			var mnp = $('#mnp');
+			if ($('.ui-slider-handle').length) {
+				var l = Math.min(105, Math.max(-2, $this.find('.ui-slider-handle:last').position().left - 50));
+				mxp.css({left: l});
+	
+				var l = Math.min(105, Math.max(-2, $this.find('.ui-slider-handle:first').position().left - 50));
+				mnp.css({left: l});
+			}
+			mxp.html('<b>Max ár: <span>' + max + '</span></b>');
+			mnp.html('<b>Min ár: <span>' + min + '</span></b>');
+		}
+		// Max price
+		$maxValue = parseFloat($('#max-price').val().replace(/ /g, ''));
+		if (isNaN($maxValue) || $maxValue == undefined || $maxValue.length == 0){
+			$maxValue = 50000;
+		}
+		if ($maxValue > 100000){
+			$maxValue = 50000;
+		}
+		// Min price
+		$minValue = parseFloat($('#min-price').val().replace(/ /g, ''));
+		if (isNaN($minValue) || $minValue == undefined || $minValue.length == 0){
+			$minValue = 0;
+		}
+		if ($minValue < 0){
+			$minValue = 0;
+		}
+	
+		$('input[name="minprice"], input[name="maxprice"]').live('change keyup', function(){
+			$(this).val(function(){
+				var nStr = parseInt($(this).val().replace(/ /g, '')) + '';
+				var nStrEnd = '';
+				var dpos = nStr.indexOf('.');
+				if (dpos != -1) {
+					nStrEnd = outD + nStr.substring(dpos + 1, nStr.length);
+					nStr = nStr.substring(0, dpos);
+				}
+				var rgx = /(\d+)(\d{3})/;
+				while (rgx.test(nStr)) {
+					nStr = nStr.replace(rgx, '$1' + ' ' + '$2');
+				}
+				return nStr + nStrEnd != 'NaN' ? nStr + nStrEnd : '';
+			})
+		}).trigger('change');
+		$('#search-form').submit(function(){				
+			$('#max-price').val($('#max-price').val().replace(/ /g, ''));
+			$('#min-price').val($('#min-price').val().replace(/ /g, ''));
+		});
+	}
+	/* floating form */
 	if (dl.f.length) {
 		dl.s = $(window).scrollTop(); // prev to decide up or down
 		dl.S = $(window).scrollTop();
