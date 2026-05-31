@@ -1276,8 +1276,6 @@ Overlay = new function() {
 		_contentDOM = null;
 	};
 
-
-
 	// direct
 	var _directItems = Array();
 	var _directTpl = ''+
@@ -1294,12 +1292,6 @@ Overlay = new function() {
 		'</div>';
 
 	this.directShow = function(objIndex, items) {
-
-/*		if (typeof items == 'string') {
-			alert(items);
-		} else {
-			alert(items[0].href);
-		}*/
 
 		// remove visible overlay content
 		Overlay.contentHide();
@@ -1335,7 +1327,7 @@ Overlay = new function() {
 				directHtml = directHtml.split('##media##').join('<img src="' + directObj + '" alt="" />');
 				break;
 			case 'flv' :
-				directHtml = directHtml.split('##media##').join('<embed src="swf/player-licensed.swf" width="480" height="320" flashvars="file=' + directObj + '&amp;backcolor=87A520&amp;frontcolor=000000&amp;lightcolor=ffffff&amp;screencolor=000000&amp;autostart=true" wmode="transparent" allowscriptaccess="always" allowfullscreen="true" quality="high" name="overlayvideo" id="overlayvideo" type="application/x-shockwave-flash">');
+				directHtml = directHtml.split('##media##').join('<embed src="assets/swf/player-licensed.swf" width="480" height="320" flashvars="file=' + directObj + '&amp;backcolor=87A520&amp;frontcolor=000000&amp;lightcolor=ffffff&amp;screencolor=000000&amp;autostart=true" wmode="transparent" allowscriptaccess="always" allowfullscreen="true" quality="high" name="overlayvideo" id="overlayvideo" type="application/x-shockwave-flash">');
 				break;
 			default :
 				directHtml = directHtml.split('##media##').join('not supported media format');
@@ -1361,8 +1353,6 @@ Overlay = new function() {
 
 	}
 	// /direct
-
-
 
 	// media
 	var _mediaItems = Array();
@@ -1414,11 +1404,7 @@ Overlay = new function() {
 				mediaHtml = mediaHtml.split('##media##').join('<img src="' + mediaObj.attr('href') + '" alt="" />');
 				break;
 			case 'flv' :
-				mediaHtml = mediaHtml.split('##media##').join('<embed src="swf/player-licensed.swf" width="480" height="320" flashvars="file=' + mediaObj.attr('href') + '&amp;backcolor=5DA2CE&amp;frontcolor=000000&amp;lightcolor=ffffff&amp;screencolor=000000&amp;autostart=true" wmode="transparent" allowscriptaccess="always" allowfullscreen="true" quality="high" name="overlayvideo" id="overlayvideo" type="application/x-shockwave-flash">');
-				break;
-			case 'm3d' :
-				mediaHtml = mediaHtml.split('##media##').join('<a id="m3d" class="Magic360" rel="speed: 50; autospin-speed:80; columns: 72; initialize-on: load; magnify: false; filename:Large-{col}.jpg;"><img src="'+mediaObj.data('path')+'Large-01.jpg" /></a>');
-//				mediaHtml = mediaHtml.split('##media##').join('<div id="m3d"></div>');
+				mediaHtml = mediaHtml.split('##media##').join('<embed src="assets/swf/player-licensed.swf" width="480" height="320" flashvars="file=' + mediaObj.attr('href') + '&amp;backcolor=5DA2CE&amp;frontcolor=000000&amp;lightcolor=ffffff&amp;screencolor=000000&amp;autostart=true" wmode="transparent" allowscriptaccess="always" allowfullscreen="true" quality="high" name="overlayvideo" id="overlayvideo" type="application/x-shockwave-flash">');
 				break;
 			default :
 				mediaHtml = mediaHtml.split('##media##').join('not supported media format');
@@ -1485,10 +1471,6 @@ Overlay = new function() {
 		// show overlay content
 		Overlay.contentShow();
 
-		if ( 'm3d' == objType ) {
-			Magic360.start('m3d');
-		}
-
 	};
 
 	this.mediaPositioning = function() {
@@ -1531,8 +1513,6 @@ Overlay = new function() {
 		_contentDOM.find('div.medialarge div.inner div.close').css({left: x + 'px', top: y + 'px'});
 	};
 	// /media
-
-
 
 	// initialize
 	this.initialize = function() {
