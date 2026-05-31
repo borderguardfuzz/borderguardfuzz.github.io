@@ -449,7 +449,7 @@ var site = function() {
 					var smmi = $(this).find('div.submenu div.menuitems ul').eq(0);
 					var fullwidth = false;
 
-					$(this).css({backgroundPosition: '-' + String($(this).offset().left - $('div.head div.menu').offset().left + 120 - 10) + 'px 0px'});
+					//$(this).css({backgroundPosition: '-' + String($(this).offset().left - $('div.head div.menu').offset().left + 120 - 10) + 'px 0px'});
 
 					var smmi2 = $('<ul></ul>');
 					tmp = false;
@@ -493,36 +493,36 @@ var site = function() {
 							pos = pos - ((pos + sm.width() + 130) - 940);
 						}
 						sm.css({left: pos});
-						sm.find('div.submenu-end').css({right: -10});
+//						sm.find('div.submenu-end').css({right: -10});
 						sm.addClass('col' + Math.floor(sm.width() / 188));
 					}
 
 					$(this).mouseenter(function(e) {
 						e.preventDefault();
 						e.stopPropagation();
-						$(this).stop().animate({
-							opacity:1
-						}, 150, function() {
+//						$(this).stop().animate({
+//							opacity:1
+//						}, 150, function() {
 							sm.find('div.submenu-end').show();
 							sm.show();
-							$(this).addClass('hover')
-						});
+							$(this).addClass('hover');
+//						});
 					}).mouseleave(function(e) {
 						sm.find('div.submenu-end').hide();
 						sm.hide();
-						$(this).removeClass('hover').stop();
+						$(this).removeClass('hover');//.stop();
 					});
 
 				});
 
 				// sidemenu
-				$('div.side div.menu li.open > a > b').append('<ins class="open"></ins>');
-				$('div.side div.menu li.active > a > b').append('<ins class="topleft"></ins><ins class="botleft"></ins>');
+				$('div.side div.menu li.open > a b').append('<ins class="open"></ins>');
+				$('div.side div.menu li.active > a b').append('<ins class="topleft"></ins><ins class="botleft"></ins>');
 
 				if($('div.head div.menu.has-single-column-submenu').size() > 0){
 					$('div.head div.menu.has-single-column-submenu ul li div.menuitems').each(function(){
 						var $li = $(this).parent().parent();
-						$li.css('background-position', '0 0');
+						//$li.css('background-position', '0 0');
 					});
 				}
 

@@ -2,7 +2,7 @@
 
 /* preset */
 html {width: 100%; height: 100%;}
-body {position: relative; left: 0px; top: 0px; width: 100%; height: 100%; min-height: 100% !important; margin: 0px; padding: 0px; border: 0px; font-family: arial, sans-serif; font-size: 13px; line-height: 16px; color: #22292E; background-image: url(/assets/i/bg.png);background-attachment: fixed;background-size: cover;background-position-x: 70px;background-position-y: -100px;background-repeat: no-repeat;background-color: #000;}
+body {position: relative; left: 0px; top: 0px; width: 100%; height: 100%; min-height: 100% !important; margin: 0px; padding: 0px; border: 0px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 13px; line-height: 16px; color: #22292E; background-image: url(/assets/i/bg.png);background-attachment: fixed;background-size: cover;background-position-x: 70px;background-position-y: -100px;background-repeat: no-repeat;background-color: #000;}
 html, body, div, h1, h2, h3, h4, h5, h6, p, ul, ol, li, dl, dt, dd, sup, sub, small, big, ins, dfn, form, fieldset, legend, label, input, textarea, select, object, embed {text-align: left; vertical-align: top;}
 div, h1, h2, h3, h4, h5, h6, p, a, ul, ol, li, dl, dt, dd, sup, sub, small, big, ins, dfn, span, img, form, fieldset, legend, label, input, textarea, select, object, embed, table, tr, th, td {margin: 0px; padding: 0px; border: 0px;}
 fieldset, legend, input, textarea, select, object, embed, table, tr, th, td {border-spacing: 0px; border-collapse: collapse;}
@@ -38,7 +38,7 @@ div.clearboth.footkeeper.footer_links_disabled {padding: 0px 0px 55px 0px;}
 em.cufontext { 	display: none !important; }
 ::selection { background:#00a6d6; color:#FFFFFF; }
 ::-moz-selection { background:#00a6d6; color:#FFFFFF; }
-.cfnzr{font-family:'myfontRegular', arial, sans-serif;}
+.cfnzr{font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;}
 /* /preset */
 
 
@@ -104,7 +104,7 @@ div.head {}
 div.head strong {position: absolute; display: block; left: 9px; top: 53px; width: 53px; height: 55px; overflow: hidden; z-index: 800;}
 div.head strong a {position: absolute; display: block; left: 0px; top: 0px; width: 100%; height: 100%; overflow: hidden; background: url("/assets/i/SORBITOL.png") 0px 0px no-repeat;background-size: contain;}
 
-div.head div.smallmenu {position: absolute; left: auto; right: 415px; top: 0px; width: auto; height: 47px; overflow: visible; font-size: 11px; line-height: 14px; white-space: nowrap; font-family:'myfontBold', arial, sans-serif; z-index: 1;}
+div.head div.smallmenu {position: absolute; left: auto; right: 415px; top: 0px; width: auto; height: 47px; overflow: visible; font-size: 11px; line-height: 14px; white-space: nowrap; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; z-index: 1;}
 div.head div.smallmenu ul {float: left; clear: both; width: auto; height: 47px; overflow: visible; list-style: none; white-space: nowrap;}
 div.head div.smallmenu ul li {display: block; float: left; clear: none; width: auto; height: 47px; margin: 0px 0px 0px 0px; padding: 0px 0px 0px 0px; overflow: hidden; list-style: none; white-space: nowrap; z-index: 2;}
 div.head div.smallmenu ul li a {display: block; float: left; clear: none; width: auto; height: 47px; margin: 0px 0px 0px 0px; padding: 0px 0px 0px 0px; overflow: hidden; color: #a8a9aa; text-decoration: none; text-transform: uppercase; white-space: nowrap;}
@@ -133,7 +133,7 @@ div.head div.search form,
 div.head div.search form fieldset,
 div.head div.search form fieldset div.field {position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; margin: 0px; padding: 0px;}
 div.head div.search form {}
-div.head div.search form fieldset div.field.keyword input {position: absolute; left: 20px; top: 12px; width: 164px; height: 16px; margin: 0px; padding: 3px 0px 2px 0px; overflow: hidden; border: none 0px; color: #edece3; color: #21282e; background: transparent; font-family: arial, sans-serif; font-size: 13px; line-height: 16px;}
+div.head div.search form fieldset div.field.keyword input {position: absolute; left: 20px; top: 12px; width: 164px; height: 16px; margin: 0px; padding: 3px 0px 2px 0px; overflow: hidden; border: none 0px; color: #edece3; color: #21282e; background: transparent; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 13px; line-height: 16px;}
 div.head div.search form fieldset div.field.submit {position: absolute; left: auto; right: 0px; top: 0px; width: 40px; overflow: hidden;}
 div.head div.search form fieldset div.field.submit input {position: absolute; left: 0px; top: 6px; width: 40px; height: 32px; margin: 0px; padding: 0px; overflow: hidden; border: none 0px; text-align: center; cursor: pointer; opacity: 0.01; background: transparent;}
 div.head div.search.result,
@@ -154,10 +154,10 @@ div.head div.search.result div.results div.item p {font-size: 11px; line-height:
 div.head div.search.result div.results div.item p i {font-style: normal; color: #00a6d6;}
 div.head div.search.result div.results div.item p strong {position: static; display: inline; float: none; clear: none; left: auto; top: auto; width: auto; height: auto; margin: 0px; padding: 0px; overflow: visible; font-weight: normal; color: #d95900;}
 div.head div.search.result div.results div.item img {display: inline-block; float: right; clear: right; width: 50px; height: 50px; margin: -2px 0px -3px 16px; padding: 0px; overflow: hidden;}
-div.head div.search.result div.results div.more {margin: 0px 0px 0px 10px; padding: 2px 20px 0px 0px; font-family:'myfontRegular', arial, sans-serif; font-size: 11px; font-weight: normal; line-height: 14px; text-align: right; text-transform: uppercase; border-bottom: solid 1px #cfd4d8;}
+div.head div.search.result div.results div.more {margin: 0px 0px 0px 10px; padding: 2px 20px 0px 0px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; font-weight: normal; line-height: 14px; text-align: right; text-transform: uppercase; border-bottom: solid 1px #cfd4d8;}
 div.head div.search.result div.results div.more a {display: inline-block; padding: 4px 10px 4px 10px; text-decoration: none; background: url('/assets/i/head_foot.gif') right -342px no-repeat;}
 
-div.head div.menu {position: absolute; left: auto; right: 0px; top: 56px; width: 850px; height: 40px; overflow: visible; background: transparent; font-size: 13px; line-height: 18px; white-space: nowrap; font-family:'myfontBold', arial, sans-serif; z-index: 900;}
+div.head div.menu {position: absolute; left: auto; right: 0px; top: 56px; width: 850px; height: 40px; overflow: visible; background: transparent; font-size: 13px; line-height: 18px; white-space: nowrap; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; z-index: 900;}
 div.head div.menu > ul {position: static; display: block; float: right; clear: both; width: auto; height: 40px; margin: 0px 20px 0px 0px; padding: 0px 0px 0px 0px; overflow: visible; list-style: none; white-space: nowrap;}
 div.head div.menu > ul > li {position: static; display: block; float: left; clear: none; width: auto; height: 40px; margin: 0px 0px 0px -24px; padding: 0px 0px 0px 0px; overflow: visible; list-style: none; white-space: nowrap; z-index: 888;}
 div.head div.menu > ul > li > a {display: block; float: left; clear: none; width: auto; height: 40px; margin: 0px 0px 0px 0px; padding: 0px 0px 0px 25px; overflow: hidden; color: #8c9399; text-decoration: none; text-transform: uppercase; white-space: nowrap;}
@@ -174,7 +174,7 @@ div.head div.menu > ul > li.nosubmenu.hover {background:none;}
 div.head div.menu > ul > li.nosubmenu.hover > a {background-position: left -200px;}
 div.head div.menu > ul > li.nosubmenu.hover > a > b {background-position: right -200px;}
 
-div.head div.menu ul li div.submenu {position: absolute; left: -6969px; top: -6969px; visibility: hidden; width: auto; height: 251px; margin: 0px; padding: 0px 20px 0px 0px; overflow: hidden; font-size: 12px; font-family: arial, sans-serif; line-height: 16px; z-index: 960; background: url('/assets/i/submenu.jpg') 10px -40px no-repeat;}
+div.head div.menu ul li div.submenu {position: absolute; left: -6969px; top: -6969px; visibility: hidden; width: auto; height: 251px; margin: 0px; padding: 0px 20px 0px 0px; overflow: hidden; font-size: 12px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 16px; z-index: 960; background: url('/assets/i/submenu.jpg') 10px -40px no-repeat;}
 div.head div.menu ul li.hover div.submenu {overflow:visible;display:block;}
 div.head div.menu ul li div.submenu a,
 div.head div.menu ul li div.submenu a b {display: inline; width: auto; height: auto; margin: 0px; padding: 0px; white-space: normal;}
@@ -309,7 +309,7 @@ div.cont div.mainPromoRotator ul.menuItems {margin: 0; height: 44px; }
 div.cont div.mainPromoRotator ul.jcarousel-list {margin-top: 10px; }
 div.cont div.mainPromoRotator ul.menuItems li {display: block; float: left; margin-top: 10px; padding: 0 13px; height: 34px; overflow: hidden; }
 div.cont div.mainPromoRotator ul.menuItems li.active a {color: #00ace7; }
-div.cont div.mainPromoRotator ul.menuItems li a {font-size: 14px; font-family:'myfontRegular', arial, sans-serif; line-height: 34px; color: #fff; display: block; width: auto; height: 34px; overflow: hidden; }
+div.cont div.mainPromoRotator ul.menuItems li a {font-size: 14px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; line-height: 34px; color: #fff; display: block; width: auto; height: 34px; overflow: hidden; }
 div.cont div.mainPromoRotator ul.menuItems li a:hover {text-decoration: none; }
 
 div.mainPromoRotator.light-theme div.menuItemsContainer div.jcarousel-prev,
@@ -521,12 +521,12 @@ div.cont div.promoCarousel ul li ul li a {
 
 
 /* cont */
-div.cont h1 {position: relative; margin: 16px 20px 0px 20px; font-size: 38px; font-weight: 700; line-height: 48px; color: #176584; font-family:'myfontBold', arial, sans-serif; /*overflow: hidden;*/}
+div.cont h1 {position: relative; margin: 16px 20px 0px 20px; font-size: 38px; font-weight: 700; line-height: 48px; color: #176584; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; /*overflow: hidden;*/}
 div.cont h1 small {display: block; font-size: 15px; font-weight: normal; font-style: italic; line-height: 18px; color: #d95900;}
-div.cont h2 {margin: 24px 20px 0px 20px; font-size: 24px; font-weight: normal; line-height: 29px; color: #22292e; font-family:'myfontBold', arial, sans-serif;}
-div.cont h3 {margin: 24px 20px 0px 20px; font-size: 18px; font-weight: normal; line-height: 21px; color: #22292e; font-family:'myfontBold', arial, sans-serif;}
+div.cont h2 {margin: 24px 20px 0px 20px; font-size: 24px; font-weight: normal; line-height: 29px; color: #22292e; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;}
+div.cont h3 {margin: 24px 20px 0px 20px; font-size: 18px; font-weight: normal; line-height: 21px; color: #22292e; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;}
 div.cont h3.big {font-size: 20px; line-height: 24px;}
-div.cont h4 {margin: 24px 20px 0px 20px; font-size: 16px; font-weight: bold; line-height: 19px; color: #22292e; font-family:'myfontRegular', arial, sans-serif;}
+div.cont h4 {margin: 24px 20px 0px 20px; font-size: 16px; font-weight: bold; line-height: 19px; color: #22292e; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;}
 div.cont h5 {margin: 16px 20px 0px 20px; font-size: 15px; font-weight: bold; line-height: 18px; color: #22292e;}
 div.cont h6 {margin: 16px 20px 0px 20px; font-size: 13px; font-weight: bold; line-height: 16px; color: #22292e;}
 div.cont h2.mark {margin-left: 20px; margin-right: 20px; padding: 0px 10px 11px 0; border-bottom: solid 1px #c9db03;}
@@ -635,7 +635,7 @@ div.cont a.fb {display: inline-block; height: 16px; margin: 2px 0px 0px 0px; pad
 div.cont a.iw {display: inline-block; height: 16px; margin: 2px 0px 0px 0px; padding: 1px 0px 1px 25px; background: url('/assets/i/icons.gif') 0px -1000px no-repeat; text-decoration: none;}
 div.cont a.yt {display: inline-block; height: 16px; margin: 2px 0px 0px 0px; padding: 1px 0px 1px 25px; background: url('/assets/i/icons.gif') 0px -1100px no-repeat; text-decoration: none;}
 
-div.cont span.required {position: relative; display: inline-block; font-family: tahoma, arial, sans-serif; font-size: 14px; font-style: normal; font-weight: normal; text-decoration: none; line-height: 16px; vertical-align: baseline; color: #ec1313;}
+div.cont span.required {position: relative; display: inline-block; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 14px; font-style: normal; font-weight: normal; text-decoration: none; line-height: 16px; vertical-align: baseline; color: #ec1313;}
 
 div.cont div.hr {float: none; clear: both; height: 1px; overflow: hidden; margin: 18px 20px 0px 20px; background: #cfd4d8;}
 div.cont hr {float: none; clear: both; height: 1px; overflow: hidden; margin: 16px 20px 0px 20px; background: #cfd4d8;}
@@ -763,7 +763,7 @@ div.cont table.v2 tbody tr td:first-child {border-left: none;}
 
 div.cont table.v2 tbody tr.odd {background: #EEF1F1;}
 div.cont table.v2 tbody tr.even {background: #F6F7F7;}
-div.cont table.v2 tbody tr.heading td {font-family:'myfontRegular', arial, sans-serif; font-size: 16px; font-weight: bold; line-height: 22px; text-align: cetner; color: #474b4e; border-top: solid 1px #C1C5C8; border-bottom: solid 1px #C1C5C8; background: #D6D9DB;}
+div.cont table.v2 tbody tr.heading td {font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 16px; font-weight: bold; line-height: 22px; text-align: cetner; color: #474b4e; border-top: solid 1px #C1C5C8; border-bottom: solid 1px #C1C5C8; background: #D6D9DB;}
 div.cont table.v2 tbody tr.heading + tr td {border-top: none;}
 
 div.cont table.v2 tfoot {}
@@ -806,7 +806,7 @@ div.cont .tabsheetHandler .tabsheetHandler .tabsheetHandler.ts6 .s6,
 div.cont .tabsheetHandler .tabsheetHandler .tabsheetHandler.ts7 .s7 {display: block; position: relative; left: 0px; top: 0px; visibility: visible;}
 
 div.cont div.tabsheet {width: 776px; margin: 16px 0px 0px 20px; padding: 0px 0px 0px 0px; overflow: visible; border-bottom: solid 1px #CFD4D8;}
-div.cont div.tabsheet div.tabs {height: 33px; margin: 0px; padding: 9px 0px 0px 0px; overflow: visible; color: #ffffff; font-family: arial, sans-serif; font-size: 15px; line-height: 18px; border: none 0px; background: url('/assets/i/tabs.gif') 0px 41px no-repeat; z-index: 401;}
+div.cont div.tabsheet div.tabs {height: 33px; margin: 0px; padding: 9px 0px 0px 0px; overflow: visible; color: #ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 15px; line-height: 18px; border: none 0px; background: url('/assets/i/tabs.gif') 0px 41px no-repeat; z-index: 401;}
 div.cont div.tabsheet div.tabs:after {content: '&nbsp;'; position: relative; display: block; float: none; clear: both; height: 0px; margin: 0px; padding: 0px; border: none 0px; overflow: hidden; visibility: hidden;}
 div.cont div.tabsheet div.tabs ul {display: block; left: 0px; top: 0px; height: 33px; margin: 0px 0px 0px 0px; padding: 0px; overflow: visible; list-style: none; white-space: nowrap;}
 div.cont div.tabsheet div.tabs ul li {position: relative; display: block; float: left; clear: none; width: auto; height: 33px; margin: 0px 0px 0px 0px; padding: 0px 0px 0px 0px; overflow: visible; list-style: none; white-space: nowrap;}
@@ -989,7 +989,7 @@ div.cont div.box div.tl {left: 0px; top: 0px; background-position: 0px 0px;}
 div.cont div.box div.tr {right: 0px; top: 0px; background-position: -6px 0px;}
 div.cont div.box div.bl {left: 0px; bottom: 0px; background-position: 0px -6px;}
 div.cont div.box div.br {right: 0px; bottom: 0px; background-position: -6px -6px;}
-div.cont div.box h6 {margin: 0px 20px 0px 19px; color: #ffffff; font-family:'myfontRegular', arial, sans-serif; font-size: 18px; font-style: italic; font-weight: normal; line-height: 21px;}
+div.cont div.box h6 {margin: 0px 20px 0px 19px; color: #ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 18px; font-style: italic; font-weight: normal; line-height: 21px;}
 div.cont div.box h6 a {position: relative; display: block; color: #ffffff; text-decoration: none;}
 div.cont div.box p {margin: 8px 20px 0px 20px; color: #ffffff; font-size: 11px; line-height: 16px;}
 div.cont div.content div.sider.sider2 div.box p {margin: 8px 20px 0px 20px;}
@@ -1004,7 +1004,7 @@ div.cont div.box_brown {background-color: #BCA269; background-position: -930px -
 div.cont div.box_green {background-color: #778923; background-position: -1230px -50px;}
 div.cont div.box_link {margin-top: 16px; margin-bottom: 16px; padding: 6px 0px 4px 0px; background-color: #778923; background-position: 0px center;}
 div.cont div.box_link p {margin: 0px 10px 0px 10px; padding: 0px;}
-div.cont div.box_link p a { display: block; width: 161px; padding: 10px 70px 10px 10px; color: #ffffff; text-decoration: none; font-family:'myfontRegular', arial, sans-serif; font-size: 15px; font-weight: normal; line-height: 18px; background: url('/assets/i/box_link.gif') right center no-repeat;}
+div.cont div.box_link p a { display: block; width: 161px; padding: 10px 70px 10px 10px; color: #ffffff; text-decoration: none; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 15px; font-weight: normal; line-height: 18px; background: url('/assets/i/box_link.gif') right center no-repeat;}
 div.cont div.box_product {margin-top: 16px; padding-top: 16px; background-color: #F2F2F2; background-position: -1500px 0px;}
 div.cont div.box_product img {display: block; float: left; clear: none; width: 88px; height: 132px; overflow: hidden; margin: -2px -88px 0px 10px;}
 div.cont div.box_product h6 {margin-left: 108px; color: #00A6D6; font-style: normal; font-weight: bold; font-size: 15px; line-height: 18px;}
@@ -1028,7 +1028,7 @@ div.cont div.box_orange p #mapoverlay { background:none; padding-bottom: 10px; p
 
 /* cont - related */
 div.cont div.related {width: auto; margin: 16px 20px 0px 20px; padding: 0px 0px 0px 0px; overflow: hidden; border-top: solid 4px #cfd4d8; border-bottom: solid 1px #cfd4d8; font-size: 12px; line-height: 16px; color: #949ca1;}
-div.cont div.related h6 {margin: 0px 20px 0px 9px; padding: 21px 0px 20px 0px; color: #45555f; font-family:'myfontRegular', arial, sans-serif; font-size: 16px; font-style: italic; font-weight: normal; line-height: 19px;}
+div.cont div.related h6 {margin: 0px 20px 0px 9px; padding: 21px 0px 20px 0px; color: #45555f; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 16px; font-style: italic; font-weight: normal; line-height: 19px;}
 div.cont div.related p {margin: 0px 0px 0px 0px; padding: 8px 20px 7px 20px; border-top: solid 1px #cfd4d8;}
 div.cont div.related ul {margin: 0px 0px 0px 0px; list-style: none;}
 div.cont div.related ul li {display: block; list-style: none; margin: 0px 0px 0px 0px; padding: 8px 20px 7px 20px; border-top: solid 1px #cfd4d8; background: url('/assets/i/bull.gif') -90px -186px no-repeat;}
@@ -1065,7 +1065,7 @@ div.cont div.content div.sharing div.share div.em {position: absolute; right: 0p
 /* /cont - others */
 
 /* cont/side */
-div.cont div.side div.menu {width: 180px; font-family: arial, sans-serif; font-size: 12px; line-height: 15px; margin: 20px 0 0 0;}
+div.cont div.side div.menu {width: 180px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 12px; line-height: 15px; margin: 20px 0 0 0;}
 
 div.cont div.side div.menu ul {position: relative; display: block; width: 180px; height: auto; margin: 0px; padding: 0px; overflow: visible; list-style: none; background: none;}
 div.cont div.side div.menu ul li {position: relative; display: block; width: 180px; height: auto; margin: 0px; padding: 0px; overflow: visible; list-style: none; background: none; z-index: 1;}
@@ -1124,17 +1124,17 @@ div.cont div.content div.promo.press-item {width: auto; margin-right: 20px;}
 div.cont div.content div.highlight1 {margin: 16px 20px 0px 20px;}
 div.cont div.content div.highlight1 p.highlight1 {margin-top: 0px;}
 div.cont div.content p.highlight1 {margin-left: 0px; margin-right: 0px; padding: 0px 20px 20px 20px; background: #cfd4d8 url('/assets/i/highlight1.png') right bottom no-repeat;}
-div.cont div.content p.highlight1 em {display: block; height: 19px; margin: 0px -20px 10px -20px; padding: 15px 20px 6px 20px; background: #d95900 url('/assets/i/highlight1.png') left top no-repeat; border-bottom: solid 2px #ffffff; color: #ffffff; font-family:'myfontRegular', arial, sans-serif; font-size: 16px; font-style: normal; font-weight: bold; line-height: 19px;}
+div.cont div.content p.highlight1 em {display: block; height: 19px; margin: 0px -20px 10px -20px; padding: 15px 20px 6px 20px; background: #d95900 url('/assets/i/highlight1.png') left top no-repeat; border-bottom: solid 2px #ffffff; color: #ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 16px; font-style: normal; font-weight: bold; line-height: 19px;}
 
 div.cont div.content div.highlight2 {margin: 16px 20px 0px 20px; background: #ffffff url('/assets/i/highlight2.gif') right bottom no-repeat;}
 div.cont div.content div.highlight2 p.highlight2 {margin-top: 0px;}
 div.cont div.content p.highlight2 {margin-left: 0px; margin-right: 0px; padding: 0px 20px 20px 20px; background: url('/assets/i/highlight2.gif') left top no-repeat;}
-div.cont div.content p.highlight2 em {display: block; height: 19px; margin: 0px 0px 0px 0px; padding: 21px 0px 16px 0px; border: none 0px; color: #d95900; font-family:'myfontRegular', arial, sans-serif; font-size: 16px; font-style: normal; font-weight: bold; line-height: 19px;}
+div.cont div.content p.highlight2 em {display: block; height: 19px; margin: 0px 0px 0px 0px; padding: 21px 0px 16px 0px; border: none 0px; color: #d95900; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 16px; font-style: normal; font-weight: bold; line-height: 19px;}
 
 div.cont div.content div.highlight3 {width: 358px; margin: 16px 20px 0px 20px; background: #ffffff url('/assets/i/highlight2.gif') right bottom no-repeat;}
 div.cont div.content div.highlight3 p.highlight3 {margin-top: 0px;}
 div.cont div.content p.highlight3 {margin-left: 0px; margin-right: 0px; padding: 0px 20px 20px 20px; background: url('/assets/i/highlight2.gif') left top no-repeat;}
-div.cont div.content p.highlight3 em {display: block; height: 19px; margin: 0px 0px 0px 0px; padding: 21px 0px 16px 0px; border: none 0px; color: #d95900; font-family:'myfontRegular', arial, sans-serif; font-size: 16px; font-style: normal; font-weight: bold; line-height: 19px;}
+div.cont div.content p.highlight3 em {display: block; height: 19px; margin: 0px 0px 0px 0px; padding: 21px 0px 16px 0px; border: none 0px; color: #d95900; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 16px; font-style: normal; font-weight: bold; line-height: 19px;}
 
 /* highlight1 uj valtozata. A nemo design elesitese utan a highlight1 kinezetet is at kell irni erre */
 div.cont div.content div.highlight4 {
@@ -1160,7 +1160,7 @@ div.cont div.content p.highlight4 em {
 	background: transparent url('/assets/i/highlight4.gif') right top no-repeat;
 	border-bottom: solid 2px #ffffff;
 	color: #000;
-	font-family:'myfontRegular', arial, sans-serif;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	font-size: 16px;
 	font-style: normal;
 	font-weight: bold;
@@ -1188,14 +1188,14 @@ div.cont div.content .slide-title.open {background: url(/assets/i/slider_expand_
 div.cont div.content .slide-hide {padding:0 20px 10px 30px;}
 div.cont div.content .slide-content {margin:0;padding:0;}
 
-div.cont div.content h3.grey-slide-title {font-family:'myfontRegular',Arial,sans-serif;font-size:14px; height:43px;line-height:43px;margin:10px 20px 10px 20px;padding:0;padding-left:15px; cursor:pointer;background:#fff url(/assets/i/grey_slider_expand_arrows.png) 98% 9px no-repeat;color:#22292E; border: solid 1px #00ACE7; border-radius: 7px 7px 7px 7px;}
-div.cont div.content h3.green-slide-title {font-family:'myfontRegular',Arial,sans-serif;font-size:14px; height:43px;line-height:43px;margin:10px 20px 10px 20px;padding:0;padding-left:15px; cursor:pointer;background:#729b04 url(/assets/i/grey_slider_expand_arrows.png) 98% 9px no-repeat;color:white;}
+div.cont div.content h3.grey-slide-title {font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;font-size:14px; height:43px;line-height:43px;margin:10px 20px 10px 20px;padding:0;padding-left:15px; cursor:pointer;background:#fff url(/assets/i/grey_slider_expand_arrows.png) 98% 9px no-repeat;color:#22292E; border: solid 1px #00ACE7; border-radius: 7px 7px 7px 7px;}
+div.cont div.content h3.green-slide-title {font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;font-size:14px; height:43px;line-height:43px;margin:10px 20px 10px 20px;padding:0;padding-left:15px; cursor:pointer;background:#729b04 url(/assets/i/grey_slider_expand_arrows.png) 98% 9px no-repeat;color:white;}
 div.cont div.content h3.green-slide-title:first-child {margin-top: 80px;}
 div.cont div.content h3.grey-slide-title.open {background-position: 98% -34px;}
 div.cont div.content h3.grey-slide-hide {padding:10px;}
 div.cont div.content h3.grey-slide-content {margin:0;padding:0;}
 
-div.cont div.content p.green-slide-title {font-family:Arial,sans-serif;font-size:14px;margin:5px 0px;padding:0 0 0 20px;cursor:pointer;line-height:24px;display:block;height:20px;width:auto;background:url("/assets/i/bull.gif") no-repeat scroll -143px -140px transparent;color:#0A7EA4;font-weight:bold;}
+div.cont div.content p.green-slide-title {font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;font-size:14px;margin:5px 0px;padding:0 0 0 20px;cursor:pointer;line-height:24px;display:block;height:20px;width:auto;background:url("/assets/i/bull.gif") no-repeat scroll -143px -140px transparent;color:#0A7EA4;font-weight:bold;}
 div.cont div.content p.green-slide-title div.tl, div.cont div.content p.green-slide-title div.bl, div.cont div.content p.green-slide-title div.tr, div.cont div.content p.green-slide-title div.br {display:none;}
 div.cont div.content div.grey-slide-content {padding:5px 20px 10px 20px;}
 div.cont div.content.hipernet-faq div.grey-slide-content {color:#0A7EA4;}
@@ -1213,7 +1213,7 @@ div.cont div.content h3.green-slide-title.lime:first-child {margin-top:70px;}
 /* /lime slider */
 
 
-div.cont div.content .grey-slide-title {font-family:'myfontRegular',Arial,sans-serif;font-size:14px; height:43px;line-height:43px;margin:10px 0 0 30px;padding:0;padding-left:15px; cursor:pointer;background:#e4e5e7 url(/assets/i/grey_slider_expand_arrows.png) 98% 9px no-repeat;color:#22292E;}
+div.cont div.content .grey-slide-title {font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;font-size:14px; height:43px;line-height:43px;margin:10px 0 0 30px;padding:0;padding-left:15px; cursor:pointer;background:#e4e5e7 url(/assets/i/grey_slider_expand_arrows.png) 98% 9px no-repeat;color:#22292E;}
 div.cont div.content .grey-slide-title.open {background-position: 98% -34px;}
 div.cont div.content .grey-slide-hide {padding:10px;}
 div.cont div.content .grey-slide-content {margin:0;padding:0;}
@@ -1248,7 +1248,7 @@ div.cont fieldset span.fl{float:left;margin:0 10px;}
 div.cont fieldset legend {display: none;}
 div.cont fieldset input,
 div.cont fieldset select,
-div.cont fieldset textarea {font-family: arial, sans-serif; font-size: 12px; line-height: 15px; margin: 0px; padding: 0px; border-color: #fff; border: none 0px; background: #fff; color: #22292e;resize:none;}
+div.cont fieldset textarea {font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 12px; line-height: 15px; margin: 0px; padding: 0px; border-color: #fff; border: none 0px; background: #fff; color: #22292e;resize:none;}
 div.cont fieldset label {margin: 16px 20px 0px 20px; font-size: 15px; font-weight: bold; line-height: 18px; color: #22292e;}
 div.cont fieldset input.readonly,
 div.cont fieldset textarea.readonly {}
@@ -1257,7 +1257,7 @@ div.cont fieldset div.field:after {content: '&nbsp;'; position: relative; displa
 div.cont fieldset div.field div.message{clear:left;color:#ec5100;font:bold 14px/36px arial;}
 div.cont fieldset div.field p.message{clear:left;color:#ec5100;font:normal 12px arial;padding:5px 0 5px 212px;}
 div.cont fieldset div.field label {display: inline-block; float: left; clear: none; width: 212px; margin: 0px 16px 0px 0px; padding: 8px 0px 7px 0px; font-size: 12px; font-weight: normal; line-height: 15px;}
-div.cont fieldset div.field label.required span {position: relative; display: inline-block; margin: 0px; padding: 0px; overflow: visible; font-family: tahoma, arial, sans-serif; font-size: 12px; font-style: normal; font-weight: normal; text-decoration: none; line-height: 13px; color: #d95900;}
+div.cont fieldset div.field label.required span {position: relative; display: inline-block; margin: 0px; padding: 0px; overflow: visible; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 12px; font-style: normal; font-weight: normal; text-decoration: none; line-height: 13px; color: #d95900;}
 div.cont fieldset div.field ins {display: inline-block; float: left; clear: none; width: auto; margin: 0px 8px 0px 0px; padding: 8px 0px 7px 0px; font-style: normal; font-weight: normal; text-decoration: none;}
 div.cont fieldset div.field div.input {display: inline-block; float: left; clear: none; width: 304px; height: 30px; margin: 0px 8px 0px 0px; padding: 0px 0px 0px 0px; overflow: hidden; background: url('/assets/i/form.gif') 0px 0px no-repeat;}
 div.cont fieldset div.field div.input input {position: absolute; left: 8px; top: 3px; width: 288px; height: 15px; margin: 0px; padding: 5px 0px 4px 0px; overflow: hidden;}
@@ -1331,9 +1331,9 @@ div.cont div.content div.search form fieldset {float: left; clear: both; width: 
 div.cont div.content div.search form fieldset.keyword {width: 748px; height: 48px; margin: 0px; padding: 0px; overflow: hidden; background: url('/assets/i/search.gif') 0px 0px no-repeat;}
 div.cont div.content div.search form fieldset.keyword div.field {position: absolute; left: 0px; top: 0px; width: 1px; height: 1px; margin: 0px; padding: 0px; overflow: visible;}
 div.cont div.content div.search form fieldset.keyword div.field.keyword {position: absolute; left: 14px; top: 12px; width: 590px; height: 24px; overflow: hidden;}
-div.cont div.content div.search form fieldset.keyword div.field.keyword input {position: absolute; left: 0px; top: 0px; width: 590px; height: 21px; margin: 0px; padding: 2px 0px 1px 0px; overflow: hidden; border: none 0px; color: #45555f; background: transparent; font-family: arial, sans-serif; font-size: 18px; font-weight: normal; line-height: 21px;}
+div.cont div.content div.search form fieldset.keyword div.field.keyword input {position: absolute; left: 0px; top: 0px; width: 590px; height: 21px; margin: 0px; padding: 2px 0px 1px 0px; overflow: hidden; border: none 0px; color: #45555f; background: transparent; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 18px; font-weight: normal; line-height: 21px;}
 div.cont div.content div.search form fieldset.keyword div.field.submit {position: absolute; left: 625px; top: 3px; width: 120px; height: 42px; overflow: hidden;}
-div.cont div.content div.search form fieldset.keyword div.field.submit label {position: absolute; left: 0px; top: 13px; width: 96px; height: 18px; margin: 0px; padding: 0px; overflow: hidden; text-align: center; font-size: 14px; font-weight: bold; line-height: 18px; color: #ffffff; font-family: arial, sans-serif; text-transform: uppercase;}
+div.cont div.content div.search form fieldset.keyword div.field.submit label {position: absolute; left: 0px; top: 13px; width: 96px; height: 18px; margin: 0px; padding: 0px; overflow: hidden; text-align: center; font-size: 14px; font-weight: bold; line-height: 18px; color: #ffffff; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; text-transform: uppercase;}
 div.cont div.content div.search form fieldset.keyword div.field.submit input {position: absolute; left: 0px; top: 0px; width: 120px; height: 42px; margin: 0px; padding: 0px; overflow: hidden; border: none 0px; text-align: center; cursor: pointer; opacity: 0.01; background: #00a6d6;}
 div.cont div.content div.search form fieldset.terms {width: 756px; height: 32px; margin: 8px 0px 0px 0px; padding: 0px; overflow: hidden; background: none;}
 div.cont div.content div.search form fieldset.terms div.field {float: left; clear: none; width: 244px; height: 32px; margin: 0px 8px 0px 0px; padding: 0px; overflow: hidden; background: url('/assets/i/search.gif') 0px -100px no-repeat;}
@@ -1346,7 +1346,7 @@ div.cont div.content div.results > * {font-size: 13px; line-height: 16px; letter
 div.cont div.content div.results div {font-size: 13px; line-height: 16px; letter-spacing: 0px;}*/
 div.cont div.content div.results:after {content: '&nbsp;'; position: relative; display: block; float: none; clear: both; height: 0px; margin: 0px; padding: 0px; border: none 0px; overflow: hidden; visibility: hidden;}
 div.cont div.content div.results h5 {float: none; clear: both; width: 736px; margin: 16px 0px 16px 20px; padding: 7px 30px 6px 10px; overflow: hidden; font-size: 16px; font-weight: bold; line-height: 19px; color: #ffffff; background: #949ca1;}
-div.cont div.content div.results div.more {float: none; clear: both; width: 746px; margin: 0px 0px 0px 20px; padding: 11px 30px 1px 0px; overflow: hidden; font-family:'myfontRegular', arial, sans-serif; font-size: 11px; font-weight: normal; line-height: 14px; text-align: right; text-transform: uppercase; border-bottom: solid 1px #cfd4d8;}
+div.cont div.content div.results div.more {float: none; clear: both; width: 746px; margin: 0px 0px 0px 20px; padding: 11px 30px 1px 0px; overflow: hidden; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; font-weight: normal; line-height: 14px; text-align: right; text-transform: uppercase; border-bottom: solid 1px #cfd4d8;}
 div.cont div.content div.results div.more a {display: inline-block; padding: 4px 10px 4px 10px; text-decoration: none; background: url('/assets/i/head_foot.gif') right -342px no-repeat;}
 div.cont div.content div.results div.item {width: 532px; margin: 8px 20px 0px 20px; padding: 8px 10px 8px 10px; overflow: hidden;}
 div.cont div.content div.results div.item:hover {background-color: #f0f0f1;}
@@ -1405,7 +1405,7 @@ div.cont div.content div.inner div.tabsheet table {width: 500px;}
 /* /cont/content/inner */
 
 /* cont/content/sider */
-div.cont div.content div.sider h5 {margin: 16px 20px 16px 20px; font-family:'myfontRegular', arial, sans-serif; font-weight: normal;}
+div.cont div.content div.sider h5 {margin: 16px 20px 16px 20px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: normal;}
 div.cont div.content div.sider div.box {width: 220px;}
 div.cont div.content div.sider div.related {width: 220px; margin: 16px 0px 0px 0px;}
 /* /cont/content/sider */
@@ -1424,13 +1424,13 @@ div.cont div.content div.sider2 div.related {width: 250px; margin: 16px 0px 0px 
 /* cont/index pages - special contents */
 /* --------------- altalanos definiciok -------------------------- */
 .static { position: static; }
-form input { border-left: 1px solid #cfd4d8; border-top: 1px solid #cfd4d8; border-bottom: 1px solid #cfd4d8; background-color: #fff; color: #45555f; font-size: 13px; font-family: Arial, sans-serif; padding:8px 0 6px 8px; -moz-border-radius-topleft: 4px; -moz-border-radius-bottomleft: 4px; -webkit-border-top-left-radius: 4px; -webkit-border-bottom-left-radius: 4px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; float: left; }
-button { width: 100px; text-align: center; font-family:'myfontRegular',Arial, sans-serif; font-size: 11px; font-weight: bold; color: #fff; padding: 7px 0; line-height: 18px; border: 0; float: left; text-transform: uppercase; }
+form input { border-left: 1px solid #cfd4d8; border-top: 1px solid #cfd4d8; border-bottom: 1px solid #cfd4d8; background-color: #fff; color: #45555f; font-size: 13px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; padding:8px 0 6px 8px; -moz-border-radius-topleft: 4px; -moz-border-radius-bottomleft: 4px; -webkit-border-top-left-radius: 4px; -webkit-border-bottom-left-radius: 4px; border-top-right-radius: 4px; border-bottom-right-radius: 4px; float: left; }
+button { width: 100px; text-align: center; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; font-weight: bold; color: #fff; padding: 7px 0; line-height: 18px; border: 0; float: left; text-transform: uppercase; }
 div.select { height: 32px; padding: 0; background: transparent url(/assets/i/bg/form-elements.gif) no-repeat 0 -42px; margin-right: 4px; }
 div.select select { filter:alpha(opacity=0.1); -moz-opacity:0.01; -khtml-opacity: 0.01; opacity: 0.01; position: absolute; left: 2px; top: 7px; z-index: 7; color: #45555f; font-size: 13px; }
 div.select div.bg { background: transparent url(/assets/i/bg/form-elements.gif) no-repeat right 0; margin: 0 0 0 4px; height: 32px; }
 div.select div.bg button { border: 0; width: 26px; height: 22px !important; border-left: 1px solid #e4e5e6; background: transparent url(/assets/i/bg/form-elements.gif) no-repeat right -51px !important; position: absolute; right: 1px; top: 5px; outline: 0; z-index: 6; }
-div.select input { width: auto; position: absolute; left: 7px; top: 10px; z-index: 5; color: #45555f; font-size: 13px; font-family: Arial, sans-serif; border: 0; padding: 0; }
+div.select input { width: auto; position: absolute; left: 7px; top: 10px; z-index: 5; color: #45555f; font-size: 13px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; border: 0; padding: 0; }
 div.select.telprefix { width: 90px; float: left; }
 div.select.telprefix select { width: 82px; }
 div.select.telprefix input { width: 55px !important; }
@@ -1438,11 +1438,11 @@ div.select.mobiletype { width: 128px; float: left; }
 div.select.mobiletype select { width: 123px; }
 div.select.mobiletype input { width: 94px !important; }
 div.cont div.box-gradient { float: left; }
-div.cont div.box-gradient h1 { color: #45555f; font-size: 15px; font-weight: normal; margin: 10px 20px 0px 19px; font-family:'myfontRegular', Arial, sans-serif; padding-bottom: 5px; line-height: 15px}
+div.cont div.box-gradient h1 { color: #45555f; font-size: 15px; font-weight: normal; margin: 10px 20px 0px 19px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; padding-bottom: 5px; line-height: 15px}
 
 div.cont div.box-gradient > div { float: left; }
 div.cont div.box-gradient > div:last-child { background: transparent url(/assets/i/bg/box-gradient.gif) repeat 0 0; }
-div.cont div.box-gradient > div h2 { margin: 5px 20px 0px 22px; font-size: 13px; color: #22292e; font-family:'myfontRegular', Arial,sans-serif; font-weight: normal; }
+div.cont div.box-gradient > div h2 { margin: 5px 20px 0px 22px; font-size: 13px; color: #22292e; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: normal; }
 div.cont div.box-gradient > div p { margin: 0 0 10px 23px; font-size: 11px; }
 
 /* --------------- fooldal -------------------------- */
@@ -1462,7 +1462,7 @@ div.cont #news-scroll div ul.items li a span.corners { display: block; width: 16
 div.cont #news-scroll div ul.items li a span { color:#FFFFFF; font-size:11px; left:19px; line-height:15px; margin-right:20px; top:176px; }
 div.cont #news-scroll div ul.items li a strong { font-weight: bold; font-size: 12px; display: block; }
 div.cont #news-scroll div.indicator { top: 335px; left: 0; height: 32px; width: 1000px; border-bottom: 1px solid #cfd4d8; }
-div.cont #news-scroll div.indicator a { display: block; font-size: 11px; text-transform: uppercase; color: #00a6d6; text-decoration: none; font-family:'myfontRegular', Arial, sans-serif; float: right; margin: 8px 25px 0 0; padding: 3px 13px 3px 3px; background: transparent url(/assets/i/bull.gif) no-repeat -10px -193px; }
+div.cont #news-scroll div.indicator a { display: block; font-size: 11px; text-transform: uppercase; color: #00a6d6; text-decoration: none; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; float: right; margin: 8px 25px 0 0; padding: 3px 13px 3px 3px; background: transparent url(/assets/i/bull.gif) no-repeat -10px -193px; }
 div.cont #news-scroll div.indicator ul { width: 70px; height: 31px; position: absolute; left: 50%; top: 0; margin: 0;}
 div.cont #news-scroll div.indicator ul li { float: left; padding: 0 9px 0 0; margin: 0;}
 div.cont #news-scroll div.indicator ul li a { width: 13px; height: 32px; display: block; background: transparent url(/assets/i/bg/indicator-page.jpg) no-repeat -13px 0; text-indent: -10000px; margin: 0; padding: 0; }
@@ -1610,13 +1610,13 @@ div.cont div.narrow.questionlist ul li a { font-weight: normal; }
 
 
 div.cont div.questionlist { width: 358px; float: left; margin: 15px 0 0 8px; padding: 0 10px; }
-div.cont div.questionlist h3 { font-size: 11px; font-weight: bold; margin: 0; padding: 12px 10px 0 10px; line-height: 11px; text-transform: uppercase; font-family:'myfontRegular', Arial, sans-serif; color: #45555f; border-top: 1px solid #cfd4d8; }
-div.cont div.questionlist p { color: #00a6d6; font-size: 12px; font-weight: bold; font-family: Arial, sans-serif; margin: 6px 10px 15px 10px; }
+div.cont div.questionlist h3 { font-size: 11px; font-weight: bold; margin: 0; padding: 12px 10px 0 10px; line-height: 11px; text-transform: uppercase; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; color: #45555f; border-top: 1px solid #cfd4d8; }
+div.cont div.questionlist p { color: #00a6d6; font-size: 12px; font-weight: bold; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; margin: 6px 10px 15px 10px; }
 div.cont div.questionlist ul { border-top: 1px solid #cfd4d8; margin: 0; padding: 5px 0 0 0; }
 div.cont div.questionlist ul li { width: 155px; float: left; background: url("/assets/i/bull.gif") no-repeat scroll -89px -194px transparent; list-style: none; padding: 0 0 0 20px; }
 div.cont div.questionlist ul li a { font-size: 11px; font-weight: bold; line-height: 14px}
 div.footer div.newsletter { left:40px; position:absolute; top:-21px; }
-div.footer div.newsletter h1 { font-size: 13px; font-family:'myfontRegular', Arial, sans-serif; font-weight: normal; margin: 0 0 5px 0; }
+div.footer div.newsletter h1 { font-size: 13px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-weight: normal; margin: 0 0 5px 0; }
 div.footer div.newsletter input { width: 164px; margin: 0 -2px 0 0; }
 div.footer div.newsletter button { background: transparent url(/assets/i/buttons/button.gif) no-repeat 0 0; margin: 0; }
 
@@ -1629,7 +1629,7 @@ body.indexpage div.cont div.itemList div.item div.info span.place a { font-weigh
 body.indexpage div.cont div.itemList div.item { width: 552px; }
 
 body.indexpage div.cont div.itemList div.moreNews{text-align:right;}
-body.indexpage div.cont div.itemList div.moreNews a { display: inline-block; background: url("/assets/i/bull.gif") no-repeat scroll -14px -182px; font-size:11px; padding: 13px 14px 5px 0px; text-transform: uppercase; font-family:'myfontRegular', Arial, sans-serif; }
+body.indexpage div.cont div.itemList div.moreNews a { display: inline-block; background: url("/assets/i/bull.gif") no-repeat scroll -14px -182px; font-size:11px; padding: 13px 14px 5px 0px; text-transform: uppercase; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; }
 body.indexpage div.cont div.itemList div.moreNews a:hover { text-decoration: none; color: #666; }
 
 body.indexpage div.cont div.itemList {
@@ -1676,7 +1676,7 @@ body.indexpage div.cont div.aboutUs div.itemList div.item div.data span.date {
 	margin-bottom: 5px;
 	font-size: 14px;
 	font-weight: 400;
-	font-family:'myfontRegular',arial,sans-serif;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	font-style: italic;
 	color: #729b04;
 }
@@ -1692,7 +1692,7 @@ body.indexpage div.cont div.aboutUs div.itemList div.item div.data h6 {
 	font-size: 16px;
 	line-height: 19px;
 	font-weight: 700;
-	font-family:'myfontRegular',arial,sans-serif;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
 body.indexpage div.cont div.aboutUs div.itemList div.item.hasImage div.data h6 {
@@ -1874,7 +1874,7 @@ body.indexpage div.contacts h2 {
 	margin-top: 0;
 	font-size: 28px;
 	font-weight: 700;
-	font-family:'myfontRegular',arial,sans-serif;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 
 }
 body.indexpage div.contacts h5 {font-weight: normal;}
@@ -1908,7 +1908,7 @@ div#popupwrp div.imageBox div.viewer div.info div.image,
 div#popupwrp div.imageBox div.viewer div.info div.image img {position: relative; display: block; width: 471px; height: 322px; margin: 0px; padding: 0px; overflow: hidden;}
 div#popupwrp div.imageBox div.viewer span.title{ display:block; width:200px; float: right; left: auto; padding:20px 10px 0 10px; font-size:11px; line-height: 16px; font-weight: bold; text-align: right; letter-spacing: normal; }
 div#popupwrp div.imageBox div.viewer span.description{ display:block; width:200px; float: left; left: auto; padding:20px 10px 0 10px; font-size:11px; line-height: 16px; letter-spacing: normal; }
-div#popupwrp div.imageBox div.viewer span.counter{ color:#949ca1; text-align: right; font-size: 24px; line-height: 24px; height: 24px; font-family:'myfontRegular',arial,sans-serif; letter-spacing: normal; display: block; position: absolute; bottom:65px; right: 110px; left: auto; }
+div#popupwrp div.imageBox div.viewer span.counter{ color:#949ca1; text-align: right; font-size: 24px; line-height: 24px; height: 24px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; letter-spacing: normal; display: block; position: absolute; bottom:65px; right: 110px; left: auto; }
 div#popupwrp div.imageBox div.viewer a.prev,
 div#popupwrp div.imageBox div.viewer a.next{ position: relative;  height: 322px; width:50px; display:block; float: left; clear: none; overflow: hidden; background:url('/assets/i/popup_paginator.png') no-repeat scroll 0px 0px #ffffff; text-indent: -99999px;}
 div#popupwrp div.imageBox div.viewer a.next{ background-position: -50px 0px; }
@@ -1946,16 +1946,16 @@ div#popupwrp div.videoBox div.viewer a.next{ background-position: -50px -56px; }
 div#popupwrp div.pressForm{ margin-left:-315px; }
 div#popupwrp div.pressForm form{ position: relative; margin:0; padding:36px 50px 54px 40px; width:541px; height:116px; background:url('/assets/i/popup_pressform.png') no-repeat scroll 0 0 transparent; }
 div#popupwrp div.pressForm form fieldset{ margin: 0; padding: 0; border:none; position: relative; display: block; }
-div#popupwrp div.pressForm form fieldset legend{ position: absolute; top:0px; left:0px; color:#22292e; font-family:'myfontRegular',arial, sans-serif; font-size: 18px; line-height: 22px; display: inline; margin: 0; padding: 0; }
+div#popupwrp div.pressForm form fieldset legend{ position: absolute; top:0px; left:0px; color:#22292e; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 18px; line-height: 22px; display: inline; margin: 0; padding: 0; }
 div#popupwrp div.pressForm form div.element{ display:block; float: left; height:32px; padding-top: 37px; margin-right: 15px; }
 div#popupwrp div.pressForm form div.element.button{ margin-right: 0px; margin-left: 2px; }
 div#popupwrp div.pressForm form div.element label{ display:block; float:left; color:#45555f; font-size: 11px; line-height: 32px; font-weight: bold; }
 div#popupwrp div.pressForm form div.element div.input{ padding:0 0 0 15px; margin:0; height:32px; float:left; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -92px -120px #fff; }
-div#popupwrp div.pressForm form div.element div.input input { display:block; float: none; border: none; padding:8px 6px 8px 0; margin: 0px; height:16px; font-size: 13px; line-height: 16px; font-family: Arial, sans-serif; color: #45555f; -moz-border-radius: none; -webkit-border-radius: none; border-radius: none; background: url('/assets/i/itemlist_bg.png') no-repeat scroll right -370px #fff; }
+div#popupwrp div.pressForm form div.element div.input input { display:block; float: none; border: none; padding:8px 6px 8px 0; margin: 0px; height:16px; font-size: 13px; line-height: 16px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; color: #45555f; -moz-border-radius: none; -webkit-border-radius: none; border-radius: none; background: url('/assets/i/itemlist_bg.png') no-repeat scroll right -370px #fff; }
 div#popupwrp div.pressForm form div.element div.input.email{ width:192px; }
 div#popupwrp div.pressForm form div.element div.input.email input{ width:180px; }
 div#popupwrp div.pressForm form div.element div.input.password input{ width:100px; }
-div#popupwrp div.pressForm form div.element button { width: 110px; height:32px; cursor: pointer; text-align: center; font-family:'myfontRegular',Arial, sans-serif; font-size: 11px; line-height: 32px; font-weight: bold; color: #fff; padding:0; border:0; float: none; text-transform: uppercase; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -120px -160px #fff; }
+div#popupwrp div.pressForm form div.element button { width: 110px; height:32px; cursor: pointer; text-align: center; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; line-height: 32px; font-weight: bold; color: #fff; padding:0; border:0; float: none; text-transform: uppercase; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -120px -160px #fff; }
 div#popupwrp div.pressForm form div.link{ display:block; float:left; width:208px; margin:15px 0 0 41px; padding:0 0 0 8px; background: url('/assets/i/bull.gif') no-repeat scroll -100px -194px transparent; }
 div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
 /* @end pressForm */
@@ -1964,13 +1964,13 @@ div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
 div.cont div.toolbar { background:url('/assets/i/bg/mobilelist-pager.gif') no-repeat scroll 0 0 #FFFFFF; float: none; clear: both; width: 746px; height: 32px; margin: 27px 0px 0px 20px; padding: 0px; overflow: visible; z-index: 999}
 div.cont div.toolbar.empty { background:url('/assets/i/itemlist_bg.png') no-repeat scroll -100px -120px #FFFFFF; }
 div.cont div.toolbar.pager{ background-image: none; }
-div.cont div.toolbar label { padding: 7px 18px 7px 18px; margin: 1px 0 1px 3px;float: left; clear: none; height: 16px; font-family: arial, sans-serif; font-size: 11px; line-height: 16px; overflow: hidden; background: url("/assets/i/bg/mobilelist-pager.gif") no-repeat scroll right -200px #FFFFFF}
+div.cont div.toolbar label { padding: 7px 18px 7px 18px; margin: 1px 0 1px 3px;float: left; clear: none; height: 16px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; line-height: 16px; overflow: hidden; background: url("/assets/i/bg/mobilelist-pager.gif") no-repeat scroll right -200px #FFFFFF}
 div.cont div.toolbar div.order{ display:block; float:left; clear: none; font-size:11px; line-height: 14px; height: 14px; position: relative; overflow: visible; padding:5px 10px; margin: 4px 0 0 15px; cursor: default; color: #00a6d6; background: #ffffff; }
 div.cont div.toolbar div.on.order{ color: #ffffff; background: #d95900; margin: 9px 0 0 20px; }
 div.cont div.toolbar a { line-height: 16px;}
-div.cont div.toolbar a.zip { position: relative; display: block; float: left; clear: none; height: 24px; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -60px -30px transparent; padding: 0 0 0 21px; color: #fff; font-family: Arial, sans-serif; font-size: 11px; line-height:24px; text-decoration: none; margin: 4px 0 0 4px; }
+div.cont div.toolbar a.zip { position: relative; display: block; float: left; clear: none; height: 24px; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -60px -30px transparent; padding: 0 0 0 21px; color: #fff; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; line-height:24px; text-decoration: none; margin: 4px 0 0 4px; }
 div.cont div.toolbar a.zip span { display: block; position: relative; left:0px; height: 24px; font-size: 11px; line-height:24px; padding: 0 10px 0 0; background: url('/assets/i/itemlist_bg.png') no-repeat scroll right -410px transparent; }
-div.cont div.toolbar a.order { display: block; float: left; clear: none; padding: 5px 5px 0 10px; font-family: Arial, sans-serif; font-size:11px; text-decoration: none; margin: 4px 0 0 22px; color: #00a6d6; background: #ffffff; }
+div.cont div.toolbar a.order { display: block; float: left; clear: none; padding: 5px 5px 0 10px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size:11px; text-decoration: none; margin: 4px 0 0 22px; color: #00a6d6; background: #ffffff; }
 div.cont div.toolbar a.on.order{ background: #fff url(/assets/i/bg/mobilelist-pager.gif) no-repeat 0 -42px; color: #fff; margin: 4px 0 0 22px; }
 div.cont div.toolbar a.on.order span { float: right; clear: none; display: block; position: relative; width: 36px; height: 24px; left: 0; top: 0; text-indent: -9999px; overflow: hidden; margin: -5px -5px 0 10px; background: #fff url(/assets/i/bg/mobilelist-pager.gif) no-repeat right -83px; }
 div.cont div.toolbar a.order span.fixed{ float: right; clear: none; display: block; position: relative; width: 3px; height: 24px; left: 0; top: 0; text-indent: -9999px; overflow: hidden; margin: -5px -5px 0 10px; background: #fff; }
@@ -2021,7 +2021,7 @@ div.cont div.itemList {display: block; clear: both; margin: 0; width: 746px; pad
 div.cont div.itemList div.item {display: block; clear: both; background-image: none; margin: 24px 0 0 0; padding: 0; border-bottom: 1px solid #cfd4d8; zoom: 1;}
 div.cont div.itemList div.item div.info {float: left; width: 164px; margin: 0; padding: 0;}
 div.cont div.itemList div.item div.info span {display: block; text-align: right;}
-div.cont div.itemList div.item div.info span.date {color: #D95900; font-family:'myfontRegular',arial,sans-serif; font-size: 14px; line-height: 16px; font-style: italic; padding: 8px 0 3px 0;}
+div.cont div.itemList div.item div.info span.date {color: #D95900; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 14px; line-height: 16px; font-style: italic; padding: 8px 0 3px 0;}
 div.cont div.itemList div.item div.info span.taglist {font-size: 11px; line-height: 16px;}
 div.cont div.itemList div.item div.info span.place {font-size: 11px; line-height: 16px; font-weight: bold;}
 div.cont div.itemList div.item div.data {float: left; width: 582px; margin: 0; padding: 0;}
@@ -2030,7 +2030,7 @@ div.cont div.itemList div.item div.data h6.title {width: 360px; font-size: 18px;
 div.cont div.itemList div.item div.data h6.title a:hover {text-decoration: none;}
 div.cont div.itemList div.item div.data p {margin: 15px 0 15px 30px; padding: 0;}
 div.cont div.itemList div.item div.more {clear: both; display: block; height: 32px;}
-div.cont div.itemList div.item div.more a {padding: 6px 10px 6px 0; width: 50px; height: 20px; display: block; float: right; font-family:'myfontRegular',arial,sans-serif; text-transform: uppercase; font-size: 11px; line-height: 20px; background: url('/assets/i/bull.gif') no-repeat scroll -50px -188px transparent;}
+div.cont div.itemList div.item div.more a {padding: 6px 10px 6px 0; width: 50px; height: 20px; display: block; float: right; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; text-transform: uppercase; font-size: 11px; line-height: 20px; background: url('/assets/i/bull.gif') no-repeat scroll -50px -188px transparent;}
 div.cont div.itemList div.item div.more a:hover {text-decoration: none; color: #666;}
 div.cont div.itemList div.item.rtl {}
 div.cont div.itemList div.item.rtl div.info {float: right;}
@@ -2055,7 +2055,7 @@ div.cont div.itemList{ display:block; clear:both; margin:0; width:746px; padding
 div.cont div.itemList div.item{ display: block; clear:both; background-image: none; margin:24px 0 0 0; padding:0; border-bottom: 1px solid #cfd4d8; zoom:1; }
 div.cont div.itemList div.item div.info{ float:left; width:164px; margin:0; padding:0; }
 div.cont div.itemList div.item div.info span{ display:block; text-align: right; }
-div.cont div.itemList div.item div.info span.date{ color:#D95900; font-family:'myfontRegular',arial,sans-serif; font-size:14px; line-height:16px; font-style: italic; padding:8px 0 3px 0; }
+div.cont div.itemList div.item div.info span.date{ color:#D95900; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size:14px; line-height:16px; font-style: italic; padding:8px 0 3px 0; }
 div.cont div.itemList div.item div.info span.taglist{ font-size: 11px; line-height: 16px; }
 div.cont div.itemList div.item div.info span.place{ font-size: 11px; line-height: 16px; font-weight: bold; }
 div.cont div.itemList div.item div.data{ float:left; width:582px; margin:0; padding:0; }
@@ -2064,7 +2064,7 @@ div.cont div.itemList div.item div.data h6.title{ width:360px; font-size: 18px; 
 div.cont div.itemList div.item div.data h6.title a:hover{ text-decoration: none; }
 div.cont div.itemList div.item div.data p{ margin:15px 0 15px 30px; padding:0; }
 div.cont div.itemList div.item div.more{ clear:both; display:block; height:30px; }
-div.cont div.itemList div.item div.more a{ padding: 6px 10px 6px 0; width:50px; display: block; float: right; font-family:'myfontRegular',arial,sans-serif; text-transform: uppercase; font-size: 11px; line-height: 20px; background:url('/assets/i/bull.gif') no-repeat scroll -50px -187px transparent; }
+div.cont div.itemList div.item div.more a{ padding: 6px 10px 6px 0; width:50px; display: block; float: right; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; text-transform: uppercase; font-size: 11px; line-height: 20px; background:url('/assets/i/bull.gif') no-repeat scroll -50px -187px transparent; }
 div.cont div.itemList div.item div.more a:hover{ text-decoration: none; color:#666; }
 div.cont div.itemList div.item div.wide a{ width: 200px; background-position: 83px -187px; }
 /* @end itemList */
@@ -2078,7 +2078,7 @@ div.cont div.content div.albumList div.item div.rounded{ width:164px; margin: 0 
 div.cont div.content div.albumList div.item div.rounded img{ display:inline; margin: 0; padding: 0; }
 div.cont div.content div.albumList div.item div.info p, div.cont div.content div.albumList div.item div.info span{ display: block; text-align: right; }
 div.cont div.content div.albumList div.item div.info span.title{ font-weight: bold; }
-div.cont div.content div.albumList div.item div.info span.date{ color:#D95900; font-family:'myfontRegular',arial,sans-serif; font-style: italic; padding:8px 0 3px 0; }
+div.cont div.content div.albumList div.item div.info span.date{ color:#D95900; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-style: italic; padding:8px 0 3px 0; }
 div.cont div.content div.albumList div.item div.info p{ margin: 16px 0 0 0; }
 div.cont div.content div.albumList div.item a.more{ display: block; position: absolute; top:15px; left:194px; width:552px; height:112px; background: url('/assets/i/one_percent.png') transparent; }
 div.cont div.content div.albumList div.item a.more span{ display: block; position: absolute; cursor: pointer; top:75px; right:0px; left:auto; z-index: 300; color:#fff; font-size: 11px; line-height: 14px; padding:5px 15px 5px 20px; height: 14px; letter-spacing: normal; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -250px -160px transparent; }
@@ -2177,7 +2177,7 @@ div.footer div.foot div.contentTop {
 
 div.footer div.foot div.contentTop h3 {
 	margin-bottom: 10px;
-	font-family:'myfontRegular', arial, sans-serif;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	font-size: 14px;
 	line-height: 16px;
 	color: #21282e;
@@ -2241,7 +2241,7 @@ div.footer div.foot div.contentTop div.rightBlock span.text { float: left; clear
 div.footer div.foot div.contentTop div.rightBlock span.phone {
 	float: left; clear: none;
 	margin: 3px 0px 0px 10px;
-	font-family:'myfontRegular',Arial,sans-serif;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	font-size: 24px;
 	font-style: italic;
 	font-weight: 700;
@@ -2343,7 +2343,7 @@ div.hint div.inner p {margin: 0px;}
 /* features */
 
 /* karrien/aktualis/external content */
-div.content .externalContent { padding: 0 0 0 30px; font-family: Arial, sans-serif; }
+div.content .externalContent { padding: 0 0 0 30px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; }
 
 /* skins */
 /* /skins */
@@ -2368,7 +2368,7 @@ html.cufon-ready button {
 
 
 /* fooldal valaszto */
-#selMainPage {display: none; width: 560px; height: 61px; overflow: hidden; background-color: #00a6d6; margin: 20px auto 22px auto; padding: 20px 25px 0px 25px; color: #ffffff; font-size: 15px; font-family: Arial, sans-serif; -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;}
+#selMainPage {display: none; width: 560px; height: 61px; overflow: hidden; background-color: #00a6d6; margin: 20px auto 22px auto; padding: 20px 25px 0px 25px; color: #ffffff; font-size: 15px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; -moz-border-radius: 4px; -webkit-border-radius: 4px; border-radius: 4px;}
 #selMainPage strong {margin: 0px 0px 25px 0px; display: block;}
 #selMainPage a {display: block; float: right; padding: 4px 9px 4px 9px; background-color: #fff; color: #00A6D6; font-size:11px; -moz-border-radius: 5px; -webkit-border-radius: 5px; border-radius: 5px;}
 #selMainPage a:hover {text-decoration: none;}
@@ -2390,13 +2390,13 @@ html.cufon-ready button {
 /* /features, plugins styles */
 
 /* Telenor Online Login on index */
-#loginbutton {background:#93a444;color:#fff;font-size:11px;text-transform:uppercase;text-align:center;font-family:'myfontRegular',Arial,sans-serif;display:block;position:absolute;top:70px;right:5px;height:24px;line-height:24px;padding:0 24px;}
+#loginbutton {background:#93a444;color:#fff;font-size:11px;text-transform:uppercase;text-align:center;font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;display:block;position:absolute;top:70px;right:5px;height:24px;line-height:24px;padding:0 24px;}
 #loginbutton:hover {text-decoration:none;}
 #loginbox {position:absolute;top:104px;right:5px;width:340px;height:190px;background:#e5e6e8;z-index:2}
-#loginbox h2 {color:#485460; font-family:'myfontRegular',Arial,sans-serif; font-size:14px; font-weight:normal; margin:8px 30px;}
+#loginbox h2 {color:#485460; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size:14px; font-weight:normal; margin:8px 30px;}
 #loginbox form {padding-left:22px;}
 #loginbox .input.text {background: url(/assets/i/form.gif) no-repeat scroll 0 0 transparent;clear:none; display:inline-block; float:left; height:30px; margin:0 0 5px 0; overflow:hidden; padding:0; width:304px;}
-#loginbox .input.text input,#loginbox .input.text span.placeholder{position:absolute;top:3px;left:8px;width:288px;height:15px;margin:0;padding:5px 0 4px;overflow:hidden;background:#fff;color:#22292e;border:0;font-family:arial,sans-serif;font-size:12px;line-height:15px;}
+#loginbox .input.text input,#loginbox .input.text span.placeholder{position:absolute;top:3px;left:8px;width:288px;height:15px;margin:0;padding:5px 0 4px;overflow:hidden;background:#fff;color:#22292e;border:0;font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;font-size:12px;line-height:15px;}
 #loginbox .input.text.password input {width:188px}
 #loginbox button {position:absolute;top:38px;right:17px; background:url(/assets/i/form.gif) no-repeat 0 -300px;margin:0;padding:0;width:96px;height:24px;text-align:center;cursor:pointer}
 #loginbox ul {margin:5px 20px 0;list-style:none;}
@@ -2616,7 +2616,7 @@ div.external-news div.news div.item h4 {
 
 div.external-news div.news div.item h4,
 div.external-news div.news div.item h4 a {
-	font-family: Arial, sans-serif;
+	font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 	font-size: 12px;
 	line-height: 15px;
 	font-weight: bold;
@@ -2831,7 +2831,7 @@ div.external-news div.news div.item div.meta a {
 
 /* static txtpage default margins and styles */
 .cont .content h1,.cont .content h2,.cont .content h3,
-.cont .content h4,.cont .content h5,.cont .content h6{font-family: 'myfontRegular', arial, sans-serif;}
+.cont .content h4,.cont .content h5,.cont .content h6{font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;}
 .cont .content h1{font-weight: lighter;font-size: 40px;line-height: 44px;margin: 15px 20px 5px 20px;}
 .cont .content h2{font-size: 24px;line-height: 24px;margin: 20px 20px 10px 20px;}
 .cont .content h3{font-size:17px;line-height:20px;margin: 15px 20px 0 20px;font-weight: bold;}
@@ -2886,7 +2886,7 @@ div.external-news div.news div.item div.meta a {
     text-transform: uppercase;
     font-size: 15px;
     line-height: 18px;
-    font-family: myFontBold, arial, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     font-weight: normal;
     color: #fff;
     background: #00ace7;
@@ -2902,7 +2902,7 @@ div.external-news div.news div.item div.meta a {
     display: block;
     padding: 16px 32px 17px 14px;
     font-size: 13px;
-    font-family: myFontRegular, arial, sans-serif;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
     text-decoration: none;
     color: #000;
     background: transparent url(/assets/i/bullet_arrow-right-blue.png) no-repeat 320px center;
