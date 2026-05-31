@@ -333,7 +333,7 @@ div.cont div.mainPromoRotator div.herocontent a.bttn {top: 210px; left: 20px; po
 
 /* indexpromo */
 div.cont div.indexPromo {float: left; width: 340px; height: 180px; margin: 10px 20px 0px 0px;}
-div.cont div.indexPromo.wide {width: 705px; height: auto; margin: 10px 20px 15px 15px;}
+div.cont div.indexPromo.wide {width: 705px; height: auto; margin: -10px 20px 15px 15px;}
 /* /indexpromo */
 
 /* offerRequest */
