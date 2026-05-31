@@ -3045,3 +3045,52 @@ div.external-news div.news div.item div.meta a {
     }
 
 }
+
+#devlist .left {
+	width: 230px;
+	float: left;
+	clear: left;
+	margin: 0;
+	padding: 0 0 0 10px;
+	overflow: hidden;
+}
+
+#devlist .left {
+	width: 230px;
+	float: left;
+	clear: left;
+	margin: 0;
+	padding: 0 0 0 10px;
+	overflow: hidden;
+}
+
+#devlist div.left div.settings {
+	float: none;
+	clear: both;
+	width: 230px;
+	margin: 0 0 0 0;
+	padding: 0 0 10px 0;
+	display: block;
+	background: none;
+	overflow: hidden;
+}
+
+#devlist .left .settings .settings-box {
+	float: none;
+	clear: both;
+	width: 228px;
+	height: auto;
+	margin: 0 0 0 0;
+	padding: 0 0 0 0;
+	overflow: hidden;
+	border: solid 1px #d7d7d7;
+	border-bottom: none;
+	background: #f7f7f7;
+	background: -webkit-linear-gradient(top, #f7f7f7, #ededed);
+	background: -moz-linear-gradient(top, #f7f7f7, #ededed);
+	background: -ms-linear-gradient(top, #f7f7f7, #ededed);
+	background: -o-linear-gradient(top, #f7f7f7, #ededed);
+	background: linear-gradient(top, #f7f7f7, #ededed);
+	filter: progid:DXImageTransform.Microsoft.gradient(startColorstr='#f7f7f7', endColorstr='#ededed', GradientType=0);
+	-ms-filter: "progid:DXImageTransform.Microsoft.gradient(startColorstr='#f7f7f7', endColorstr='#ededed', GradientType=0)";
+}
