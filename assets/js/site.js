@@ -1,67 +1,3 @@
-$(document).ready(function () {
-
-    $("#infoToggleButton").click(function () {
-
-        $("#websiteInfoDropdown").toggleClass("open");
-
-        $(this).toggleClass("active");
-
-        const expanded =
-            $(this).attr("aria-expanded") === "true";
-
-        $(this).attr(
-            "aria-expanded",
-            !expanded
-        );
-    });
-
-    $(document).click(function (event) {
-
-        if (
-            !$(event.target).closest(
-                ".site-notice-button, .site-notice-dropdown"
-            ).length
-        ) {
-            $("#websiteInfoDropdown").removeClass("open");
-
-            $("#infoToggleButton")
-                .removeClass("active")
-                .attr("aria-expanded", "false");
-        }
-    });
-
-});
-
-$(document).ready(function(){
-
-    $(".menu-toggle").click(function(){
-
-        $(this).toggleClass("active");
-
-        $(".menu").toggleClass("active");
-
-    });
-
-});
-
-var Cufon = {
-	// just for if cufon called somewhere, dont trow exception
-	replace : function(){
-		console.log('cufon called!');
-	}
-};
-var IE = /*@cc_on!@*/false;
-var IE5 = (IE && (navigator['appVersion'].indexOf('MSIE 5') > 0)) ? true : false;
-var IE6 = (IE && (navigator['appVersion'].indexOf('MSIE 6') > 0)) ? true : false;
-var IE7 = (IE && (navigator['appVersion'].indexOf('MSIE 7') > 0)) ? true : false;
-var IE8 = (IE && (navigator['appVersion'].indexOf('MSIE 8') > 0)) ? true : false;
-var IE9 = (IE && (navigator['appVersion'].indexOf('MSIE 9') > 0)) ? true : false;
-
-
-if (IE5 || IE6 || IE7 || IE8) {
-	var console = {log: function(){}};
-}
-
 var site = function() {
 
 	$(document).ready(function() {
@@ -146,7 +82,7 @@ var site = function() {
 			/* ----------- kep lapozo ---------- */
 
 
-			$('div#popupwrp div.imageBox div.image img').attr({'src': _phoneImages[imgPos], 'title': 'Click to close'}).css({width: 'auto', height: '', margin: '0 auto'}).click(function(e){
+			$('div#popupwrp div.imageBox div.image img').attr({'src': _phoneImages[imgPos], 'title': 'Kattints a bezáráshoz'}).css({width: 'auto', height: '', margin: '0 auto'}).click(function(e){
 				setTimeout(function(){
 					$('div#popupwrp a.prev, div#popupwrp a.next').show();
 					$('div#popupwrp div.info').css('margin-left', 0);
@@ -226,7 +162,7 @@ var site = function() {
 			}
 		},
 		// /IE fixes
-		
+
 		pngFix: function(el){
 			el.each(function(){
 				if ($(this).is('img')){
@@ -511,7 +447,86 @@ var site = function() {
 				}
 			});
 			$('div.cont .tabsheetHandler .force').trigger('click');
+
+			$('div.cont .webiroda .tab').click(function(e) {
+				e.preventDefault();
+				$('div.cont .webiroda .tab').each(function(e) {
+					$(this).removeClass('active');
+				});
+				$(this).addClass('active');
+				if($(this).find('a').attr('rel') == 'package') {
+					$('#subscription').addClass('hidden');
+					$('#subscription-result').addClass('hidden');
+					$('#package').removeClass('hidden');
+					$('#package-result').removeClass('hidden');
+				}
+				else {
+					$('#package').addClass('hidden');
+					$('#package-result').addClass('hidden');
+					$('#subscription').removeClass('hidden');
+					$('#subscription-result').removeClass('hidden');
+				}
+				return false;
+			});
+
+			var emailpromsoffice = $('div.cont .webiroda select[name=emailpromsoffice]');
+			var emailpro1gb = $('div.cont .webiroda select[name=emailpro1gb]');
+			var emailpro5gb = $('div.cont .webiroda select[name=emailpro5gb]');
+			var max = 0;
+			emailpromsoffice.change(function(e) {
+				//console.log('emailpromsoffice');
+				max = (emailpro1gb.val() < emailpro5gb.val())
+					? emailpro5gb.val()
+					: emailpro1gb.val();
+				if (max < emailpromsoffice.val()) {
+					emailpromsoffice.val(max);
+				}
+			/*console.log(emailpro1gb.val());
+			console.log(emailpro5gb.val());
+			console.log(emailpromsoffice.val());
+			console.log(max);*/
+			});
+			emailpro1gb.change(function(e) {
+				//console.log('emailpro1gb');
+				max = (emailpro1gb.val() < emailpro5gb.val())
+					? emailpro5gb.val()
+					: emailpro1gb.val();
+				if (max < emailpromsoffice.val()) {
+					emailpromsoffice.val(max);
+				}
+			/*console.log(emailpro1gb.val());
+			console.log(emailpro5gb.val());
+			console.log(emailpromsoffice.val());
+			console.log(max);*/
+			});
+			emailpro5gb.change(function(e) {
+				//console.log('emailpro5gb');
+				max = (emailpro1gb.val() < emailpro5gb.val())
+					? emailpro5gb.val()
+					: emailpro1gb.val();
+				if (max < emailpromsoffice.val()) {
+					emailpromsoffice.val(max);
+				}
+			/*console.log(emailpro1gb.val());
+			console.log(emailpro5gb.val());
+			console.log(emailpromsoffice.val());
+			console.log(max);*/
+			});
+
+			$('div.cont .webiroda .input input').click(function() {
+				$('div.cont .webiroda .input input').each(function() {
+					if ($(this).val() == '') {
+						$(this).val('0');
+					}
+				});
+				if ($(this).val() == '0') {
+					$(this).val('');
+				}
+			});
+
 			// /tabsheet handling
+
+			//$('#soho-tabsheet .tab.t2').trigger('click');
 
 			// tabshee4 handling (becsukhato tabok)
 			if ($('div.cont .tabsheet4').length > 0){
@@ -532,7 +547,20 @@ var site = function() {
 
 				});
 			}
+
 			// /tabshee4 handling (becsukhato tabok)
+
+			// popup (soho wizard akcio)
+			/*
+			$('a[href$="?embed=1"]').bind('click',function(e){
+				e.preventDefault();
+				var w = 800;
+				var h = 600;
+				var top = screen.height/2-h/2;
+				var left = screen.width/2-w/2;
+				var popup = window.open('https://web.archive.org/web/20130825160449/http://www.telenor.hu/'+$(this).attr('href').split('?')[0],'','width='+w+',height='+h+',left='+left+',top='+top);
+			});
+			*/
 
 			// slideDown
 			$('.slide-content').wrap('<div class="slide-hide" style="display:none;"></div>');
@@ -574,6 +602,15 @@ var site = function() {
 			// table handling
 			$('div.content table')
 			.not('.normal')
+			.not('div.content table.hipernet-table-1-slider1')
+			.not('div.content table.hipernet-table-1-lime-slider1')
+			.not('div.content table.hipernet-table-2-slider1')
+			.not('div.content table.hipernet-table-3-slider1')
+			.not('div.content table.hipernet-table-1-fullwide')
+			.not('div.content table.hipernet-table-1-lime-fullwide')
+			.not('div.content table.hipernet-table-2-fullwide')
+			.not('div.content table.hipernet-table-3-fullwide')
+			.not('div.content table.hipernet-table-3-private-fullwide')
 				.each(function() {
 				$(this).wrap('<div class="table ' + $(this).attr('class') + '"></div>');
 				$(this).find('tbody tr:first').addClass('first');
@@ -599,15 +636,85 @@ var site = function() {
 					$(this).find('tr.details').addClass('closed');
 				}
 			});
+			/*$('div.content table[class!=normal]').each(function() {
+				if ($(this).parent().parent().parent().get(0).className != 'table') {
+					$(this).wrap('<div class="table ' + this.className + '"><div><div></div></div></div>');
+					site.IEfix();
+				}
+			});*/
 			// /table handling
 
 			// sider align
-
+			/*
+			$('div.content div.sider').each(function() {
+				var h1 = $(this).parent().find('div.inner h1:first');
+				var promo = $(this).parent().find('div.inner div.promo:first');
+				if ((h1.length > 0) && (h1.outerWidth() > h1.parent().outerWidth())) {
+					$(this).css({marginTop: String(h1.offset().top - h1.parent().offset().top + h1.outerHeight()) + 'px'});
+				}
+				if ((promo.length > 0) && (promo.outerWidth(true) - promo.width() < 0) && ($(this).offset().top + $(this).outerHeight(true) > promo.offset().top)) {
+					$(this).css({marginTop: String(promo.offset().top - promo.parent().offset().top + promo.outerHeight()) + 'px'});
+				}
+			});
+			*/
 			// /sider align
 
 			// head - search
-
+			obj = $('div.head div.search input#q').eq(0);
+			if (obj.get(0).value == '') {
+				obj.get(0).value = obj.get(0).title;
+			}
+			obj.focus(function() {
+				if (this.value == this.title) {
+					this.value = '';
+				}
+			});
+			obj.blur(function() {
+				if (this.value == '') {
+					this.value = this.title;
+				}
+			});
+			$('div.cont').click(function() {
+				$('div.head div.search').removeClass('result');
+			});
 			// /head - search
+
+			// form handling
+			if ($('div.content form').length > 0) {
+				$('div.content > form div.field, div.content > div.inner > form div.field').addClass('rounded');
+				$('div.content form input:file').each(function() {
+					$(this).parents('div.file').eq(0).find('input:text').attr('readonly', 'readonly');
+					$(this).parents('div.file').eq(0).find('input:text').attr('value', $(this).attr('value').split('/').pop().split('\\').pop());
+					$(this).mouseout(function() {
+						$(this).parents('div.file').eq(0).find('input:text').attr('value', $(this).attr('value').split('/').pop().split('\\').pop());
+					});
+				});
+			}
+			$('div.cont select:not([multiple]):not(.hidden)').each(function() {
+				$(this).parent().find('input:text').attr('readonly', 'readonly');
+				$(this).parent().find('input:text').attr('value', $(this).find('option:selected').text());
+				$(this).parent().find('span.optiontext').text($(this).find('option:selected').text());
+				$(this).change(function() {
+					$(this).parent().find('input:text').attr('value', $(this).find('option:selected').text());
+					$(this).parent().find('span.optiontext').text($(this).find('option:selected').text());
+				});
+			});
+			// /form handling
+
+			// package selector
+			if ($('div.packsel').length > 0) {
+				$('div.packsel input:radio').removeAttr('checked');
+				$('div.packsel label').click(function() {
+					if ($(this).parents('div.packsel div.phase0').eq(0).length > 0) {
+						$(this).parents('div.packsel').eq(0).find('li').removeClass('active');
+						$(this).parents('div.packsel').eq(0).find('div.phase1 radio:checked').removeAttr('checked');
+					} else {
+						$(this).parents('ul').eq(0).find('li').removeClass('active');
+					}
+					$(this).parent().addClass('active');
+				});
+			}
+			// /package selector
 
 			// rounded handling
 			if (!IE6) {
@@ -620,6 +727,41 @@ var site = function() {
 			}
 			// /rounded handling
 
+
+			// phone page handling
+			if (($('div#phoneAttr').length > 0) && ($('div#phonePack').length > 0)) { /* <- removable this */
+				phone.initialize();
+			}
+
+
+			// /phone page handling
+			if ($('div#phonepage').length > 0) {
+				setTimeout(function() {phonepage.initialize();}, 333);
+			}
+
+			// carnation
+			if ($(document).width() > 1080) {
+				$('div#carnation').show();
+			}
+			// /carnation
+
+			// h4 > a klikk
+			$('h4.orange:not(.nojs), h4.blue:not(.nojs), h4.green:not(.nojs), h4.purple:not(.nojs), h4.brown:not(.nojs)').live('click',function(){
+				window.location.href = $(this).find('a').attr('href');
+			});
+			// h4 > a klikk
+
+/*
+			// faq handling
+			$('div.content div.faq dl dt a').click(function() {
+				this.blur();
+				var faqitem = $(this).parents('dl').eq(0);
+				faqitem.toggleClass('open');
+				site.IEfix();
+				return false;
+			});
+			// /faq handling
+*/
 			// hint
 			$('.hashint[title!=""]').hover(
 				function(e) {
@@ -631,6 +773,164 @@ var site = function() {
 			);
 			// /hint
 
+
+
+			// tudakozo
+			var _tudakozo_first = $('div.tudnew #gsm1');
+			var _tudakozo_second = $('div.tudnew #gsm2');
+			var _tudakozo_all = $('div.tudnew #gsm');
+
+			$('div.tudnew #tudsubmit').click(function(e) {
+				e.preventDefault();
+				if (_tudakozo_all.val().length == 7) {
+					_tudakozo_first.val(_tudakozo_all.val().substr(0,3));
+					_tudakozo_second.val(_tudakozo_all.val().substr(3,4));
+					$('div.tudnew #enquiry-form').submit();
+				} else {
+					alert('Ellenőrizd a formátumot!');
+				}
+			});
+
+			/* OLD
+			var _tudakozo_first = $('div.enquiryBox input.first');
+			var _tudakozo_second = $('div.enquiryBox input.second');
+
+			_tudakozo_first.keyup(function(){
+				if($(this).val().length==3){
+					_tudakozo_second.focus();
+				} else {
+					_tudakozo_second.val('');
+				}
+			});
+
+			_tudakozo_second.keyup(function(e){
+				if (_tudakozo_first.val().length<3){
+					$(this).val('');
+					var chr = String.fromCharCode(e.which);
+					_tudakozo_first.val(_tudakozo_first.val() + chr).focus();
+				} else {
+					if($(this).val().length==0){
+						_tudakozo_first.focus();
+					}
+				}
+			});
+
+			_tudakozo_second.click(function(e){
+				if(_tudakozo_first.val().length<3){
+					_tudakozo_first.focus();
+				}
+			});
+			//caret position ie fix
+			if(IE){
+				$('div.enquiryBox input:text').bind('focus',function(){
+					var r = this.createTextRange();
+					r.moveStart('character', this.value.length);
+					r.select();
+				});
+			}
+			*/
+
+
+			// slider
+
+			if ($('.slider').length > 0){
+
+				var sliderMin = parseInt($('#min-price').val());
+				var sliderMax = parseInt($('#max-price').val());
+				var sliderMinInit = parseInt($('#min-price-init').val()) || sliderMin;
+				var sliderMaxInit = parseInt($('#max-price-init').val()) || sliderMax;
+				var _price_span = $('.mobile-price span.price');
+				var _price_span_pos = 0;
+
+				$('.slider').slider({
+					range: true,
+					values: [sliderMinInit, sliderMaxInit],
+					step: 1000,
+					min: sliderMin,
+					max: sliderMax,
+					slide: function(event, ui) {
+
+							var minPercent = (ui.values[0] * 100) / (sliderMax - sliderMin);
+							var maxPercent = (ui.values[1] * 100) / (sliderMax - sliderMin);
+
+							_price_span.html(ui.values[0] + ' Ft – ' + ui.values[1] + ' Ft');
+							$('#min-price').val(ui.values[0]);
+							$('#max-price').val(ui.values[1]);
+
+							_price_span_pos = (minPercent + ( maxPercent - minPercent ) / 2)/100*338 - parseInt(_price_span.width())/2;
+
+							if (_price_span_pos < 0){
+								_price_span_pos = 0;
+							} else if(_price_span_pos > 338 - parseInt(_price_span.width())) {
+								_price_span_pos = 338 - parseInt(_price_span.width());
+							}
+
+							_price_span.css('margin-left', _price_span_pos);
+						}
+				});
+
+				_price_span.html(sliderMinInit + ' Ft – ' + sliderMaxInit + ' Ft');
+				var minPercent = (sliderMin * 100) / (sliderMax - sliderMin);
+				var maxPercent = (sliderMax * 100) / (sliderMax - sliderMin);
+
+				_price_span_pos = (minPercent + ( maxPercent - minPercent ) / 2)/100*338 - parseInt(_price_span.width())/2;
+
+				if (_price_span_pos < 0){
+					_price_span_pos = 0;
+				} else if(_price_span_pos > 338 - parseInt(_price_span.width())) {
+					_price_span_pos = 338 - parseInt(_price_span.width());
+				}
+
+				_price_span.css('margin-left', _price_span_pos);
+
+			}
+
+
+
+			// keszulek kereso
+			if ($('div.mobile-holder').length > 0){
+				$('div.mobile-holder ul li, div.brands ul li a').click(function(e){
+					e.preventDefault();
+				});
+				$('div.mobile-holder ul li, div.brands ul li').click(function(e){
+
+					if ($(this).hasClass('sel')){
+						$(this).removeClass('sel').find('input').attr('checked', false);
+					} else{
+						$(this).addClass('sel').find('input').attr('checked', true);
+					}
+
+				});
+			}
+
+			// internet csomag valaszto gombok
+			if ($('#package_net').length > 0){
+
+				var _package_net = $('#package_net');
+
+				Calculator.init();
+
+				$('button', _package_net).click(function(e){
+					$(this).addClass('sel').siblings('button').removeClass('sel');
+					var idx = $(this).parents('div.value').find('button').index(this);
+					$(this).parents('div.value').find('input:radio').eq(idx).click();
+
+				});
+			}
+
+			// fooldal akcios mobilok
+			if ($('body.indexpage div.mobile, body.mobilelist div.mobile').length > 0){
+				$('body.indexpage div.mobile, body.mobilelist div.mobile').click(function(e){
+
+					if (IE){
+						window.location.href = '/'+$(this).find('a').attr('href');
+					} else {
+						window.location.href = $(this).find('a').attr('href');
+					}
+
+				});
+			}
+
 			// surveymonkey bezaro cucc
 			$('#survey-close').click(function(e){
 				e.preventDefault();
@@ -638,12 +938,14 @@ var site = function() {
 				setCookie($(this).attr("class"), 1, 365 * 5);
 			});
 
+
+
 			// altalanos egykepes felugro
 			if ($('a.zoomable').length > 0){
 				$('a.zoomable').click(function(e){
 					e.preventDefault();
 					$('div#popupwrp a.next, div#popupwrp a.prev').css('visibility', 'hidden');
-					$('div#popupwrp div.imageBox div.image img').attr({'src': $(this).attr('href'), 'title':'Click to close'}).click(function(e){
+					$('div#popupwrp div.imageBox div.image img').attr({'src': $(this).attr('href'), 'title':'Kattints a bezáráshoz'}).click(function(e){
 						setTimeout(function(){
 							$('div#popupwrp a.prev, div#popupwrp a.next').show();
 							$('div#popupwrp div.info').css('margin-left', 0);
@@ -666,6 +968,7 @@ var site = function() {
 				});
 			}
 
+
 			// galeria csukas
 			$('#fader').live('click', function(e){
 				setTimeout(function(){
@@ -676,6 +979,144 @@ var site = function() {
 				$("#popupwrp .popup .close").click();
 			});
 
+
+			// android tips and tricks
+			if ($('.android #tipstricks').length > 0){
+
+				var tipstricks = $('.android #tipstricks');
+
+				$('ul li', tipstricks).click(function(e){
+					var th = $(this);
+					th.addClass('open').siblings().find('p').slideUp(300, function(){
+						th.find('p').slideDown(300,function(){
+							th.siblings().removeClass('open');
+						});
+					 });
+
+				});
+				$('ul li h4 a', tipstricks).click(function(e){
+					e.preventDefault();
+					e.stopPropagation();
+					var th = $(this).parents('li:eq(0)');
+					th.find('p').slideUp(300, function(){
+						th.removeClass('open');
+					});
+				});
+
+				setTimeout(function(){
+					$('.android #tipstricks ul li:eq(0)').trigger('click');
+				},369);
+
+			}
+
+			// android apps
+			if ($('.androidApp').length>0){
+
+				$('.androidApp').appendTo('body');
+
+				$('.android a.install').click(function(e){
+					e.preventDefault();
+					//var index = $(".android a.install").index(this);
+					//var index = $(this).closest('.item').index();
+					var index = $(this).parents(".item").index();
+					site.showAndroidApp(index);
+					if (IE6){
+						$(window).scrollTop(0);
+					}
+
+
+				});
+
+				$('.androidApp a.close').click(function(e){
+					e.preventDefault();
+					$(this).parents('.androidApp').fadeOut(500);
+					$("#popupwrp .popup .close").click();
+
+				});
+			}
+
+
+
+/*/*/
+			$('div.cont div.phone_listing div.result-list h3').each(function() {
+				if ($(this).height() > 52) {
+					$(this).find('span.rating').addClass('inline');
+				}
+			});
+
+			$('div.cont div.phone_listing ul.order-type li.list a, div.cont div.phone_listing ul.order-type li.grid a').each(function() {
+				$(this).click(function(e) {
+					e.preventDefault();
+					$('div.cont div.phone_listing ul.order-type li.list, div.cont div.phone_listing ul.order-type li.grid').removeClass('active');
+					$(this).parent().addClass('active');
+					var is_list = $(this).parent().hasClass('list') ? true : false;
+					$('div.cont div.phone_listing div.result-list div').each(function() {
+						if (!$(this).hasClass('sticky') && is_list) {
+							$(this).addClass('list');
+						}
+						else {
+							$(this).removeClass('list');
+						}
+					});
+					$('div.cont div.phone_listing div.result-list h3').each(function() {
+						if ($(this).height() > 44) {
+							$(this).find('span.rating').addClass('inline');
+						}
+					});
+				});
+			});
+
+			$('div.phone_listing div.left ul.manufacturers').each(function() {
+				$(this).buttonset();
+			});
+
+			$('div.phone_listing div.left ul.style').each(function() {
+				$(this).buttonset();
+			});
+
+			$('div.phone_listing div.left div.settings-box.price div.tariff').each(function() {
+				$(this).buttonset();
+			});
+
+			$('div.phone_listing div.left div.settings-box.properties').each(function() {
+				$(this).buttonset();
+			});
+
+			$('div.cont div.phone_listing select#order-select').each(function() {
+				$(this).selectmenu({
+					select: function(event){
+						$('#order').val($('select#order-select').val());
+						$('#search-form').submit();
+					}
+				});
+			});
+/*/*/
+
+
+
+			$('ul#order-select-menu li').each(function() {
+			});
+			
+			
+			if ($('#tollogin').length > 0) {
+				$('#tollogin').submit(function() {
+					this.blur();
+					var $UserName = $('#UserName');
+					var $Password = $('#Password');
+					
+					$('#tollogin .field.error').removeClass('error');
+					if ('' == $UserName.val()) {
+						$UserName.closest('.field').addClass('error');
+					}
+					if ('' == $Password.val()) {
+						$Password.closest('.field').addClass('error');
+					}
+					if ( ('' == $UserName.val()) || ('' == $Password.val()) ) {
+						return false;
+					}
+				});
+			}
+
 			site.selMainPage();
 
 			scroller();
@@ -684,11 +1125,38 @@ var site = function() {
 			site.IE6fix();
 			site.IE7fix();
 
+			site.devicegallery();
+
+			// phone listings functions
+
+			setTimeout(function() {
+				$('div.cont div.phone_listing div.result-list h3').each(function() {
+					if ($(this).height() > 44) {
+						$(this).find('span.rating').addClass('inline');
+					}
+				})}, 500);
+
+			site.pageTracker();
+
 			// overlay handling
 			Overlay.initialize();
 			// /overlay handling
 
+			/* TEST *
+			$('div.cont div.side div.menu a').click(function() {
+				this.blur();
+				$('div.cont div.side div.menu li:has(ul):has(a.active)').removeClass('open');
+				$('div.cont div.side div.menu a').removeClass('active');
+				$(this).addClass('active');
+				$('div.cont div.side div.menu li:has(ul):has(a.active)').addClass('open');
+				return false;
+			});
+			/* /TEST */
+
+			Basket.init();
+
 		}, // /initialize
+
 	}
 	// /return
 
@@ -696,11 +1164,17 @@ var site = function() {
 // /site
 
 $.fn.embedVideoPlayer = function(videoData, thumbData, titleData) {
-	swfobject.embedSWF("assets/swf/player.swf", "flashcontent", "390", "220", "9.0.0","assets/swf/expressInstall.swf", {video: videoData, thumb: thumbData, title: titleData, colors: "0B9CD5,FFFFFF", autoplay: true}, {allowfullscreen: true, wmode: "transparent", bgcolor: "#FFFFFF", menu: true}, {id: "flashPlayer"});
+	swfobject.embedSWF("swf/telenor_player.swf", "flashcontent", "390", "220", "9.0.0","swf/expressInstall.swf", {video: videoData, thumb: thumbData, title: titleData, colors: "0B9CD5,FFFFFF", autoplay: true}, {allowfullscreen: true, wmode: "transparent", bgcolor: "#FFFFFF", menu: true}, {id: "telenor"});
 	return $(this);
 };
 
 $(function() {
+
+	// terkep
+	$('#mapoverlay').click(function(e){
+		site.showMap();
+	});
+
 
 	// toolbar archivum dropdown select
 	$("div.cont div.content div.toolbar div.archive div.archiveList div.drop").click(function(){
@@ -711,6 +1185,36 @@ $(function() {
 	$("#popupwrp .popup a.close").each(function(){
 		$(this).click(function(e){
 			e.preventDefault();
+			if(IE)
+			{
+				$('#popupwrp .popup, .androidApp').hide(0,function(){
+					$('#fader').fadeOut(function(){
+						$(this).remove();
+					})
+					$(this).find('object').remove();
+				});
+			}
+			else
+			{
+				$('#popupwrp .popup, .androidApp').fadeOut(function(){
+					$('#fader').fadeOut(function(){
+						$(this).remove();
+					})
+				});
+			}
+		});
+	});
+
+	// sajtoszoba login popup
+	$(".cont .content .pressBox a.login").each(function(){
+		$(this).click(function(e){
+			e.preventDefault();
+			$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function(){
+					if(IE)
+						$('#popupwrp .pressForm').show();
+					else
+						$('#popupwrp .pressForm').fadeIn();
+			});
 		});
 	});
 
@@ -740,7 +1244,7 @@ $(function() {
 				else
 					$('#popupwrp .imageBox a.next').removeClass('last');
 
-				$('#popupwrp .imageBox .image img').attr({'src': $(this).attr('view'), 'title': 'Click to close'}).click(function(e){
+				$('#popupwrp .imageBox .image img').attr({'src': $(this).attr('view'), 'title': 'Kattints a bezáráshoz'}).click(function(e){
 					setTimeout(function(){
 						$('#popupwrp a.prev, #popupwrp a.next').show();
 						$('#popupwrp .info').css('margin-left', 0);
@@ -776,7 +1280,7 @@ $(function() {
 				$('#popupwrp .imageBox .info').fadeOut(function(){
 					$('#popupwrp .imageBox span.title').html(_gallery[_selected].attr('title'));
 					$('#popupwrp .imageBox span.description').html(_gallery[_selected].attr('alt'));
-					$('#popupwrp .imageBox .image img').attr({'src': _gallery[_selected].attr('view'), 'title': 'Click to close'}).click(function(e){
+					$('#popupwrp .imageBox .image img').attr({'src': _gallery[_selected].attr('view'), 'title': 'Kattints a bezáráshoz'}).click(function(e){
 						setTimeout(function(){
 							$('#popupwrp a.prev, #popupwrp a.next').show();
 							$('#popupwrp .info').css('margin-left', 0);
@@ -808,7 +1312,7 @@ $(function() {
 				$('#popupwrp .imageBox .info').fadeOut(function(){
 					$('#popupwrp .imageBox span.title').html(_gallery[_selected].attr('title'));
 					$('#popupwrp .imageBox span.description').html(_gallery[_selected].attr('alt'));
-					$('#popupwrp .imageBox .image img').attr({'src':_gallery[_selected].attr('view'), 'title':'Click to close'}).click(function(e){
+					$('#popupwrp .imageBox .image img').attr({'src':_gallery[_selected].attr('view'), 'title':'Kattints a bezáráshoz'}).click(function(e){
 						setTimeout(function(){
 							$('#popupwrp a.prev, #popupwrp a.next').show();
 							$('#popupwrp .info').css('margin-left', 0);
@@ -924,7 +1428,35 @@ $(function() {
 			}
 		});
 	}
+
+//  tesztel�shez
+//	$(".order").click(function(){$(this).toggleClass('on');});
+
 });
+
+$(document).ready(function(){
+
+	if(IE6 && $('#browser').length > 0){
+		var browser = $('#browser');
+		var txt = '<p>A Telenor.hu nem támogatja az Internet Explorer Ön által használt verzióját.</p>'
+				+ '<p><b>Töltsön le innen egy újabb böngészőt!</b></p>'
+				+ '<p><b>Your browser is no longer supported. Please upgrade a modern browser.</b></p>'
+				+ '<a target="_blank" class="ie8" href="https://web.archive.org/web/20130825160449/http://www.microsoft.com/hun/windows/internet-explorer/" title="Internet Explorer 8">Internet Explorer 8</a>'
+				+ '<a target="_blank" class="ff" href="https://web.archive.org/web/20130825160449/http://www.mozilla-europe.org/hu/firefox/" title="Mozilla Firefox">Mozilla Firefox</a>'
+				+ '<a target="_blank" class="google" href="https://web.archive.org/web/20130825160449/http://www.google.com/chrome/?hl=hu" title="Google Chrome">Google Chrome</a>'
+				+ '<a target="_blank" class="opera" href="https://web.archive.org/web/20130825160449/http://www.opera.com/" title="Opera Browser">Opera Browser</a>'
+				+ '<a target="_blank" class="safari" href="https://web.archive.org/web/20130825160449/http://www.apple.com/hu/safari/download/" title="Safari">Safari</a>'
+				+ '<a class="close" href="#" title="Bezár">Bezár</a>';
+		browser.html(txt);
+		$('a.close', browser).click(function(e){
+			e.preventDefault();
+			browser.animate({opacity:0, marginTop:-130},250);
+			$.cookie("TelenorIE6", 'closed');
+		});
+		browser.animate({marginTop:0},250,"linear");
+	}
+});
+
 
 function scroller() {
 
@@ -966,6 +1498,7 @@ function scroller() {
 			$('ul.items', el).stop().animate({'margin-left': -1 * pagePositions[page]},300);
 			$('.indicator ul li:eq('+page+')', el).addClass('sel').siblings().removeClass('sel');
 		}
+
 
 		// lap poziciok meghatarozasa
 		$('ul.items li', el).each(function(j){
@@ -1050,6 +1583,7 @@ function scroller() {
 
 }
 
+
 function setCookie(c_name,value,expiredays,path,domain) {
 	expiredays = parseInt(expiredays);
 	var exdate=new Date();
@@ -1072,6 +1606,9 @@ function getCookie(c_name) {
 	}
 	return "";
 }
+
+
+
 
 // overlay handling
 Overlay = new function() {
@@ -1204,6 +1741,8 @@ Overlay = new function() {
 
 	}
 	// /direct
+
+
 
 	// media
 	var _mediaItems = Array();
@@ -1372,6 +1911,8 @@ Overlay = new function() {
 		_contentDOM.find('div.medialarge div.inner div.close').css({left: x + 'px', top: y + 'px'});
 	};
 	// /media
+
+
 
 	// initialize
 	this.initialize = function() {
