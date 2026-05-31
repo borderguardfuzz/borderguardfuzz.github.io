@@ -101,7 +101,7 @@ div.footer div.foot {width: 980px; height: 225px; margin: 0px auto 0px 0px; over
 
 /* head */
 div.head {}
-div.head strong {position: absolute; display: block; left: 9px; top: 53px; width: 121px; height: 55px; overflow: hidden; z-index: 800;}
+div.head strong {position: absolute; display: block; left: 9px; top: 53px; width: 53px; height: 55px; overflow: hidden; z-index: 800;}
 div.head strong a {position: absolute; display: block; left: 0px; top: 0px; width: 100%; height: 100%; overflow: hidden; background: url("/assets/i/SORBITOL.png") 0px 0px no-repeat;background-size: contain;}
 
 div.head div.smallmenu {position: absolute; left: auto; right: 415px; top: 0px; width: auto; height: 47px; overflow: visible; font-size: 11px; line-height: 14px; white-space: nowrap; font-family:'myfontBold', arial, sans-serif; z-index: 1;}
