@@ -3119,3 +3119,29 @@ div.external-news div.news div.item div.meta a {
     -moz-box-shadow: 0 1px 0 0 #e3e3e3;
     box-shadow: 0 1px 0 0 #e3e3e3;
 }
+
+#devlist .left .settings .settings-box.search-button.top button {
+    margin: 9px auto;
+    width: 141px;
+    float: none;
+}
+
+#devlist .left .settings .settings-box.search-button button b {
+    position: absolute;
+    display: block;
+    right: 7px;
+    top: 5px;
+    width: 129px;
+    height: 16px;
+    margin: 0;
+    padding: 10px 0 10px 0;
+    overflow: hidden;
+    font-size: 13px;
+    line-height: 16px;
+    text-align: center;
+    color: #fff;
+    text-shadow: 1px 1px 0 #0091d2;
+    text-transform: none;
+    background: url(/assets/i/devlist/devlist_search.png) 0 -100px no-repeat;
+    cursor: pointer;
+}
