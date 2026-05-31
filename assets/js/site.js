@@ -146,7 +146,7 @@ var site = function() {
 			/* ----------- kep lapozo ---------- */
 
 
-			$('div#popupwrp div.imageBox div.image img').attr({'src': _phoneImages[imgPos], 'title': 'Kattints a bezáráshoz'}).css({width: 'auto', height: '', margin: '0 auto'}).click(function(e){
+			$('div#popupwrp div.imageBox div.image img').attr({'src': _phoneImages[imgPos], 'title': 'Click to close'}).css({width: 'auto', height: '', margin: '0 auto'}).click(function(e){
 				setTimeout(function(){
 					$('div#popupwrp a.prev, div#popupwrp a.next').show();
 					$('div#popupwrp div.info').css('margin-left', 0);
@@ -1081,7 +1081,7 @@ var site = function() {
 				$('a.zoomable').click(function(e){
 					e.preventDefault();
 					$('div#popupwrp a.next, div#popupwrp a.prev').css('visibility', 'hidden');
-					$('div#popupwrp div.imageBox div.image img').attr({'src': $(this).attr('href'), 'title':'Kattints a bezáráshoz'}).click(function(e){
+					$('div#popupwrp div.imageBox div.image img').attr({'src': $(this).attr('href'), 'title':'Click to close'}).click(function(e){
 						setTimeout(function(){
 							$('div#popupwrp a.prev, div#popupwrp a.next').show();
 							$('div#popupwrp div.info').css('margin-left', 0);
@@ -1549,7 +1549,7 @@ $(function() {
 				else
 					$('#popupwrp .imageBox a.next').removeClass('last');
 
-				$('#popupwrp .imageBox .image img').attr({'src': $(this).attr('view'), 'title': 'Kattints a bezáráshoz'}).click(function(e){
+				$('#popupwrp .imageBox .image img').attr({'src': $(this).attr('view'), 'title': 'Click to close'}).click(function(e){
 					setTimeout(function(){
 						$('#popupwrp a.prev, #popupwrp a.next').show();
 						$('#popupwrp .info').css('margin-left', 0);
@@ -1585,7 +1585,7 @@ $(function() {
 				$('#popupwrp .imageBox .info').fadeOut(function(){
 					$('#popupwrp .imageBox span.title').html(_gallery[_selected].attr('title'));
 					$('#popupwrp .imageBox span.description').html(_gallery[_selected].attr('alt'));
-					$('#popupwrp .imageBox .image img').attr({'src': _gallery[_selected].attr('view'), 'title': 'Kattints a bezáráshoz'}).click(function(e){
+					$('#popupwrp .imageBox .image img').attr({'src': _gallery[_selected].attr('view'), 'title': 'Click to close'}).click(function(e){
 						setTimeout(function(){
 							$('#popupwrp a.prev, #popupwrp a.next').show();
 							$('#popupwrp .info').css('margin-left', 0);
@@ -1617,7 +1617,7 @@ $(function() {
 				$('#popupwrp .imageBox .info').fadeOut(function(){
 					$('#popupwrp .imageBox span.title').html(_gallery[_selected].attr('title'));
 					$('#popupwrp .imageBox span.description').html(_gallery[_selected].attr('alt'));
-					$('#popupwrp .imageBox .image img').attr({'src':_gallery[_selected].attr('view'), 'title':'Kattints a bezáráshoz'}).click(function(e){
+					$('#popupwrp .imageBox .image img').attr({'src':_gallery[_selected].attr('view'), 'title':'Click to close'}).click(function(e){
 						setTimeout(function(){
 							$('#popupwrp a.prev, #popupwrp a.next').show();
 							$('#popupwrp .info').css('margin-left', 0);

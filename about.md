@@ -12,6 +12,14 @@ Hello. It's good to see you! My name is bacsMegyeiLakos... No it's not my reside
     <p><a class="opener" href="#"><strong>My Xbox 360 game collection</strong></a></p>
     <div class="inner">
         <p>As of May 31st 2026 I am still waiting for a physical copy of GTA 4 / Episodes from Liberty City, COD WaW and COD 3.</p>
-        <p><img src="/assets/images/gamez.jpg" width="200px"></p>
+        <div class="imageList">
+			<div class="rounded">
+                <img class="rounded" src="/assets/images/gamez.jpg" title="Click to open" alt="" longdesc="My Xbox 360 game collection" index="2" view="/assets/images/gamez.jpg">
+                <div class="tl"></div>
+                <div class="bl"></div>
+                <div class="tr"></div>
+                <div class="br"></div>
+            </div>
+	    </div>
     </div>
 </div>
