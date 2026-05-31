@@ -1548,25 +1548,8 @@ Overlay = new function() {
 					this.index = _tmp;
 					this.ok = true;
 
-					if ($(this).hasClass('Magic360')) {
-						$(this).mousedown(function() {
-							this.ok = true;
-							this.down = true;
-						});
-						$(this).mouseup(function() {
-							this.down = false;
-						});
-						$(this).mousemove(function() {
-							if (this.down) {
-								this.ok = false;
-								_gaq.push(['_trackEvent', 'magic3d', 'drag']);
-							}
-						});
-					}
-
 					$(this).click(function() {
 						this.blur();
-						if ($(this).hasClass('Magic360')) {_gaq.push(['_trackEvent', 'magic3d', 'click']);}
 						if (!this.ok) {this.ok = true; return false;}
 						Overlay.mediaShow(this.index);
 						return false;
@@ -1714,16 +1697,6 @@ Overlay = new function() {
 $(document).ready(function() {
 	/*if (IE8 || IE7 || IE6)*/ $('body.en .has-single-column-submenu').removeClass('has-single-column-submenu')
 });
-/* ie fallbacks */
-$(document).ready(function() {
-	if (IE8 || IE7 || IE6) {
-		$('.phoneRotatorCorp').each(function() {
-			$(this).prepend('<span class="top-rounder"></span>');
-			$(this).prepend('<span class="bot-rounder"></span>');
-		});
-	}
-});
-/* / ie fallbacks*/
 /* video player */
 $(document).ready(function(){
 	$("#play-popup-video").each(function(index, element) {
@@ -1762,3 +1735,37 @@ $(document).ready(function(){
 
 });
 /* / video player */
+
+$(document).ready(function () {
+
+    $("#infoToggleButton").click(function () {
+
+        $("#websiteInfoDropdown").toggleClass("open");
+
+        $(this).toggleClass("active");
+
+        const expanded =
+            $(this).attr("aria-expanded") === "true";
+
+        $(this).attr(
+            "aria-expanded",
+            !expanded
+        );
+    });
+
+    $(document).click(function (event) {
+
+        if (
+            !$(event.target).closest(
+                ".site-notice-button, .site-notice-dropdown"
+            ).length
+        ) {
+            $("#websiteInfoDropdown").removeClass("open");
+
+            $("#infoToggleButton")
+                .removeClass("active")
+                .attr("aria-expanded", "false");
+        }
+    });
+
+});
