@@ -42,11 +42,11 @@
 }
 
 .gm-link-list.thin li {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/link-list-thin-narrows.png) -13px 3px no-repeat !important
+    background: url(/assets/gm/i/link-list-thin-narrows.png) -13px 3px no-repeat !important
 }
 
 .gm-link-list.thin li.black {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/link-list-thin-narrows.png) 5px -18px no-repeat !important
+    background: url(/assets/gm/i/link-list-thin-narrows.png) 5px -18px no-repeat !important
 }
 
 .gm-link-list.vertical {
@@ -383,23 +383,23 @@ div.gm-table {
 }
 
 .lt-ie9 .gm-table.yellow td.high-light > div.high-light {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/rgba/255.222.0.png) repeat
+    background: url(/assets/gm/i/rgba/255.222.0.png) repeat
 }
 
 .lt-ie9 .gm-table.lime td.high-light > div.high-light {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/rgba/212.215.0.png) repeat
+    background: url(/assets/gm/i/rgba/212.215.0.png) repeat
 }
 
 .lt-ie9 .gm-table td.high-light > div.high-light {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/rgba/0.166.214.png) repeat
+    background: url(/assets/gm/i/rgba/0.166.214.png) repeat
 }
 
 .lt-ie9 .gm-table.hipernet-blue td.high-light > div.high-light {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/rgba/22.100.131.png) repeat
+    background: url(/assets/gm/i/rgba/22.100.131.png) repeat
 }
 
 .lt-ie9 .gm-table.orange td.high-light > div.high-light {
-    background: url(/web/20130724150711im_/http://www.telenor.hu/_gm/i/rgba/254.112.0.png) repeat
+    background: url(/assets/gm/i/rgba/254.112.0.png) repeat
 }
 
 .gm-box {
