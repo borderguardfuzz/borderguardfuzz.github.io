@@ -1,16 +1,16 @@
 var Cufon = {
 	// just for if cufon called somewhere, dont trow exception
 	replace : function(){
-		//console.log('cufon called!');
+		console.log('cufon called!');
 	}
 };
+
 var IE = /*@cc_on!@*/false;
 var IE5 = (IE && (navigator['appVersion'].indexOf('MSIE 5') > 0)) ? true : false;
 var IE6 = (IE && (navigator['appVersion'].indexOf('MSIE 6') > 0)) ? true : false;
 var IE7 = (IE && (navigator['appVersion'].indexOf('MSIE 7') > 0)) ? true : false;
 var IE8 = (IE && (navigator['appVersion'].indexOf('MSIE 8') > 0)) ? true : false;
 var IE9 = (IE && (navigator['appVersion'].indexOf('MSIE 9') > 0)) ? true : false;
-
 
 if (IE5 || IE6 || IE7 || IE8) {
 	var console = {log: function(){}};
@@ -100,7 +100,7 @@ var site = function() {
 			/* ----------- kep lapozo ---------- */
 
 
-			$('div#popupwrp div.imageBox div.image img').attr({'src': _phoneImages[imgPos], 'title': 'Kattints a bezáráshoz'}).css({width: 'auto', height: '', margin: '0 auto'}).click(function(e){
+			$('div#popupwrp div.imageBox div.image img').attr({'src': _phoneImages[imgPos], 'title': 'Click to close'}).css({width: 'auto', height: '', margin: '0 auto'}).click(function(e){
 				setTimeout(function(){
 					$('div#popupwrp a.prev, div#popupwrp a.next').show();
 					$('div#popupwrp div.info').css('margin-left', 0);
@@ -142,68 +142,6 @@ var site = function() {
 		},
 		// /showImage
 
-		// android app popup
-		showAndroidApp: function(id){
-
-			$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function(){
-
-				if (IE){
-					$('.androidApp:eq('+id+')').fadeIn();
-				} else {
-					$('.androidApp:eq('+id+')').show();
-				}
-			});
-
-		},
-		// /android app popup
-
-		// showMap
-		showMap: function(title, desc, lat, lng) {
-			$('#fader').remove();
-			$('<div id="fader"></div>').appendTo('body').fadeTo(500, 0.5, function() {
-				/*
-				if(IE)
-					$('div#popupwrp div.imageBox').show(0,site.showMapG(title, desc, lat, lng));
-				else
-					$('div#popupwrp div.imageBox').fadeIn(300,site.showMapG(title, desc, lat, lng));
-				*/
-				$('div#popupwrp div.imageBox').show(0);
-				site.showMapG(title, desc, lat, lng);
-			});
-			$('div#popupwrp div.imageBox').addClass('nonav');
-		},
-
-		showMapG: function(title, desc, lat, lng){
-			if (!title) title = 'Telenor Magyarország Zrt.';
-			if (!desc) desc = 'Törökbálint, Pannon út 1.';
-			if (!lat) lat = 47.43037;
-			if (!lng) lng = 18.93657;
-
-			var imbox = $('#popupwrp .imageBox');
-			$('span.title', imbox).html(title);
-			$('span.description', imbox).html(desc);
-			$('span.counter', imbox).empty();
-
-			var latlng = new google.maps.LatLng(lat, lng);
-			var myOptions = {
-				zoom: 15,
-				center: latlng,
-				mapTypeId: ((lat == 47.43037) && (lng = 18.93657)) ? google.maps.MapTypeId.SATELLITE : google.maps.MapTypeId.ROADMAP
-			};
-			var map = new google.maps.Map($('#popupwrp div.image')[0], myOptions);
-				var marker = new google.maps.Marker({
-				position: new google.maps.LatLng(latlng.lat(), latlng.lng()),
-				map: map
-			});
-			var infowindow = new google.maps.InfoWindow({
-				content: '<b>' + title + '</b><br />' + desc
-			});
-			google.maps.event.addListener(marker, 'click', function() {
-				infowindow.open(map,marker);
-			});
-		},
-		// /showMap
-
 		// IE fixes
 		IEfix: function() {
 			if (IE) {
@@ -242,17 +180,6 @@ var site = function() {
 			}
 		},
 		// /IE fixes
-
-		/*setTabsheet: function(ts, obj) {
-			var tabsheet = $(obj).hasClass('tabsheet') ? $(obj).eq(0) : $('body .tabsheet').eq(0);
-			var ts0 = tabsheet.attr('class').split('ts')[1];
-			ts0 = (ts0) ? ts0.substr(0,1) : '';
-			var ts1 = String(ts);
-			ts1 = (ts1) ? ts1.substr(0,1) : '';
-			tabsheet.removeClass('ts'+ts0);
-			tabsheet.addClass('ts'+ts1);
-			site.IEfix();
-		},*/
 		pngFix: function(el){
 			el.each(function(){
 				if ($(this).is('img')){
@@ -537,86 +464,7 @@ var site = function() {
 				}
 			});
 			$('div.cont .tabsheetHandler .force').trigger('click');
-
-			$('div.cont .webiroda .tab').click(function(e) {
-				e.preventDefault();
-				$('div.cont .webiroda .tab').each(function(e) {
-					$(this).removeClass('active');
-				});
-				$(this).addClass('active');
-				if($(this).find('a').attr('rel') == 'package') {
-					$('#subscription').addClass('hidden');
-					$('#subscription-result').addClass('hidden');
-					$('#package').removeClass('hidden');
-					$('#package-result').removeClass('hidden');
-				}
-				else {
-					$('#package').addClass('hidden');
-					$('#package-result').addClass('hidden');
-					$('#subscription').removeClass('hidden');
-					$('#subscription-result').removeClass('hidden');
-				}
-				return false;
-			});
-
-			var emailpromsoffice = $('div.cont .webiroda select[name=emailpromsoffice]');
-			var emailpro1gb = $('div.cont .webiroda select[name=emailpro1gb]');
-			var emailpro5gb = $('div.cont .webiroda select[name=emailpro5gb]');
-			var max = 0;
-			emailpromsoffice.change(function(e) {
-				//console.log('emailpromsoffice');
-				max = (emailpro1gb.val() < emailpro5gb.val())
-					? emailpro5gb.val()
-					: emailpro1gb.val();
-				if (max < emailpromsoffice.val()) {
-					emailpromsoffice.val(max);
-				}
-			/*console.log(emailpro1gb.val());
-			console.log(emailpro5gb.val());
-			console.log(emailpromsoffice.val());
-			console.log(max);*/
-			});
-			emailpro1gb.change(function(e) {
-				//console.log('emailpro1gb');
-				max = (emailpro1gb.val() < emailpro5gb.val())
-					? emailpro5gb.val()
-					: emailpro1gb.val();
-				if (max < emailpromsoffice.val()) {
-					emailpromsoffice.val(max);
-				}
-			/*console.log(emailpro1gb.val());
-			console.log(emailpro5gb.val());
-			console.log(emailpromsoffice.val());
-			console.log(max);*/
-			});
-			emailpro5gb.change(function(e) {
-				//console.log('emailpro5gb');
-				max = (emailpro1gb.val() < emailpro5gb.val())
-					? emailpro5gb.val()
-					: emailpro1gb.val();
-				if (max < emailpromsoffice.val()) {
-					emailpromsoffice.val(max);
-				}
-			/*console.log(emailpro1gb.val());
-			console.log(emailpro5gb.val());
-			console.log(emailpromsoffice.val());
-			console.log(max);*/
-			});
-
-			$('div.cont .webiroda .input input').click(function() {
-				$('div.cont .webiroda .input input').each(function() {
-					if ($(this).val() == '') {
-						$(this).val('0');
-					}
-				});
-				if ($(this).val() == '0') {
-					$(this).val('');
-				}
-			});
-
 			// /tabsheet handling
-
-			//$('#soho-tabsheet .tab.t2').trigger('click');
 
 			// tabshee4 handling (becsukhato tabok)
 			if ($('div.cont .tabsheet4').length > 0){
@@ -637,20 +485,7 @@ var site = function() {
 
 				});
 			}
-
 			// /tabshee4 handling (becsukhato tabok)
-
-			// popup (soho wizard akcio)
-			/*
-			$('a[href$="?embed=1"]').bind('click',function(e){
-				e.preventDefault();
-				var w = 800;
-				var h = 600;
-				var top = screen.height/2-h/2;
-				var left = screen.width/2-w/2;
-				var popup = window.open('https://web.archive.org/web/20130825160449/http://www.telenor.hu/'+$(this).attr('href').split('?')[0],'','width='+w+',height='+h+',left='+left+',top='+top);
-			});
-			*/
 
 			// slideDown
 			$('.slide-content').wrap('<div class="slide-hide" style="display:none;"></div>');
@@ -692,15 +527,6 @@ var site = function() {
 			// table handling
 			$('div.content table')
 			.not('.normal')
-			.not('div.content table.hipernet-table-1-slider1')
-			.not('div.content table.hipernet-table-1-lime-slider1')
-			.not('div.content table.hipernet-table-2-slider1')
-			.not('div.content table.hipernet-table-3-slider1')
-			.not('div.content table.hipernet-table-1-fullwide')
-			.not('div.content table.hipernet-table-1-lime-fullwide')
-			.not('div.content table.hipernet-table-2-fullwide')
-			.not('div.content table.hipernet-table-3-fullwide')
-			.not('div.content table.hipernet-table-3-private-fullwide')
 				.each(function() {
 				$(this).wrap('<div class="table ' + $(this).attr('class') + '"></div>');
 				$(this).find('tbody tr:first').addClass('first');
@@ -726,48 +552,6 @@ var site = function() {
 					$(this).find('tr.details').addClass('closed');
 				}
 			});
-			/*$('div.content table[class!=normal]').each(function() {
-				if ($(this).parent().parent().parent().get(0).className != 'table') {
-					$(this).wrap('<div class="table ' + this.className + '"><div><div></div></div></div>');
-					site.IEfix();
-				}
-			});*/
-			// /table handling
-
-			// sider align
-			/*
-			$('div.content div.sider').each(function() {
-				var h1 = $(this).parent().find('div.inner h1:first');
-				var promo = $(this).parent().find('div.inner div.promo:first');
-				if ((h1.length > 0) && (h1.outerWidth() > h1.parent().outerWidth())) {
-					$(this).css({marginTop: String(h1.offset().top - h1.parent().offset().top + h1.outerHeight()) + 'px'});
-				}
-				if ((promo.length > 0) && (promo.outerWidth(true) - promo.width() < 0) && ($(this).offset().top + $(this).outerHeight(true) > promo.offset().top)) {
-					$(this).css({marginTop: String(promo.offset().top - promo.parent().offset().top + promo.outerHeight()) + 'px'});
-				}
-			});
-			*/
-			// /sider align
-
-			// head - search
-			obj = $('div.head div.search input#q').eq(0);
-			if (obj.get(0).value == '') {
-				obj.get(0).value = obj.get(0).title;
-			}
-			obj.focus(function() {
-				if (this.value == this.title) {
-					this.value = '';
-				}
-			});
-			obj.blur(function() {
-				if (this.value == '') {
-					this.value = this.title;
-				}
-			});
-			$('div.cont').click(function() {
-				$('div.head div.search').removeClass('result');
-			});
-			// /head - search
 
 			// form handling
 			if ($('div.content form').length > 0) {
@@ -791,21 +575,6 @@ var site = function() {
 			});
 			// /form handling
 
-			// package selector
-			if ($('div.packsel').length > 0) {
-				$('div.packsel input:radio').removeAttr('checked');
-				$('div.packsel label').click(function() {
-					if ($(this).parents('div.packsel div.phase0').eq(0).length > 0) {
-						$(this).parents('div.packsel').eq(0).find('li').removeClass('active');
-						$(this).parents('div.packsel').eq(0).find('div.phase1 radio:checked').removeAttr('checked');
-					} else {
-						$(this).parents('ul').eq(0).find('li').removeClass('active');
-					}
-					$(this).parent().addClass('active');
-				});
-			}
-			// /package selector
-
 			// rounded handling
 			if (!IE6) {
 				$('div.cont div.promo').prepend('<div class="tl"></div><div class="bl"></div>');
@@ -817,41 +586,6 @@ var site = function() {
 			}
 			// /rounded handling
 
-
-			// phone page handling
-			if (($('div#phoneAttr').length > 0) && ($('div#phonePack').length > 0)) { /* <- removable this */
-				phone.initialize();
-			}
-
-
-			// /phone page handling
-			if ($('div#phonepage').length > 0) {
-				setTimeout(function() {phonepage.initialize();}, 333);
-			}
-
-			// carnation
-			if ($(document).width() > 1080) {
-				$('div#carnation').show();
-			}
-			// /carnation
-
-			// h4 > a klikk
-			$('h4.orange:not(.nojs), h4.blue:not(.nojs), h4.green:not(.nojs), h4.purple:not(.nojs), h4.brown:not(.nojs)').live('click',function(){
-				window.location.href = $(this).find('a').attr('href');
-			});
-			// h4 > a klikk
-
-/*
-			// faq handling
-			$('div.content div.faq dl dt a').click(function() {
-				this.blur();
-				var faqitem = $(this).parents('dl').eq(0);
-				faqitem.toggleClass('open');
-				site.IEfix();
-				return false;
-			});
-			// /faq handling
-*/
 			// hint
 			$('.hashint[title!=""]').hover(
 				function(e) {
@@ -863,135 +597,7 @@ var site = function() {
 			);
 			// /hint
 
-
-
-			// tudakozo
-			var _tudakozo_first = $('div.tudnew #gsm1');
-			var _tudakozo_second = $('div.tudnew #gsm2');
-			var _tudakozo_all = $('div.tudnew #gsm');
-
-			$('div.tudnew #tudsubmit').click(function(e) {
-				e.preventDefault();
-				if (_tudakozo_all.val().length == 7) {
-					_tudakozo_first.val(_tudakozo_all.val().substr(0,3));
-					_tudakozo_second.val(_tudakozo_all.val().substr(3,4));
-					$('div.tudnew #enquiry-form').submit();
-				} else {
-					alert('Ellenőrizd a formátumot!');
-				}
-			});
-
-			/* OLD
-			var _tudakozo_first = $('div.enquiryBox input.first');
-			var _tudakozo_second = $('div.enquiryBox input.second');
-
-			_tudakozo_first.keyup(function(){
-				if($(this).val().length==3){
-					_tudakozo_second.focus();
-				} else {
-					_tudakozo_second.val('');
-				}
-			});
-
-			_tudakozo_second.keyup(function(e){
-				if (_tudakozo_first.val().length<3){
-					$(this).val('');
-					var chr = String.fromCharCode(e.which);
-					_tudakozo_first.val(_tudakozo_first.val() + chr).focus();
-				} else {
-					if($(this).val().length==0){
-						_tudakozo_first.focus();
-					}
-				}
-			});
-
-			_tudakozo_second.click(function(e){
-				if(_tudakozo_first.val().length<3){
-					_tudakozo_first.focus();
-				}
-			});
-			//caret position ie fix
-			if(IE){
-				$('div.enquiryBox input:text').bind('focus',function(){
-					var r = this.createTextRange();
-					r.moveStart('character', this.value.length);
-					r.select();
-				});
-			}
-			*/
-
-
-			// slider
-
-			if ($('.slider').length > 0){
-
-				var sliderMin = parseInt($('#min-price').val());
-				var sliderMax = parseInt($('#max-price').val());
-				var sliderMinInit = parseInt($('#min-price-init').val()) || sliderMin;
-				var sliderMaxInit = parseInt($('#max-price-init').val()) || sliderMax;
-				var _price_span = $('.mobile-price span.price');
-				var _price_span_pos = 0;
-
-				$('.slider').slider({
-					range: true,
-					values: [sliderMinInit, sliderMaxInit],
-					step: 1000,
-					min: sliderMin,
-					max: sliderMax,
-					slide: function(event, ui) {
-
-							var minPercent = (ui.values[0] * 100) / (sliderMax - sliderMin);
-							var maxPercent = (ui.values[1] * 100) / (sliderMax - sliderMin);
-
-							_price_span.html(ui.values[0] + ' Ft – ' + ui.values[1] + ' Ft');
-							$('#min-price').val(ui.values[0]);
-							$('#max-price').val(ui.values[1]);
-
-							_price_span_pos = (minPercent + ( maxPercent - minPercent ) / 2)/100*338 - parseInt(_price_span.width())/2;
-
-							if (_price_span_pos < 0){
-								_price_span_pos = 0;
-							} else if(_price_span_pos > 338 - parseInt(_price_span.width())) {
-								_price_span_pos = 338 - parseInt(_price_span.width());
-							}
-
-							_price_span.css('margin-left', _price_span_pos);
-						}
-				});
-
-				_price_span.html(sliderMinInit + ' Ft – ' + sliderMaxInit + ' Ft');
-				var minPercent = (sliderMin * 100) / (sliderMax - sliderMin);
-				var maxPercent = (sliderMax * 100) / (sliderMax - sliderMin);
-
-				_price_span_pos = (minPercent + ( maxPercent - minPercent ) / 2)/100*338 - parseInt(_price_span.width())/2;
-
-				if (_price_span_pos < 0){
-					_price_span_pos = 0;
-				} else if(_price_span_pos > 338 - parseInt(_price_span.width())) {
-					_price_span_pos = 338 - parseInt(_price_span.width());
-				}
-
-				_price_span.css('margin-left', _price_span_pos);
-
-			}
-
-
-
-			// keszulek kereso
-			if ($('div.mobile-holder').length > 0){
-				$('div.mobile-holder ul li, div.brands ul li a').click(function(e){
-					e.preventDefault();
-				});
-				$('div.mobile-holder ul li, div.brands ul li').click(function(e){
-
-					if ($(this).hasClass('sel')){
-						$(this).removeClass('sel').find('input').attr('checked', false);
-					} else{
-						$(this).addClass('sel').find('input').attr('checked', true);
-					}
-
-				});
-			}
+			
 
 			// internet csomag valaszto gombok
 			if ($('#package_net').length > 0){
@@ -1035,7 +641,7 @@ var site = function() {
 				$('a.zoomable').click(function(e){
 					e.preventDefault();
 					$('div#popupwrp a.next, div#popupwrp a.prev').css('visibility', 'hidden');
-					$('div#popupwrp div.imageBox div.image img').attr({'src': $(this).attr('href'), 'title':'Kattints a bezáráshoz'}).click(function(e){
+					$('div#popupwrp div.imageBox div.image img').attr({'src': $(this).attr('href'), 'title':'Click to close'}).click(function(e){
 						setTimeout(function(){
 							$('div#popupwrp a.prev, div#popupwrp a.next').show();
 							$('div#popupwrp div.info').css('margin-left', 0);
@@ -1284,7 +890,7 @@ $(function() {
 				else
 					$('#popupwrp .imageBox a.next').removeClass('last');
 
-				$('#popupwrp .imageBox .image img').attr({'src': $(this).attr('view'), 'title': 'Kattints a bezáráshoz'}).click(function(e){
+				$('#popupwrp .imageBox .image img').attr({'src': $(this).attr('view'), 'title': 'Click to close'}).click(function(e){
 					setTimeout(function(){
 						$('#popupwrp a.prev, #popupwrp a.next').show();
 						$('#popupwrp .info').css('margin-left', 0);
@@ -1320,7 +926,7 @@ $(function() {
 				$('#popupwrp .imageBox .info').fadeOut(function(){
 					$('#popupwrp .imageBox span.title').html(_gallery[_selected].attr('title'));
 					$('#popupwrp .imageBox span.description').html(_gallery[_selected].attr('alt'));
-					$('#popupwrp .imageBox .image img').attr({'src': _gallery[_selected].attr('view'), 'title': 'Kattints a bezáráshoz'}).click(function(e){
+					$('#popupwrp .imageBox .image img').attr({'src': _gallery[_selected].attr('view'), 'title': 'Click to close'}).click(function(e){
 						setTimeout(function(){
 							$('#popupwrp a.prev, #popupwrp a.next').show();
 							$('#popupwrp .info').css('margin-left', 0);
@@ -1352,7 +958,7 @@ $(function() {
 				$('#popupwrp .imageBox .info').fadeOut(function(){
 					$('#popupwrp .imageBox span.title').html(_gallery[_selected].attr('title'));
 					$('#popupwrp .imageBox span.description').html(_gallery[_selected].attr('alt'));
-					$('#popupwrp .imageBox .image img').attr({'src':_gallery[_selected].attr('view'), 'title':'Kattints a bezáráshoz'}).click(function(e){
+					$('#popupwrp .imageBox .image img').attr({'src':_gallery[_selected].attr('view'), 'title':'Click to close'}).click(function(e){
 						setTimeout(function(){
 							$('#popupwrp a.prev, #popupwrp a.next').show();
 							$('#popupwrp .info').css('margin-left', 0);
