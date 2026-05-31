@@ -3056,7 +3056,7 @@ div.external-news div.news div.item div.meta a {
 }
 
 #devlist .left {
-	width: 230px;
+	width: 180px;
 	float: left;
 	clear: left;
 	margin: 0;
@@ -3067,7 +3067,7 @@ div.external-news div.news div.item div.meta a {
 #devlist div.left div.settings {
     float: none;
     clear: both;
-    width: 230px;
+    width: 180px;
     margin: 0 0 0 0;
     padding: 0 0 10px 0;
     display: block;
@@ -3078,8 +3078,8 @@ div.external-news div.news div.item div.meta a {
 #devlist .left .settings .settings-box {
     float: none;
     clear: both;
-    width: 228px;
-    height: auto;
+    width: 178px;
+    height: 500px;
     margin: 0 0 0 0;
     padding: 0 0 0 0;
     overflow: hidden;
