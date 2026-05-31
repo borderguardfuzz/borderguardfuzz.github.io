@@ -47,7 +47,7 @@ $(document).ready(function(){
 var Cufon = {
 	// just for if cufon called somewhere, dont trow exception
 	replace : function(){
-		//console.log('cufon called!');
+		console.log('cufon called!');
 	}
 };
 var IE = /*@cc_on!@*/false;
