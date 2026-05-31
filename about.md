@@ -12,6 +12,10 @@ Hello. It's good to see you! My name is bacsMegyeiLakos... No it's not my reside
     <a href="https://www.uber.com/" target="_blank"><img src="/assets/adset/IMG_3444.jpg" width="228px" height alt=""><p style="color: #c0c0c0; padding-left: 50px; margin-top: 5px; margin-bottom: 5px;">advertisement</p></a>
 </div>
 
+
+
+
+
 <div class="openable">
     <p><a class="opener" href="#"><strong>My Xbox 360 game collection</strong></a></p>
     <div class="inner">
