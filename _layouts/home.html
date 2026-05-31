@@ -1,22 +1,86 @@
 ---
 layout: default
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
-title: home
+title: Home
 ---
 
-<div class="hero">
-         {% for post in site.posts limit: 1 %}
-        <img src="{{ post.heroimage }}" alt="">
-        
-        <div class="hero-content">
-            <h1>{{ post.title }}</h1>
-            <p>
-                {{ post.content | strip_html | truncate: 250 }}
-            </p>
+<script type="text/javascript">
+                    $(document).ready(function(){
+                        $('div.mainPromoRotator').mainPromoRotator();
+                    });
+                </script>
+                <div class="mainPromoRotator light-theme">
+                    <span class="mask maskTop">&nbsp;</span>
+                    <span class="mask maskBottom">&nbsp;</span>
+                    <div class="promos">
+                        <ul>
+                            {% for post in site.posts limit: 9 %}
+                            <li data-delay="0" class="{{ post.herotheme }}">
+                                <div class="herocontent">
+                                    <img src="{{ post.herosmallimage }}" width="200px" alt="{{ post.title}}" class="image">
+                                    <h3 class="title">{{ post.heroshorttitle }}</h3>
+                                    <h3 class="subtit">{{ post.content | strip_html | truncate: 250 }}</h3>
+                                    <a href="{{ post.url }}" class="bttn"><b>Read more</b></a>
+                                </div>
+                                <img src="{{ post.herobgimage }}" alt="{{ post.title }}" class="promoImage"/>
+                            </li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="menuItemsContainer">
+                        <ul class="menuItems">
+                            {% for post in site.posts limit: 9 %}
+                            <li><a href="#">{{ post.heroshorttitle }}</a></li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+                <div class="loginbox notloggedin">
+                    <h3 class="iconed-black">MyWorld Online SSO login<span></span></h3>
+                    <hr/>
 
-            <a href="{{ post.url }}" class="hero-btn">Learn More</a>
-         {% endfor %}
-        </div>
-
-
-</div>
+                    <hr/>
+                </div>
+                <div class="loginbox loggedin hidden" style="padding-top: 10px;">
+                    <h3 class="iconed-blue">MyWorld Online<span></span></h3>
+                    <h3><span class="black">Signed in</span></h3>
+                    <hr/>
+                    <ul>
+                        <li><a href="#">Profile</a></li>
+                        <li><a href="#">User details</a></li>
+                        <li><a href="#">Log off</a></li>
+                    </ul>
+                </div>
+                <div class="indexPromo wide">
+                    <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@pinaezredes" data-unique-id="pinaezredes" data-embed-type="creator" style="max-width: 780px; min-width: 288px;" > <section> <a target="_blank" href="https://www.tiktok.com/@pinaezredes?refer=creator_embed">@pinaezredes</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
+                </div>
+                <div class="sideContent">
+                    <div style="border: 1px solid #c0c0c0; margin-bottom: 20px;">
+                        <a href="https://www.instagram.com/p/DY2bx7dNUGF/" target="_blank"><img src="/assets/adset/IMG_9103.jpg" width="228px" height alt=""><p style="color: #c0c0c0; padding-left: 50px; margin-top: 5px; margin-bottom: 5px;">advertisement</p></a>
+                    </div>
+                    <div style="border: 1px solid #c0c0c0; margin-bottom: 20px;">
+                        <a href="https://google.com" target="_blank"><img src="/assets/adset/IMG_6062.jpg" width="228px" height alt=""><p style="color: #c0c0c0; padding-left: 50px; margin-top: 5px; margin-bottom: 5px;">advertisement</p></a>
+                    </div>
+                    <div style="border: 1px solid #c0c0c0; margin-bottom: 20px;">
+                        <a href="https://www.uber.com/" target="_blank"><img src="/assets/adset/IMG_3444.jpg" width="228px" height alt=""><p style="color: #c0c0c0; padding-left: 50px; margin-top: 5px; margin-bottom: 5px;">advertisement</p></a>
+                    </div>
+                </div>
+                <script type="text/javascript">
+                    $(document).ready(function(){
+                        $('div.promoCarousel').jcarousel();
+                    });
+                </script>
+                <div class="promoCarousel">
+	                <ul class="promos">
+                        {% for post in site.posts limit: 9 %}
+				        <li class="imagePromo">
+			                <a href="{{ post.url }}"><h2>{{ post.heroshorttitle }}</h2></a>
+						    <a href="{{ post.url }}"><img src="{{ post.herosmallimage }}" alt="{{ post.title }}" class="promoImage"/></a>
+						    <div class="textContent">
+				                <p>{{ post.content | strip_html | truncate: 100 }}</p>
+			                </div>
+			                <a href="{{ post.url }}" class="btnMore">Read more</a>
+		                </li>
+                        {% endfor %}
+			        </ul>
+                </div>

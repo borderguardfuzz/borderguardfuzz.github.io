@@ -1,0 +1,60 @@
+<!-- popuwrp -->
+        <div id="popupwrp">
+            <div class="imageBox popup">
+                <div class="viewer">
+                    <a class="close" href="#">Close</a>
+                    <a class="prev" href="#">Previous</a>
+                    <div class="info">
+                        <div class="image"><img class="rounded" src="/assets/i/none.gif" alt=""/></div>
+                        <span class="description"></span>
+                        <span class="title"></span>
+                    </div>
+                    <a class="next" href="#">Next</a>
+                    <span class="counter"></span>
+                </div>
+            </div>
+            <div class="videoBox popup">
+                <div class="viewer">
+                    <a class="close" href="#">Close</a>
+                    <a class="prev" href="#">Previous</a>
+                    <div class="info">
+                        <div class="video"><div id="flashcontent"></div></div>
+                        <span class="title"></span>
+                    </div>
+                    <a class="next" href="#">Next</a>
+                </div>
+            </div>
+        </div>
+        <script>
+            async function loadLatestCommit() {
+                const username = "bacsmegyeilakos";
+                const repo = "bacsmegyeilakos.github.io";
+
+                const url = `https://api.github.com/repos/${username}/${repo}/commits`;
+
+                try {
+                    const response = await fetch(url);
+
+                    if (!response.ok) {
+                        throw new Error("Failed to fetch commits");
+                    }
+
+                    const commits = await response.json();
+                    const latest = commits[0];
+
+                    const message = latest.commit.message;
+                    const author = latest.commit.author.name;
+                    const date = new Date(latest.commit.author.date).toLocaleString();
+
+                    document.getElementById("commit-info").textContent =
+                        `Page revision: "${message}" on ${date}`;
+
+                } catch (error) {
+                    document.getElementById("commit-info").textContent =
+                        "Could not load commit information.";
+                    console.error(error);
+                }
+            }
+
+            loadLatestCommit();
+        </script>
