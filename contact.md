@@ -5,6 +5,7 @@ permalink: /contact/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
+<section class="white">
 <p>Got a question or a request? Send me your positive thoughts.</p>
 
 <form style="display: inline-grid; margin-left: 10px" action="https://formspree.io/f/xbdbevpy" method="POST">
@@ -19,3 +20,4 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 </form>
 
 <p>This form is managed by Formspree. <a href="https://formspree.io/legal/privacy-policy" target="_blank">Click here</a> to see their privacy policy.</p>
+</section>

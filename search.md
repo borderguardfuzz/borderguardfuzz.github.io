@@ -5,6 +5,7 @@ permalink: /search/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
+<section class="white">
 <div class="search roundedleft">
     <form action="/search/" method="get" id="search-page-form">
         <fieldset class="keyword">
@@ -141,3 +142,4 @@ document.addEventListener("DOMContentLoaded", function () {
 
 });
 </script>
+</section>

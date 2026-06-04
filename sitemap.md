@@ -5,6 +5,7 @@ permalink: /sitemap/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
+<section class="white">
 <ul class="sitemap-list">
 
   {% for page in site.pages %}
@@ -42,3 +43,4 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
   {% endfor %}
 
 </ul>
+</section>
