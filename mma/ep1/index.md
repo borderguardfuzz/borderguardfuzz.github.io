@@ -4,6 +4,15 @@ title: Mau Makan Apa Epizód 1 - Deus Ex Machina
 robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
+<style>
+@media(max-width:980px) {
+    img {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+}
+    </style>
+
 <img src="/mma/ep1/img/1.png" width="760px" alt="">
 
 <img src="/mma/ep1/img/2.png" width="760px" alt="">
