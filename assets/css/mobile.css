@@ -269,7 +269,7 @@ html.white, html.white body {
     background: #fff;
 }
 
-#page {
+.container {
     min-width: 460px;
     width: 100%;
     overflow: hidden;
@@ -282,7 +282,7 @@ html.white, html.white body {
     padding: 10px;
 }
 
-#page > header {
+.container > header {
     width: 100%;
     position: relative;
     z-index: 99;
@@ -291,7 +291,7 @@ html.white, html.white body {
     display: block;
 }
 
-#page.search-result > header {
+.container.search-result > header {
     margin: 0 0 60px 0;
 }
 
@@ -3863,7 +3863,7 @@ footer p.full-page a {
 }
 
 @media only screen and (max-width: 320px) {
-    #page {
+    .container {
         min-width: 300px;
     }
 
@@ -4746,7 +4746,7 @@ footer p.full-page a {
     }
 }
 
-#page.no-netshop .netshop-rel {
+.container.no-netshop .netshop-rel {
     display: none !important;
 }
 
