@@ -131,7 +131,7 @@
 @media(max-width:980px) {
 
 
-    div.head, div.contentTop, p.copyright, div.promoCarousel, div.mainPromoRotator, div#popupwrp, div.loginbox, div.indexPromo, div.sideContent {
+    div.head, div.contentTop, p.copyright, div#popupwrp, div.cont {
         display: none;
     }
 
