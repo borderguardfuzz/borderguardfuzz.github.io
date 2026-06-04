@@ -25,6 +25,7 @@ SORBITOL.HEADER = {
 	$search: $('#search'),
 
 	
+
 init: function() {
 
 	this.SEGMENTER.init();
@@ -32,77 +33,84 @@ init: function() {
 
 	var self = this;
 
-	this.$mainmenu.find('li.submenu').on('click', function(e) {
+	self.$mainmenu.find('li.submenu > a').on('click', function(e) {
 
 		e.preventDefault();
-		e.stopPropagation();
+		e.stopImmediatePropagation();
 
-		var $item = $(this);
+		var $parent = $(this).parent();
+
+		self.searchVisible = false;
 
 		if (!self.subMenuVisible) {
 
-			self.searchVisible = false;
 			self.subMenuVisible = true;
 
 			self.$mainmenu.find('li').removeClass('active');
-			$item.addClass('active');
 
-			self.$header.removeClass('search');
-			self.$header.addClass('active submenu');
+			$parent.addClass('active');
+
+			self.$header.attr('class', 'active submenu');
 
 		} else {
 
 			self.subMenuVisible = false;
 
-			$item.removeClass('active');
+			$parent.removeClass('active');
 
 			self.$header.removeClass('active submenu');
 		}
 
-		setTimeout(self.SUBMENU.checkMenuSize, 300);
+		setTimeout(function() {
+			self.SUBMENU.checkMenuSize();
+		}, 300);
 
 		return false;
 
 	});
 
-	this.$mainmenu.find('li.search').on('click', function(e) {
+	self.$mainmenu.find('li.search > a').on('click', function(e) {
 
 		e.preventDefault();
-		e.stopPropagation();
+		e.stopImmediatePropagation();
 
 		if ($('#page').hasClass('search-result')) {
 			return false;
 		}
 
-		var $item = $(this);
+		var $parent = $(this).parent();
+
+		self.subMenuVisible = false;
 
 		if (!self.searchVisible) {
 
-			self.subMenuVisible = false;
 			self.searchVisible = true;
 
 			self.$mainmenu.find('li').removeClass('active');
-			$item.addClass('active');
 
-			self.$header.removeClass('submenu');
-			self.$header.addClass('active search');
+			$parent.addClass('active');
+
+			self.$header.attr('class', 'active search');
 
 		} else {
 
 			self.searchVisible = false;
 
-			$item.removeClass('active');
+			$parent.removeClass('active');
 
 			self.$header.removeClass('active search');
 		}
 
-		setTimeout(self.SUBMENU.checkMenuSize, 300);
+		setTimeout(function() {
+			self.SUBMENU.checkMenuSize();
+		}, 300);
 
 		return false;
 
 	});
 
 }
+
 
 
 };
