@@ -117,3 +117,12 @@
     }
 
 }
+
+@media(min-width:980px) {
+
+
+    header, footer {
+        display: none;
+    }
+
+}
