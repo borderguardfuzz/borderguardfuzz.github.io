@@ -14,6 +14,7 @@ var SORBITOL = {
 
 };
 
+```js
 SORBITOL.HEADER = {
 
 	searchVisible: false,
@@ -25,20 +26,28 @@ SORBITOL.HEADER = {
 	$search: $('#search'),
 
 	init: function() {
+
 		this.SEGMENTER.init();
 		this.SUBMENU.init();
 
-		this.$mainmenu.find('li.submenu').bind('click', function() {
+		this.$mainmenu.find('li.submenu').bind('click', function(e) {
 
-			SORBITOL.HEADER.$submenu.find('ul > li').removeClass('active');
-			$(this).siblings().removeClass('active');
+			e.preventDefault();
+
+			SORBITOL.HEADER.$mainmenu
+				.find('li')
+				.removeClass('active');
+
+			SORBITOL.HEADER.$submenu
+				.find('ul > li')
+				.removeClass('active');
 
 			if (!SORBITOL.HEADER.subMenuVisible) {
 
 				$(this).addClass('active');
 
 				SORBITOL.HEADER.$header
-					.removeClass()
+					.removeClass('active search submenu')
 					.addClass('active submenu');
 
 				SORBITOL.HEADER.subMenuVisible = true;
@@ -48,7 +57,8 @@ SORBITOL.HEADER = {
 
 				$(this).removeClass('active');
 
-				SORBITOL.HEADER.$header.removeClass();
+				SORBITOL.HEADER.$header
+					.removeClass('active submenu');
 
 				SORBITOL.HEADER.subMenuVisible = false;
 			}
@@ -57,19 +67,26 @@ SORBITOL.HEADER = {
 
 		});
 
-		this.$mainmenu.find('li.search').bind('click', function() {
+		this.$mainmenu.find('li.search').bind('click', function(e) {
+
+			e.preventDefault();
 
 			if (!$('#page').hasClass('search-result')) {
 
-				SORBITOL.HEADER.$submenu.find('ul > li').removeClass('active');
-				$(this).siblings().removeClass('active');
+				SORBITOL.HEADER.$mainmenu
+					.find('li')
+					.removeClass('active');
+
+				SORBITOL.HEADER.$submenu
+					.find('ul > li')
+					.removeClass('active');
 
 				if (!SORBITOL.HEADER.searchVisible) {
 
 					$(this).addClass('active');
 
 					SORBITOL.HEADER.$header
-						.removeClass()
+						.removeClass('active submenu search')
 						.addClass('active search');
 
 					SORBITOL.HEADER.searchVisible = true;
@@ -79,7 +96,8 @@ SORBITOL.HEADER = {
 
 					$(this).removeClass('active');
 
-					SORBITOL.HEADER.$header.removeClass();
+					SORBITOL.HEADER.$header
+						.removeClass('active search');
 
 					SORBITOL.HEADER.searchVisible = false;
 				}
@@ -88,9 +106,251 @@ SORBITOL.HEADER = {
 			}
 
 		});
+
 	}
 
 };
+
+SORBITOL.HEADER.SEGMENTER = {
+
+	segmentNames: ['private', 'small-business', 'corporate', 'aboutus'],
+	currentSegmentIndex: 0,
+
+	$segmenter: $('#submenu .segment-selector'),
+	$list: $('#submenu .segment-selector ul'),
+	$submenu: $('#submenu'),
+
+	init: function() {
+
+		this.setSizes();
+
+		this.$segmenter.find('a.prev').bind('click', function(e) {
+
+			e.preventDefault();
+
+			SORBITOL.HEADER.SEGMENTER.currentSegmentIndex--;
+
+			if (SORBITOL.HEADER.SEGMENTER.currentSegmentIndex < 1) {
+
+				SORBITOL.HEADER.SEGMENTER.currentSegmentIndex = 0;
+				$(this).hide();
+
+			} else {
+
+				$(this).show();
+			}
+
+			SORBITOL.HEADER.SEGMENTER.$segmenter
+				.find('a.next')
+				.show();
+
+			SORBITOL.HEADER.SEGMENTER.switchSegment();
+
+		});
+
+		this.$segmenter.find('a.next').bind('click', function(e) {
+
+			e.preventDefault();
+
+			SORBITOL.HEADER.SEGMENTER.currentSegmentIndex++;
+
+			if (
+				SORBITOL.HEADER.SEGMENTER.currentSegmentIndex >
+				SORBITOL.HEADER.SEGMENTER.segmentNames.length - 2
+			) {
+
+				SORBITOL.HEADER.SEGMENTER.currentSegmentIndex =
+					SORBITOL.HEADER.SEGMENTER.segmentNames.length - 1;
+
+				$(this).hide();
+
+			} else {
+
+				$(this).show();
+			}
+
+			SORBITOL.HEADER.SEGMENTER.$segmenter
+				.find('a.prev')
+				.show();
+
+			SORBITOL.HEADER.SEGMENTER.switchSegment();
+
+		});
+
+		$(window).resize(SORBITOL.HEADER.SEGMENTER.setSizes);
+
+	},
+
+	setSizes: function() {
+
+		SORBITOL.HEADER.SEGMENTER.$segmenter
+			.find('ul')
+			.width(
+				SORBITOL.HEADER.SEGMENTER.$segmenter.width() *
+				SORBITOL.HEADER.SEGMENTER.$segmenter.find('ul li').length
+			)
+			.find('li')
+			.each(function(i) {
+
+				$(this)
+					.width(SORBITOL.HEADER.SEGMENTER.$segmenter.width())
+					.css({
+						left: i * $(this).width()
+					});
+
+			});
+
+	},
+
+	switchSegment: function() {
+
+		var segment = this.segmentNames[this.currentSegmentIndex],
+			pos = this.currentSegmentIndex * -this.$segmenter.width();
+
+		this.$submenu
+			.find('ul > li')
+			.removeClass('active');
+
+		this.$submenu
+			.find('> ul')
+			.removeClass('active')
+			.filter('[id="' + segment + '"]')
+			.addClass('active');
+
+		this.$list.css(
+			'-webkit-transform',
+			'matrix3d(1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, ' + pos + ', 0, 0, 1)'
+		);
+
+	}
+
+};
+
+SORBITOL.HEADER.SUBMENU = {
+
+	$submenu: $('#submenu'),
+	$landingMenu: $('#landingpage-menu'),
+	$landingMenuMore: $('#landingpage-menu-more'),
+
+	init: function() {
+
+		this.$submenu.find('> ul > li').each(function() {
+
+			$(this).bind('click', function(e) {
+
+				e.preventDefault();
+
+				SORBITOL.HEADER.SUBMENU.$submenu
+					.find('ul > li')
+					.not(this)
+					.removeClass('active');
+
+				$(this).toggleClass('active');
+
+				setTimeout(SORBITOL.HEADER.SUBMENU.checkMenuSize, 300);
+
+				$(this).delay(300).queue(function() {
+
+					var pos = $(this).offset().top;
+
+					if (
+						SORBITOL.HEADER.SUBMENU.$submenu
+							.find('ul > li.active')
+							.length == 0
+					) {
+
+						$('body,html').stop().animate({
+							scrollTop: 0
+						}, 300);
+
+					} else {
+
+						$('body,html').stop().animate({
+							scrollTop: pos
+						}, 300);
+
+					}
+
+					$(this).dequeue();
+
+				});
+
+			});
+
+			$(this).find('> ul > li').each(function() {
+
+				$(this).bind('click', function(e) {
+					e.stopPropagation();
+				});
+
+			});
+
+		});
+
+		this.$landingMenu.find('> li').each(function() {
+
+			$(this).bind('click', function() {
+
+				SORBITOL.HEADER.SUBMENU.$landingMenu
+					.find('> li')
+					.not(this)
+					.removeClass('active');
+
+				$(this).toggleClass('active');
+
+			});
+
+		});
+
+		this.$landingMenuMore.find('> li').each(function() {
+
+			$(this).bind('click', function(e) {
+
+				e.preventDefault();
+
+				SORBITOL.HEADER.SUBMENU.$landingMenuMore
+					.find('> li')
+					.not(this)
+					.removeClass('active');
+
+				$(this).toggleClass('active');
+
+			});
+
+		});
+
+	},
+
+	checkMenuSize: function() {
+
+		if (
+			(
+				SORBITOL.HEADER.$submenu.height() +
+				SORBITOL.HEADER.$submenu.position().top
+			) > $(window).height()
+		) {
+
+			$('#page').height(
+				SORBITOL.HEADER.$submenu.height() +
+				SORBITOL.HEADER.$submenu.position().top +
+				10
+			);
+
+		} else {
+
+			$('#page').removeAttr('style');
+
+		}
+
+	}
+
+};
+
+$(document).ready(function() {
+	SORBITOL.HEADER.init();
+});
+```
+
 
 SORBITOL.HEADER.SEGMENTER = {
 
