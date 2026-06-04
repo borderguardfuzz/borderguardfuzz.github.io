@@ -20,18 +20,24 @@
         </div>
       </div>
     </div>
+
+          <!-- mobilePage -->
+          <div id="page">
+          {%- include mobile_header.html -%}
+
+          {{ content }}
+
+          {%- include footer.html -%}
+          </div>
+          <!-- /mobilePage -->
         <!-- container -->
         <div class="container">
-          <!-- mobilePage -->
-           <div id="page">
       {%- include header.html -%}
       <!-- cont -->
       <div class="cont">
         {{ content }}
       </div>
       {%- include footer.html -%}
-      </div>
-      <!-- /mobilePage -->
       </div>
       <!-- /container -->
       
