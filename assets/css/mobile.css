@@ -283,7 +283,6 @@ html.white, html.white body {
 }
 
 #page > header {
-    min-width: 240px;
     width: 100%;
     position: relative;
     z-index: 99;
