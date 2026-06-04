@@ -101,14 +101,16 @@
     }
 
     .site-notice-text {
-        font-size: 10px;
-        width: 193px;
+        font-size: 8px;
+        width: 159px;
+        margin-left: 0px !important;
     }
 
     .site-notice-button {
         padding: 5px 8px;
-        font-size: 10px;
-        width: 140px;
+        font-size: 8px;
+        width: 116px;
+        margin-left: 0px !important;
     }
 
     .site-notice-dropdown {
@@ -138,6 +140,10 @@
 
     p, h1, h2 {
         color: #FFF;
+    }
+
+    div.vid iframe {
+        display: none;
     }
 
 }

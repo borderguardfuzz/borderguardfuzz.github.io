@@ -3862,9 +3862,6 @@ footer p.full-page a {
 }
 
 @media only screen and (max-width: 320px) {
-    .container {
-        min-width: 300px;
-    }
 
     header nav#breadcrumb {
         height: 30px;
