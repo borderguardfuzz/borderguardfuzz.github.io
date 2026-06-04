@@ -348,8 +348,6 @@ SORBITOL.HEADER.SUBMENU = {
 $(document).ready(function() {
 	SORBITOL.HEADER.init();
 });
-```
-
 
 SORBITOL.HEADER.SEGMENTER = {
 
