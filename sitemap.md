@@ -5,7 +5,7 @@ permalink: /sitemap/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
-<section class="white">
+<section class="block white">
 <ul class="sitemap-list">
 
   {% for page in site.pages %}

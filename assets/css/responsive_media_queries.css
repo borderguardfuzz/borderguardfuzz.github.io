@@ -167,3 +167,71 @@
 .openable a.opener {display: inline-block; padding-left: 34px; line-height: 28px; text-decoration: none; color: #21282e; background: url('/assets/i/opener.png') 0px -50px no-repeat;}
 .openable.open a.opener {background: url('/assets/i/opener.png') 0px 0px no-repeat;}
 /* /openable */
+
+
+/* @group popup */
+div#popupwrp{ height:0px; overflow:hidden; position:static; }
+div#popupwrp div.popup{ display:none; position:fixed; top:230px; left:50%; z-index:1010; }
+div#popupwrp div.popup a.close{ position: absolute; top:0px; right:0px; display:block; width:42px; height:12px; overflow: hidden;z-index: 20; }
+/* @end popup */
+
+/* @group imageBox */
+div#popupwrp div.imageBox{ top:50%; margin-top:-260px; margin-left:-330px; }
+div#popupwrp div.imageBox div.viewer{ position: relative; margin:0; width:571px; height:430px; padding:70px 50px 54px 40px; overflow: hidden; background: transparent url('/assets/i/popup_imagebox.png') no-repeat scroll 0 0;}
+div#popupwrp div.imageBox div.viewer a.close{ position: absolute; top:36px; right:50px; }
+div#popupwrp div.imageBox div.viewer div.info{display:block; float: left; clear: none; width: 471px; padding:0px; margin: 0px; overflow: hidden;}
+div#popupwrp div.imageBox div.viewer div.info div.image,
+div#popupwrp div.imageBox div.viewer div.info div.image img {position: relative; display: block; width: 471px; height: 322px; margin: 0px; padding: 0px; overflow: hidden;}
+div#popupwrp div.imageBox div.viewer span.title{ display:block; width:200px; float: right; left: auto; padding:20px 10px 0 10px; font-size:11px; line-height: 16px; font-weight: bold; text-align: right; letter-spacing: normal; }
+div#popupwrp div.imageBox div.viewer span.description{ display:block; width:200px; float: left; left: auto; padding:20px 10px 0 10px; font-size:11px; line-height: 16px; letter-spacing: normal; }
+div#popupwrp div.imageBox div.viewer span.counter{ color:#949ca1; text-align: right; font-size: 24px; line-height: 24px; height: 24px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; letter-spacing: normal; display: block; position: absolute; bottom:65px; right: 110px; left: auto; }
+div#popupwrp div.imageBox div.viewer a.prev,
+div#popupwrp div.imageBox div.viewer a.next{ position: relative;  height: 322px; width:50px; display:block; float: left; clear: none; overflow: hidden; background:url('/assets/i/popup_paginator.png') no-repeat scroll 0px 0px #ffffff; text-indent: -99999px;}
+div#popupwrp div.imageBox div.viewer a.next{ background-position: -50px 0px; }
+div#popupwrp div.imageBox div.viewer div.image {font-size: 12px;letter-spacing: 0;}
+div#popupwrp div.imageBox.nonav div.viewer a.prev,
+div#popupwrp div.imageBox.nonav div.viewer a.next {display: none !important;}
+div#popupwrp div.imageBox.nonav div.viewer div.info {margin-left: 50px !important;}
+html.cufon-ready div#popupwrp div.imageBox b {visibility: visible !important}
+/* @end imageBox */
+
+/* @group imageBox.big */
+div#popupwrp div.imageBox.big{ top:50%; position:absolute; margin-top:-400px; }
+div#popupwrp div.imageBox.big div.viewer {background-image: url(/assets/i/popup_imagebox_big.png); height: 670px;}
+div#popupwrp div.imageBox.big a.next,
+div#popupwrp div.imageBox.big a.prev {margin-top: 135px;text-indent: -9999px;}
+
+div#popupwrp div.imageBox.big iframe { border: 0 none;height: 650px;width: 570px;}
+/* @end imageBox.big */
+
+
+/* @group videoBox */
+div#popupwrp div.videoBox{ top:50%; margin-top:-260px; margin-left:-245px; }
+div#popupwrp div.videoBox div.viewer{ font-size: 0px; letter-spacing: -1px; position: relative; margin:0; width:491px; height:280px; padding:70px 50px 54px 40px; background:url('/assets/i/popup_videobox.png') no-repeat scroll 0 0 transparent; }
+div#popupwrp div.videoBox div.viewer a.close{ top:36px; right:50px; }
+div#popupwrp div.videoBox div.viewer div.info{ display:inline-block; width: 390px; padding: 0; margin: 0; }
+div#popupwrp div.videoBox div.viewer div.info div.video{ width: 390px; height: 220px; background: #fff; position:relative; }
+div#popupwrp div.videoBox div.viewer div.info div.video object{ display:block; }
+div#popupwrp div.videoBox div.viewer span.title{ display:block; width:390px; float: none; left: auto; padding:15px 0 0 0; font-size:14px; line-height: 16px; font-weight: bold; text-align: center; letter-spacing: normal; }
+div#popupwrp div.videoBox div.viewer a.prev,
+div#popupwrp div.videoBox div.viewer a.next{height: 220px; width:50px; display:inline-block; overflow: hidden; background:url('/assets/i/popup_paginator.png') no-repeat scroll 0px -46px #ffffff; }
+div#popupwrp div.videoBox div.viewer a.next{ background-position: -50px -56px; }
+/* @end videoBox */
+
+/* @group pressForm */
+div#popupwrp div.pressForm{ margin-left:-315px; }
+div#popupwrp div.pressForm form{ position: relative; margin:0; padding:36px 50px 54px 40px; width:541px; height:116px; background:url('/assets/i/popup_pressform.png') no-repeat scroll 0 0 transparent; }
+div#popupwrp div.pressForm form fieldset{ margin: 0; padding: 0; border:none; position: relative; display: block; }
+div#popupwrp div.pressForm form fieldset legend{ position: absolute; top:0px; left:0px; color:#22292e; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 18px; line-height: 22px; display: inline; margin: 0; padding: 0; }
+div#popupwrp div.pressForm form div.element{ display:block; float: left; height:32px; padding-top: 37px; margin-right: 15px; }
+div#popupwrp div.pressForm form div.element.button{ margin-right: 0px; margin-left: 2px; }
+div#popupwrp div.pressForm form div.element label{ display:block; float:left; color:#45555f; font-size: 11px; line-height: 32px; font-weight: bold; }
+div#popupwrp div.pressForm form div.element div.input{ padding:0 0 0 15px; margin:0; height:32px; float:left; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -92px -120px #fff; }
+div#popupwrp div.pressForm form div.element div.input input { display:block; float: none; border: none; padding:8px 6px 8px 0; margin: 0px; height:16px; font-size: 13px; line-height: 16px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; color: #45555f; -moz-border-radius: none; -webkit-border-radius: none; border-radius: none; background: url('/assets/i/itemlist_bg.png') no-repeat scroll right -370px #fff; }
+div#popupwrp div.pressForm form div.element div.input.email{ width:192px; }
+div#popupwrp div.pressForm form div.element div.input.email input{ width:180px; }
+div#popupwrp div.pressForm form div.element div.input.password input{ width:100px; }
+div#popupwrp div.pressForm form div.element button { width: 110px; height:32px; cursor: pointer; text-align: center; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; line-height: 32px; font-weight: bold; color: #fff; padding:0; border:0; float: none; text-transform: uppercase; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -120px -160px #fff; }
+div#popupwrp div.pressForm form div.link{ display:block; float:left; width:208px; margin:15px 0 0 41px; padding:0 0 0 8px; background: url('/assets/i/bull.gif') no-repeat scroll -100px -194px transparent; }
+div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
+/* @end pressForm */

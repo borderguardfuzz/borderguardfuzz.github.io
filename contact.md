@@ -5,7 +5,7 @@ permalink: /contact/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
-<section class="white">
+<section class="block white">
 <p>Got a question or a request? Send me your positive thoughts.</p>
 
 <form style="display: inline-grid; margin-left: 10px" action="https://formspree.io/f/xbdbevpy" method="POST">

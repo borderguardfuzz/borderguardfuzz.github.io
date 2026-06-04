@@ -5,7 +5,7 @@ permalink: /search/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
-<section class="white">
+<section class="block white">
 <div class="search roundedleft">
     <form action="/search/" method="get" id="search-page-form">
         <fieldset class="keyword">
