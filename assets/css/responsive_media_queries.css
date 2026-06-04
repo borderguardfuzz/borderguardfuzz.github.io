@@ -130,7 +130,7 @@
 @media(max-width:980px) {
 
 
-    div.head, div.contentTop {
+    div.head, div.contentTop, p.copyright, div.promoCarousel, div.mainPromoRotator {
         display: none;
     }
 
