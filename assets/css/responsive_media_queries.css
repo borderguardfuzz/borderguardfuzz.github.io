@@ -122,7 +122,7 @@
 @media(min-width:980px) {
 
 
-    header, footer {
+    header, footer, div#page {
         display: none;
     }
 
