@@ -35,6 +35,27 @@ title: Home
                         </ul>
                     </div>
                 </div>
+                <section id="promo">
+			        <div class="wrapper">
+                            {% for post in site.posts limit: 9 %}
+						<div class="slide" data-promotext="{{ post.title }}" data-href="{{ post.url }}" data-timer="5000">
+        					<img data-src="{{ post.herobgimage }}" width="480" height="250" alt="" title="" draggable="false"/>
+                            <img data-src="{{ post.herobgimage }}" width="480" height="250" alt="" title="" draggable="false" src="{{ post.herobgimage }}" style="height: 330px; width: 633.6px; left: -86.80000000000001px; position: relative; display: inline; ">
+				        </div>
+                            {% endfor %}
+                    </div>
+                    {% for post in site.posts %}
+                    <div class="info">
+                        <p>{{ post.heroshorttitle }}</p>
+                        <a href="{{ post.url }}" class="btn">Read more</a>
+                        <span class="shine"></span>
+                    </div>
+                            {% endfor %}
+                    <nav class="pager">
+                        <ul></ul>
+                        <span class="shine"></span>
+                    </nav>
+		        </section>
                 <div class="loginbox notloggedin">
                     <h3 class="iconed-black">MyWorld Online SSO login<span></span></h3>
                     <hr/>
