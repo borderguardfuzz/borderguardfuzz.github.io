@@ -6,6 +6,19 @@ keywords: mma, mau makan apa, magyar, képregény, labirhin, fordítás
 permalink: /mma/
 ---
 
+<style>
+@media(max-width:980px) {
+    img {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    p, h1, h2 {
+        color: #FFF;
+    }
+}
+    </style>
+
 <img src="https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/a1971be2-fda4-41fe-ada5-fdc52fe79125/KEYCHAIN_TIPOGRAFI_MMA2+copy.png" width="760px" alt="">
 <p style="color: #FF0010">Mit szeretnél enni?</p>
 <p>Készítette: <b>Bajra Gadha Panglima Balangga <a href="https://labirhin.art" target="_blank">Labirhin</a></b><br>Magyarra fordította: bacsMegyeiLakos</p>

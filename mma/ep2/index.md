@@ -4,6 +4,19 @@ title: Mau Makan Apa Epizód 2 - Ez volt az utolsó hely ahol látták az apáma
 robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
+<style>
+@media(max-width:980px) {
+    img {
+        width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    p, h1, h2 {
+        color: #FFF;
+    }
+}
+    </style>
+
 <img src="/mma/ep2/img/1.png" width="760px" alt="">
 
 <img src="/mma/ep2/img/2.png" width="760px" alt="">
