@@ -1025,6 +1025,7 @@ header nav#breadcrumb ul li:last-child span {
 section.block {
     width: 100%;
     min-height: 60px;
+    padding: 10px;
     height: auto;
     background: #fff;
     position: relative;
