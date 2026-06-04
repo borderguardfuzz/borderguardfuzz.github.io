@@ -24,7 +24,6 @@ SORBITOL.HEADER = {
 	$submenu: $('#submenu'),
 	$search: $('#search'),
 
-	
 
 init: function() {
 
@@ -33,10 +32,10 @@ init: function() {
 
 	var self = this;
 
-	self.$mainmenu.find('li.submenu > a').on('click', function(e) {
+	self.$mainmenu.find('li.submenu > a').bind('click', function(e) {
 
 		e.preventDefault();
-		e.stopImmediatePropagation();
+		e.stopPropagation();
 
 		var $parent = $(this).parent();
 
@@ -50,7 +49,9 @@ init: function() {
 
 			$parent.addClass('active');
 
-			self.$header.attr('class', 'active submenu');
+			self.$header
+				.removeClass('search')
+				.addClass('active submenu');
 
 		} else {
 
@@ -69,10 +70,10 @@ init: function() {
 
 	});
 
-	self.$mainmenu.find('li.search > a').on('click', function(e) {
+	self.$mainmenu.find('li.search > a').bind('click', function(e) {
 
 		e.preventDefault();
-		e.stopImmediatePropagation();
+		e.stopPropagation();
 
 		if ($('#page').hasClass('search-result')) {
 			return false;
@@ -90,7 +91,9 @@ init: function() {
 
 			$parent.addClass('active');
 
-			self.$header.attr('class', 'active search');
+			self.$header
+				.removeClass('submenu')
+				.addClass('active search');
 
 		} else {
 
@@ -110,8 +113,6 @@ init: function() {
 	});
 
 }
-
-
 
 };
 
