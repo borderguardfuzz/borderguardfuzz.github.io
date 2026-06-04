@@ -323,13 +323,15 @@ header nav#mainmenu ul {
 
 header nav#mainmenu .home {
     text-decoration: none;
-    width: 90px;
+    width: 40px;
     height: 40px;
     display: block;
     position: absolute;
     left: 10px;
     top: 10px;
-    background: url(/assets/i/mobile/sprite_main.png) 0 0 no-repeat;
+    background: url(/assets/i/SORBITOL.png) 0 0 no-repeat;
+    background-repeat: no-repeat;
+    background-size: contain;
 }
 
 header nav#mainmenu .home a {
@@ -4626,8 +4628,9 @@ footer p.full-page a {
 
 @media only screen and (-webkit-min-device-pixel-ratio: 2.0), only screen and (-o-min-device-pixel-ratio: 2.0), only screen and (min--moz-device-pixel-ratio: 2.0), only screen and (min-device-pixel-ratio: 2.0) {
     header nav#mainmenu .home {
-        background: url(/assets/i/mobile/sprite_main_highres.png) 0 0 no-repeat;
-        -webkit-background-size: 320px 320px;
+        background: url(/assets/i/SORBITOL.png) 0 0 no-repeat;
+        background-repeat: no-repeat;
+        background-size: contain;
     }
 
     header nav#mainmenu .submenu span {
