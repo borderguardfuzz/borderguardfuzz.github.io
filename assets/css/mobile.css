@@ -270,7 +270,6 @@ html.white, html.white body {
 }
 
 .container {
-    min-width: 460px;
     width: 100%;
     overflow: hidden;
     min-height: 100%;
