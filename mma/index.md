@@ -12,10 +12,6 @@ permalink: /mma/
         width: 100% !important;
         box-sizing: border-box;
     }
-
-    p, h1, h2 {
-        color: #FFF;
-    }
 }
     </style>
 

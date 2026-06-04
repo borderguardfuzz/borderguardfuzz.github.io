@@ -135,4 +135,9 @@
         display: none !important;
     }
 
+
+    p, h1, h2 {
+        color: #FFF;
+    }
+
 }
