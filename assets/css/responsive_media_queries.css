@@ -121,6 +121,14 @@
 
 }
 
+@media(max-width:340px) {
+
+    .site-notice-button {
+        width: 70px;
+    }
+
+}
+
 @media(min-width:980px) {
 
 
