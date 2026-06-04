@@ -109,5 +109,44 @@
 			<span class="arrow"></span>
 		</form>
     </section>
+    <nav id="breadcrumb">
+        <ul>
+            <li>
+                <a href="{{ '/' | relative_url }}">Home</a>
+            </li>
+
+            {% assign crumbs = page.url | split: '/' %}
+
+            {% assign path = '' %}
+
+            {% for crumb in crumbs %}
+
+                {% unless crumb == '' %}
+
+                    {% assign path = path | append: '/' | append: crumb %}
+
+                    {% if forloop.last %}
+
+                        <li>
+                            <span>
+                                {{ page.title | default: crumb | replace: '-', ' ' | capitalize }}
+                            </span>
+                        </li>
+
+                    {% else %}
+
+                        <li>
+                            <a href="{{ path | relative_url }}">
+                                {{ crumb | replace: '-', ' ' | capitalize }}
+                            </a>
+                        </li>
+
+                    {% endif %}
+
+                {% endunless %}
+
+            {% endfor %}
+        </ul>
+    </nav>
 </header>
 <!-- /mobileHead -->
