@@ -14,5 +14,3 @@ minima:
 plugins:
  - jekyll-feed
  - jekyll-seo-tag
-
-permalink: /newswire/:year-:month-:day/:title/

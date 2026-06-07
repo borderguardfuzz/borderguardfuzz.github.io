@@ -13,6 +13,9 @@ robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 }
     </style>
 
+    <p style="color: #FF0010">Mit fogunk enni?</p>
+<p>Készítette: <b>Bajra Gadha Panglima Balangga <a href="https://labirhin.art" target="_blank">Labirhin</a></b><br>Magyarra fordította: bacsMegyeiLakos</p>
+
 <img src="/mma/ep2/img/1.png" width="760px" alt="">
 
 <img src="/mma/ep2/img/2.png" width="760px" alt="">
