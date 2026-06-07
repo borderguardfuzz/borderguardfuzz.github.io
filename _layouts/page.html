@@ -7,58 +7,17 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 
 <div class="side">
     <div class="menu">
-
         <ul>
 
-            {% for parent in site.pages %}
+            {% for p in site.pages %}
 
-                {% assign parent_depth = parent.url | split: '/' | size %}
+                {% if p.url contains page.dir and p.title %}
 
-                {% if parent_depth == 3 %}
+                    <li class="{% if current == p.url %}active{% endif %}">
 
-                    {% assign parent_class = '' %}
-
-                    {% if current == parent.url %}
-                        {% assign parent_class = 'active' %}
-                    {% elsif current contains parent.url %}
-                        {% assign parent_class = 'open' %}
-                    {% endif %}
-
-                    <li class="{{ parent_class }}">
-
-                        <a href="{{ parent.url }}">
-                            <b>{{ parent.title }}</b>
+                        <a href="{{ p.url }}">
+                            <b>{{ p.title }}</b>
                         </a>
-
-                        <ul>
-
-                            {% for child in site.pages %}
-
-                                {% assign child_depth = child.url | split: '/' | size %}
-
-                                {% if child.url != parent.url and child.url contains parent.url and child_depth == 4 %}
-
-                                    {% assign child_class = '' %}
-
-                                    {% if current == child.url %}
-                                        {% assign child_class = 'open active' %}
-                                    {% elsif current contains child.url %}
-                                        {% assign child_class = 'open' %}
-                                    {% endif %}
-
-                                    <li class="{{ child_class }}">
-
-                                        <a href="{{ child.url }}">
-                                            <b>{{ child.title }}</b>
-                                        </a>
-
-                                    </li>
-
-                                {% endif %}
-
-                            {% endfor %}
-
-                        </ul>
 
                     </li>
 
@@ -67,7 +26,6 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
             {% endfor %}
 
         </ul>
-
     </div>
 </div>
 
