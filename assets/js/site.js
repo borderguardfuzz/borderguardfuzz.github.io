@@ -1560,13 +1560,28 @@ $(document).ready(function () {
 $(document).ready(function () {
 
     var ads = [
-        "/assets/adset/IMG_9103.jpg",
-        "/assets/adset/IMG_6062.jpg",
-        "/assets/adset/IMG_3444.jpg"
+        {
+            image: "/assets/adset/IMG_9103.jpg",
+            link: "https://www.instagram.com/p/DY2bx7dNUGF/"
+        },
+        {
+            image: "/assets/adset/IMG_6062.jpg",
+            link: "#"
+        },
+        {
+            image: "/assets/adset/IMG_3444.jpg",
+            link: "https://uber.com"
+        },
+        {
+            image: "/assets/adset/IMG_9519.jpg",
+            link: "https://www.youtube.com/watch?v=dQw4w9WgXcQ"
+        }
     ];
 
     var randomAd = ads[Math.floor(Math.random() * ads.length)];
 
-    $("#random-ad img").attr("src", randomAd);
+    $("#random-ad img").attr("src", randomAd.image);
+
+    $("#random-ad-link").attr("href", randomAd.link);
 
 });
