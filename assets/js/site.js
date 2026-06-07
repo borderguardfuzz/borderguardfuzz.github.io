@@ -1578,10 +1578,14 @@ $(document).ready(function () {
         }
     ];
 
-    var randomAd = ads[Math.floor(Math.random() * ads.length)];
+    $(".random-ad").each(function () {
 
-    $("#random-ad img").attr("src", randomAd.image);
+        var randomAd = ads[Math.floor(Math.random() * ads.length)];
 
-    $("#random-ad-link").attr("href", randomAd.link);
+        $(this).find("img").attr("src", randomAd.image);
+
+        $(this).find("a").attr("href", randomAd.link);
+
+    });
 
 });
