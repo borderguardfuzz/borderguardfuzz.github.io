@@ -11,23 +11,22 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
     <div class="menu">
         <ul>
 
-            {% for p in site.pages %}
-
-                {% if p.url contains page.dir and p.title %}
-
-                    <li class="{% if current == p.url %}active{% endif %}">
-
-                        <a href="{{ p.url }}">
-                            <b>{{ p.title }}</b>
-                        </a>
-
-                    </li>
-
-                {% endif %}
-
-            {% endfor %}
+            <li class="active">
+                <a href="{{ page.url }}">
+                    <b>{{ page.title }}</b>
+                </a>
+            </li>
 
         </ul>
+    </div>
+
+    <div id="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px;">
+        <a href="#">
+            <img src="" width="228" alt="">
+            <p style="color: #c0c0c0; padding-left: 50px; margin-top: 5px; margin-bottom: 5px;">
+                advertisement
+            </p>
+        </a>
     </div>
 </div>
 

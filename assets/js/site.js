@@ -1556,3 +1556,17 @@ $(document).ready(function () {
     });
 
 });
+
+$(document).ready(function () {
+
+    var ads = [
+        "/assets/adset/IMG_9103.jpg",
+        "/assets/adset/IMG_6062.jpg",
+        "/assets/adset/IMG_3444.jpg"
+    ];
+
+    var randomAd = ads[Math.floor(Math.random() * ads.length)];
+
+    $("#random-ad img").attr("src", randomAd);
+
+});
