@@ -231,3 +231,54 @@ div#popupwrp div.pressForm form div.element button { width: 110px; height:32px; 
 div#popupwrp div.pressForm form div.link{ display:block; float:left; width:208px; margin:15px 0 0 41px; padding:0 0 0 8px; background: url('/assets/i/bull.gif') no-repeat scroll -100px -194px transparent; }
 div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
 /* @end pressForm */
+
+#yt-video-overlay {
+    display:none;
+	position:fixed;
+	left:0; top:0; right:0; bottom:0;
+	background:rgba(0,0,0,0.4);
+	z-index: 1001;
+}
+#yt-video-overlay > .vid {
+	position:absolute;
+	left:50%; top:85px;
+	width: 320px; height:410px;
+	margin:0 0 0 -490px;
+	background: url(/assets/i/popup-shadow-x-pattern.jpg) repeat-y 660px 0 #eef0f0; 
+	padding: 0 0 0 660px;
+}
+#yt-video-overlay > .vid > iframe {
+	width:640px; height:390px;
+	position:absolute;
+	left:0; top:0;
+	border:10px #FFF solid; }
+#yt-video-overlay > .vid > .close {
+	display:block;
+	width:42px; height:38px;
+	background:url(/assets/i/close-video.png) 0 0;
+	position:absolute;
+	right: 5px; 
+	top: 5px;
+	z-index:10; 
+	cursor: pointer;
+}
+#yt-video-overlay > .vid > .details-wrapper {
+	padding:20px; 
+	overflow: hidden;
+}
+#yt-video-overlay > .vid > .details-wrapper > h3 {
+    font-size: 22px;
+	padding:0; 
+    margin: 25px 0 10px 0;
+    line-height: 24px;
+}
+#yt-video-overlay > .vid > .details-wrapper > .view {
+    font-size:12px;
+    margin:5px 0;
+    display:block;
+	padding:0; }
+#yt-video-overlay > .vid > .details-wrapper > p {
+    font-size:12px;
+    color:#8c9399;
+    margin: 0 20px 0 0;
+	padding:0; }
