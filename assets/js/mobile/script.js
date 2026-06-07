@@ -1,7 +1,6 @@
 var SORBITOL = {
 
 	init: function() {
-		SORBITOL.HEADER.init();
 		$('#promo').each(function() {
 			SORBITOL.PROMO.init();
 		});
@@ -14,107 +13,50 @@ var SORBITOL = {
 
 };
 
-SORBITOL.HEADER = {
+$(document).ready(function () {
 
-	searchVisible: false,
-	subMenuVisible: false,
+    $("li.submenu, li.search").click(function () {
 
-	$header: $('#page > header'),
-	$mainmenu: $('#mainmenu'),
-	$submenu: $('#submenu'),
-	$search: $('#search'),
+        var $header = $("header");
+        var $this = $(this);
 
+        if ($this.hasClass("submenu")) {
 
-init: function() {
+            if ($this.hasClass("active")) {
+                $this.removeClass("active");
+                $header.removeClass("active submenu");
+            } else {
+                $("li.search").removeClass("active");
+                $("li.submenu").removeClass("active");
 
-	this.SEGMENTER.init();
-	this.SUBMENU.init();
+                $this.addClass("active");
 
-	var self = this;
+                $header.removeClass("search");
+                $header.addClass("active submenu");
+            }
 
-	self.$mainmenu.find('li.submenu > a').bind('click', function(e) {
+        }
 
-		e.preventDefault();
-		e.stopPropagation();
+        if ($this.hasClass("search")) {
 
-		var $parent = $(this).parent();
+            if ($this.hasClass("active")) {
+                $this.removeClass("active");
+                $header.removeClass("active search");
+            } else {
+                $("li.submenu").removeClass("active");
+                $("li.search").removeClass("active");
 
-		self.searchVisible = false;
+                $this.addClass("active");
 
-		if (!self.subMenuVisible) {
+                $header.removeClass("submenu");
+                $header.addClass("active search");
+            }
 
-			self.subMenuVisible = true;
+        }
 
-			self.$mainmenu.find('li').removeClass('active');
+    });
 
-			$parent.addClass('active');
-
-			self.$header
-				.removeClass('search')
-				.addClass('active submenu');
-
-		} else {
-
-			self.subMenuVisible = false;
-
-			$parent.removeClass('active');
-
-			self.$header.removeClass('active submenu');
-		}
-
-		setTimeout(function() {
-			self.SUBMENU.checkMenuSize();
-		}, 300);
-
-		return false;
-
-	});
-
-	self.$mainmenu.find('li.search > a').bind('click', function(e) {
-
-		e.preventDefault();
-		e.stopPropagation();
-
-		if ($('#page').hasClass('search-result')) {
-			return false;
-		}
-
-		var $parent = $(this).parent();
-
-		self.subMenuVisible = false;
-
-		if (!self.searchVisible) {
-
-			self.searchVisible = true;
-
-			self.$mainmenu.find('li').removeClass('active');
-
-			$parent.addClass('active');
-
-			self.$header
-				.removeClass('submenu')
-				.addClass('active search');
-
-		} else {
-
-			self.searchVisible = false;
-
-			$parent.removeClass('active');
-
-			self.$header.removeClass('active search');
-		}
-
-		setTimeout(function() {
-			self.SUBMENU.checkMenuSize();
-		}, 300);
-
-		return false;
-
-	});
-
-}
-
-};
+});
 
 SORBITOL.HEADER.SEGMENTER = {
 
