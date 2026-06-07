@@ -132,7 +132,7 @@
 @media(min-width:980px) {
 
 
-    header, footer, section#promo, section.block.white, section.block.blue.behind {
+    header, footer {
         display: none !important;
     }
 
