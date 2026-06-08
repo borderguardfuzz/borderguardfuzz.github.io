@@ -4833,3 +4833,12 @@ section.block .externalContent {
 .orange-pipe.blue-pipe {
     padding-left: 40px !important;
 }
+
+section.block.blue.behind li {
+    list-style-type: none;
+    display: inline-flex;
+}
+
+section.block.blue.behind li a {
+    color: #FFF;
+}

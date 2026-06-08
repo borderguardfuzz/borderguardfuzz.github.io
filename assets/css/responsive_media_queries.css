@@ -319,6 +319,7 @@ div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
 .loginbox .login-btn,
 .block.behind .login-btn {
     width: fit-content;
+    font-size: 13px;
 }
 
 .login-btn[data-connection="google-oauth2"] {
