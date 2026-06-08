@@ -1,4 +1,4 @@
-var auth0Client = null;
+let auth0Client = null;
 
 async function initAuth0() {
     auth0Client = await auth0.createAuth0Client({
@@ -11,64 +11,80 @@ async function initAuth0() {
     });
 }
 
-// LOGIN BUTTONS (works in both locations)
-$(document).delegate('.login-btn', 'click', async function (e) {
-    e.preventDefault();
+function bindLoginButtons() {
+    var buttons = document.getElementsByClassName("login-btn");
 
-    var connection = $(this).data('connection');
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", async function (e) {
+            e.preventDefault();
 
-    await auth0Client.loginWithRedirect({
-        authorizationParams: {
-            connection: connection
-        }
-    });
-});
+            var connection = this.getAttribute("data-connection");
 
-// LOGOUT BUTTONS
-$(document).delegate('.logout-btn', 'click', function (e) {
-    e.preventDefault();
+            await auth0Client.loginWithRedirect({
+                authorizationParams: {
+                    connection: connection
+                }
+            });
+        });
+    }
+}
 
-    auth0Client.logout({
-        logoutParams: {
-            returnTo: window.location.origin
-        }
-    });
-});
+function bindLogoutButtons() {
+    var buttons = document.getElementsByClassName("logout-btn");
 
-// UI STATE CONTROL
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", function (e) {
+            e.preventDefault();
+
+            auth0Client.logout({
+                logoutParams: {
+                    returnTo: window.location.origin
+                }
+            });
+        });
+    }
+}
+
 function showLoggedIn() {
-    $('.notloggedin').hide();
-    $('.loggedin').show();
-    $('.loggedin-topbox').show();
+    var nl = document.getElementsByClassName("notloggedin");
+    var l = document.getElementsByClassName("loggedin");
+    var top = document.getElementsByClassName("loggedin-topbox");
+
+    for (var i = 0; i < nl.length; i++) nl[i].style.display = "none";
+    for (var i = 0; i < l.length; i++) l[i].style.display = "block";
+    for (var i = 0; i < top.length; i++) top[i].style.display = "block";
 }
 
 function showLoggedOut() {
-    $('.notloggedin').show();
-    $('.loggedin').hide();
-    $('.loggedin-topbox').hide();
+    var nl = document.getElementsByClassName("notloggedin");
+    var l = document.getElementsByClassName("loggedin");
+    var top = document.getElementsByClassName("loggedin-topbox");
+
+    for (var i = 0; i < nl.length; i++) nl[i].style.display = "block";
+    for (var i = 0; i < l.length; i++) l[i].style.display = "none";
+    for (var i = 0; i < top.length; i++) top[i].style.display = "none";
 }
 
-// CHECK AUTH STATE
 async function updateUI() {
-    var isAuth = await auth0Client.isAuthenticated();
+    const isAuthenticated = await auth0Client.isAuthenticated();
 
-    if (isAuth) {
+    if (isAuthenticated) {
         showLoggedIn();
 
-        var user = await auth0Client.getUser();
-        console.log("User:", user);
+        const user = await auth0Client.getUser();
+        console.log("Logged in user:", user);
     } else {
         showLoggedOut();
     }
 }
 
-$(document).ready(async function () {
+window.addEventListener("load", async function () {
 
     await initAuth0();
 
-    // handle redirect after login
-    if (window.location.search.includes("code=") &&
-        window.location.search.includes("state=")) {
+    // Handle redirect back from Auth0
+    if (window.location.search.indexOf("code=") !== -1 &&
+        window.location.search.indexOf("state=") !== -1) {
 
         await auth0Client.handleRedirectCallback();
 
@@ -76,4 +92,7 @@ $(document).ready(async function () {
     }
 
     await updateUI();
+
+    bindLoginButtons();
+    bindLogoutButtons();
 });
