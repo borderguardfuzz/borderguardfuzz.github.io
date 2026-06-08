@@ -33,8 +33,8 @@ let auth0Client = null;
 
 async function initAuth0() {
     auth0Client = await auth0.createAuth0Client({
-        domain: "YOUR_AUTH0_DOMAIN",
-        clientId: "YOUR_AUTH0_CLIENT_ID",
+        domain: "sorbitol.eu.auth0.com",
+        clientId: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
         authorizationParams: {
             redirect_uri: window.location.origin + "/user.html"
         },
