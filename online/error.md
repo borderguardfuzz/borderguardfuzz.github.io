@@ -12,7 +12,7 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
     </div>
 </div>
 
-<!--script>
+<script>
 (function () {
 
     function getQueryParam(name) {
@@ -115,4 +115,4 @@ var data = errors[key];
         '<p>' + data.message + '</p>';
 
 })();
-</script-->
+</script>
