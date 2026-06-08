@@ -11,6 +11,7 @@ async function initAuth0() {
         cacheLocation: "localstorage"
     });
 }
+console.alert("MEG FOGOM A FENTI MIATT OLNI MAGAM BAZDMEG");
 
 function bindLoginButtons() {
     var buttons = document.getElementsByClassName("login-btn");
