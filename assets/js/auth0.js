@@ -10,7 +10,7 @@ async function initAuth0() {
         },
         cacheLocation: "localstorage"
     });
-console.alert("MEG FOGOM A FENTI MIATT OLNI MAGAM BAZDMEG");
+console.error("MEG FOGOM A FENTI MIATT OLNI MAGAM BAZDMEG");
 }
 
 function bindLoginButtons() {
