@@ -1,7 +1,7 @@
 ---
 layout: page
 title: An error has occured
-permalink: /online/auth-error/
+permalink: /online/error/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
