@@ -3,7 +3,8 @@ layout: default
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
-{% assign current = page.url %}
+<div class="side">
+    {% assign current = page.url %}
 
 {% if current contains '/mma/' %}
     {% assign menu_items = site.data.menu.mma %}
@@ -11,28 +12,27 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
     {% assign menu_items = site.data.menu.home %}
 {% endif %}
 
-<div class="side">
-    <div class="menu">
+<div class="menu">
 
-        <ul>
+    <ul>
 
-            {% for item in menu_items %}
+        {% for item in menu_items %}
 
-                <li class="{% if current == item.url %}active{% endif %}">
+            <li class="{% if current == item.url %}active{% endif %}">
 
-                    <a href="{{ item.url }}">
+                <a href="{{ item.url }}">
 
-                        <b>{{ item.title }}</b>
+                    <b>{{ item.title }}</b>
 
-                    </a>
+                </a>
 
-                </li>
+            </li>
 
-            {% endfor %}
+        {% endfor %}
 
-        </ul>
+    </ul>
 
-    </div>
+</div>
 
     <div class="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px; margin-left: 5px; margin-right: 5px;">
     <a href="#">
