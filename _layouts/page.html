@@ -12,26 +12,102 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
     {% assign menu_items = site.data.menu.home %}
 {% endif %}
 
-<div class="menu">
+{% assign current = page.url %}
 
+<div class="menu">
     <ul>
 
-        {% for item in menu_items %}
+        <!-- HOME SECTION -->
 
-            <li class="{% if current == item.url %}active{% endif %}">
+        <li class="{% unless current contains '/mma/' %}open{% endunless %}">
 
-                <a href="{{ item.url }}">
+            <a href="/">
+                <b>Home<ins class="open"></ins></b>
+            </a>
 
-                    <b>{{ item.title }}</b>
+            {% unless current contains '/mma/' %}
 
-                </a>
+                <ul>
 
-            </li>
+                    {% for item in site.data.menu.home %}
 
-        {% endfor %}
+                        {% unless item.url == '/' %}
+
+                            <li class="{% if current == item.url %}active{% endif %}">
+
+                                <a href="{{ item.url }}">
+
+                                    <b>
+                                        {{ item.title }}
+
+                                        {% if current == item.url %}
+                                            <ins class="open"></ins>
+                                            <ins class="topleft"></ins>
+                                            <ins class="botleft"></ins>
+                                        {% endif %}
+
+                                    </b>
+
+                                </a>
+
+                            </li>
+
+                        {% endunless %}
+
+                    {% endfor %}
+
+                </ul>
+
+            {% endunless %}
+
+        </li>
+
+        <!-- MMA SECTION -->
+
+        <li class="{% if current contains '/mma/' %}open{% endif %}">
+
+            <a href="/mma/">
+                <b>mma</b>
+            </a>
+
+            {% if current contains '/mma/' %}
+
+                <ul>
+
+                    {% for item in site.data.menu.mma %}
+
+                        {% unless item.url == '/mma/' %}
+
+                            <li class="{% if current == item.url %}active{% endif %}">
+
+                                <a href="{{ item.url }}">
+
+                                    <b>
+                                        {{ item.title }}
+
+                                        {% if current == item.url %}
+                                            <ins class="open"></ins>
+                                            <ins class="topleft"></ins>
+                                            <ins class="botleft"></ins>
+                                        {% endif %}
+
+                                    </b>
+
+                                </a>
+
+                            </li>
+
+                        {% endunless %}
+
+                    {% endfor %}
+
+                </ul>
+
+            {% endif %}
+
+        </li>
 
     </ul>
-
 </div>
 
     <div class="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px; margin-left: 5px; margin-right: 5px">
