@@ -27,3 +27,66 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
         <button id="logout">Log out</button>
     </div>
 </div>
+
+<script>
+let auth0Client = null;
+
+async function initAuth0() {
+    auth0Client = await auth0.createAuth0Client({
+        domain: "YOUR_AUTH0_DOMAIN",
+        clientId: "YOUR_AUTH0_CLIENT_ID",
+        authorizationParams: {
+            redirect_uri: window.location.origin + "/user.html"
+        },
+        cacheLocation: "localstorage"
+    });
+}
+
+async function loadUser() {
+    const isAuth = await auth0Client.isAuthenticated();
+
+    if (!isAuth) {
+        // not logged in → send to login
+        await auth0Client.loginWithRedirect({
+            authorizationParams: {
+                redirect_uri: window.location.origin + "/user.html"
+            }
+        });
+        return;
+    }
+
+    const user = await auth0Client.getUser();
+
+    document.getElementById("user-picture").src = user.picture || "";
+    document.getElementById("user-name").textContent = user.name || "N/A";
+    document.getElementById("user-email").textContent = user.email || "N/A";
+    document.getElementById("user-id").textContent = user.sub || "N/A";
+
+    document.getElementById("loading").style.display = "none";
+    document.getElementById("user-content").classList.remove("hidden");
+}
+
+window.addEventListener("load", async function () {
+
+    await initAuth0();
+
+    // handle redirect callback
+    if (window.location.search.includes("code=") &&
+        window.location.search.includes("state=")) {
+
+        await auth0Client.handleRedirectCallback();
+
+        window.history.replaceState({}, document.title, "/user.html");
+    }
+
+    await loadUser();
+
+    document.getElementById("logout").addEventListener("click", function () {
+        auth0Client.logout({
+            logoutParams: {
+                returnTo: window.location.origin
+            }
+        });
+    });
+});
+</script>
