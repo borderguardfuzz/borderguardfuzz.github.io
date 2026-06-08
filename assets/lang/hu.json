@@ -4,7 +4,6 @@
     "aboutButton": "Rólam",
     "contactButton": "Kapcsolat",
     "newswireButton": "Hírek",
-    "helpButton": "Támogatás",
-    "printButton": "Oldal nyomtatása",
+    "printButton": "<i class=\"fa-solid fa-print\"></i> Oldal nyomtatása",
     "searchPlaceholder": "Írj be egy kulcsszavat..."
 }
