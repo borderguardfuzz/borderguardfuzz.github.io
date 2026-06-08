@@ -92,7 +92,12 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 
     };
 
-    var data = errors[error];
+    if (!error) {
+    error = "UNKNOWN_AUTH_ERROR";
+}
+
+var key = error.toUpperCase();
+var data = errors[key];
 
     if (!data) {
 

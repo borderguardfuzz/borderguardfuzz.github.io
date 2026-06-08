@@ -1,6 +1,16 @@
 // Begining of fuckass Auth0 code. Don't ask why I use it, I just do. It's not like I have a choice, right? Right?
 let auth0Client = null;
 
+function redirectError(code) {
+
+    if (!code || code === "undefined") {
+        code = "UNKNOWN_AUTH_ERROR";
+    }
+
+    window.location.href =
+        "/online/error/?error=" + encodeURIComponent(code);
+}
+
 async function initAuth0() {
 
     auth0Client = await auth0.createAuth0Client({
@@ -14,12 +24,6 @@ async function initAuth0() {
         cacheLocation: "localstorage",
         useRefreshTokens: true
     });
-}
-
-function redirectError(code) {
-
-    window.location.href =
-        "/online/error/?error=" + encodeURIComponent(code);
 }
 
 function bindLoginButtons() {
@@ -45,10 +49,13 @@ function bindLoginButtons() {
 
             } catch (err) {
 
-                console.error(err);
+                console.log("LOGIN ERROR:", err);
 
                 redirectError(
-                    err.error || "LOGIN_FAILED"
+                    err.error ||
+                    err.code ||
+                    err.message ||
+                    "LOGIN_FAILED"
                 );
             }
         });
@@ -75,10 +82,13 @@ function bindLogoutButtons() {
 
             } catch (err) {
 
-                console.error(err);
+                console.log("LOGOUT ERROR:", err);
 
                 redirectError(
-                    err.error || "LOGOUT_FAILED"
+                    err.error ||
+                    err.code ||
+                    err.message ||
+                    "LOGOUT_FAILED"
                 );
             }
         });
@@ -87,14 +97,9 @@ function bindLogoutButtons() {
 
 function showLoggedIn() {
 
-    var nl =
-        document.getElementsByClassName("notloggedin");
-
-    var l =
-        document.getElementsByClassName("loggedin");
-
-    var top =
-        document.getElementsByClassName("loggedin-topbox");
+    var nl = document.getElementsByClassName("notloggedin");
+    var l = document.getElementsByClassName("loggedin");
+    var top = document.getElementsByClassName("loggedin-topbox");
 
     for (var i = 0; i < nl.length; i++) {
         nl[i].style.display = "none";
@@ -111,14 +116,9 @@ function showLoggedIn() {
 
 function showLoggedOut() {
 
-    var nl =
-        document.getElementsByClassName("notloggedin");
-
-    var l =
-        document.getElementsByClassName("loggedin");
-
-    var top =
-        document.getElementsByClassName("loggedin-topbox");
+    var nl = document.getElementsByClassName("notloggedin");
+    var l = document.getElementsByClassName("loggedin");
+    var top = document.getElementsByClassName("loggedin-topbox");
 
     for (var i = 0; i < nl.length; i++) {
         nl[i].style.display = "block";
@@ -140,10 +140,7 @@ async function updateUI() {
         const isAuthenticated =
             await auth0Client.isAuthenticated();
 
-        console.log(
-            "Authenticated:",
-            isAuthenticated
-        );
+        console.log("Authenticated:", isAuthenticated);
 
         if (isAuthenticated) {
 
@@ -152,22 +149,21 @@ async function updateUI() {
             const user =
                 await auth0Client.getUser();
 
-            console.log(
-                "Logged in user:",
-                user
-            );
+            console.log("User:", user);
 
         } else {
-
             showLoggedOut();
         }
 
     } catch (err) {
 
-        console.error(err);
+        console.log("SESSION ERROR:", err);
 
         redirectError(
-            err.error || "SESSION_CHECK_FAILED"
+            err.error ||
+            err.code ||
+            err.message ||
+            "SESSION_CHECK_FAILED"
         );
     }
 }
@@ -178,6 +174,7 @@ window.addEventListener("load", async function () {
 
         await initAuth0();
 
+        // Handle Auth0 redirect callback
         if (
             window.location.search.includes("code=") &&
             window.location.search.includes("state=")
@@ -195,10 +192,13 @@ window.addEventListener("load", async function () {
 
             } catch (err) {
 
-                console.error(err);
+                console.log("CALLBACK ERROR:", err);
 
                 redirectError(
-                    err.error || "AUTH_CALLBACK_FAILED"
+                    err.error ||
+                    err.code ||
+                    err.message ||
+                    "AUTH_CALLBACK_FAILED"
                 );
 
                 return;
@@ -212,7 +212,7 @@ window.addEventListener("load", async function () {
 
     } catch (err) {
 
-        console.error(err);
+        console.log("INIT ERROR:", err);
 
         redirectError("AUTH_INIT_FAILED");
     }
