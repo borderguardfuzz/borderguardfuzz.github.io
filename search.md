@@ -3,7 +3,6 @@ layout: page
 title: Search
 permalink: /search/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
-menu: /search/
 ---
 
 <section class="block white">

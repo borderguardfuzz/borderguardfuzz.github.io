@@ -3,7 +3,6 @@ layout: page
 title: About
 permalink: /about/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
-menu: /about/
 ---
 
 <section class="block white">

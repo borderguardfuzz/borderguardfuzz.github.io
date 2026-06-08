@@ -4,7 +4,6 @@ title: Mau Makan Apa Magyar fordítás
 robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 keywords: mma, mau makan apa, magyar, képregény, labirhin, fordítás
 permalink: /mma/
-menu: /mma/
 ---
 
 <style>

@@ -4,39 +4,18 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 ---
 
 {% assign current = page.url %}
-{% assign menu_items = site.data.menu[page.menu] %}
 
 <div class="side">
-    <div class="menu">
-
+    <div class="menu" style="margin-bottom: 20px;">
         <ul>
 
-            {% for item in menu_items %}
-
-                {% assign item_class = '' %}
-
-                <!-- Home becomes open when another page is active -->
-                {% if item.url == '/' and current != '/' %}
-                    {% assign item_class = 'open' %}
-                {% endif %}
-
-                <!-- Current page becomes active -->
-                {% if current == item.url %}
-                    {% assign item_class = 'active' %}
-                {% endif %}
-
-                <li class="{{ item_class }}">
-
-                    <a href="{{ item.url }}">
-                        <b>{{ item.title }}</b>
-                    </a>
-
-                </li>
-
-            {% endfor %}
+            <li class="active">
+                <a href="{{ page.url }}">
+                    <b>{{ page.title }}</b>
+                </a>
+            </li>
 
         </ul>
-
     </div>
 
     <div class="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px; margin-left: 5px; margin-right: 5px">

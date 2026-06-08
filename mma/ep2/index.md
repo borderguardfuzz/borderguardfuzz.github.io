@@ -2,7 +2,6 @@
 layout: page
 title: Mau Makan Apa Epizód 2 - Ez volt az utolsó hely ahol látták az apámat
 robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
-menu: /mma/ep2/
 ---
 
 <style>
