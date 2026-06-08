@@ -91,7 +91,7 @@ window.addEventListener("load", async function () {
         // Clean URL
         window.history.replaceState({}, document.title, window.location.pathname);
     }
-    
+
     const isAuthenticated = await auth0Client.isAuthenticated();
 
     console.log("Authenticated:", isAuthenticated);
@@ -134,12 +134,33 @@ window.addEventListener("load", async function () {
 
             if (err) {
 
+                console.log("Auth error:", err);
+
                 if (err.error) {
-                    redirectError(err.error.toUpperCase());
-                } else {
-                    redirectError("UNKNOWN_AUTH_ERROR");
+
+                    var code = err.error.toUpperCase();
+
+                    if (
+                        code === "LOGIN_REQUIRED" ||
+                        code === "INVALID_SESSION" ||
+                        code === "CONSENT_REQUIRED" ||
+                        code === "ACCESS_DENIED"
+                    ) {
+                        redirectError(code);
+                        return;
+                    }
+
                 }
 
+                if (
+                    err.description &&
+                    err.description.toLowerCase().indexOf("login required") !== -1
+                ) {
+                    redirectError("LOGIN_REQUIRED");
+                    return;
+                }
+
+                redirectError("SESSION_MISSING");
                 return;
             }
 
@@ -168,3 +189,18 @@ window.addEventListener("load", async function () {
     };
 
 })();
+
+var token = localStorage.getItem("id_token");
+
+if (!token || token === "undefined" || token === "null") {
+
+    localStorage.removeItem("id_token");
+    localStorage.removeItem("access_token");
+
+    window.location.href = "/online/error/?error=LOGIN_REQUIRED";
+}
+
+localStorage.removeItem("id_token");
+localStorage.removeItem("access_token");
+
+window.location.href = "/";
