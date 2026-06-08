@@ -14,7 +14,19 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 
             {% for item in menu_items %}
 
-                <li class="{% if current == item.url %}active{% endif %}">
+                {% assign item_class = '' %}
+
+                <!-- Home becomes open when another page is active -->
+                {% if item.url == '/' and current != '/' %}
+                    {% assign item_class = 'open' %}
+                {% endif %}
+
+                <!-- Current page becomes active -->
+                {% if current == item.url %}
+                    {% assign item_class = 'active' %}
+                {% endif %}
+
+                <li class="{{ item_class }}">
 
                     <a href="{{ item.url }}">
                         <b>{{ item.title }}</b>
