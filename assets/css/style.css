@@ -229,7 +229,7 @@ div.head div.menu ul li div.submenu div.additional div.keywords ul li {margin: 0
 div.head div.menu ul li div.submenu div.additional div.keywords ul li a {display: inline-block; margin: 0px; padding: 0px; font-size: 12px; line-height: 15px; color: #00ace7; text-decoration: none;}
 div.head div.menu ul li div.submenu div.additional div.keywords ul li a:hover {color: #fff;}
 div.head div.menu ul li div.submenu div.bg {position: absolute; left: 0px; top: 0px; width: 10px; height: 251px; overflow: hidden; background: url('/assets/i/submenu_new.png') 0px 0px no-repeat;}
-div.head div.menu ul li div.submenu div.submenu-end {position:absolute; right:0px; top: 0px; width: 10px; height: 251px;background:none;background: url('/assets/i/submenu_endings.png') -386px -40px no-repeat;}
+div.head div.menu ul li div.submenu div.submenu-end {position:absolute; right:0px; top: 0px; width: 10px; height: 251px;background:none;background: url('/assets/i/submenu_endings.png') -950px -40px no-repeat;}
 div.head div.menu ul li div.submenu.col1 div.submenu-end {background-position: -198px -40px;}
 div.head div.menu ul li div.submenu.col2 div.submenu-end {background-position: -386px -40px;}
 div.head div.menu ul li div.submenu.col3 div.submenu-end {background-position: -574px -40px;}
