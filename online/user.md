@@ -13,6 +13,88 @@ div.side {
 div.loggedin-topbox {
     display: block !important;
 }
+
+.card {
+    width: 420px;
+    margin: 40px auto;
+    background: #f9f9f9;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;
+
+    font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+    color: #333;
+
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.card h2 {
+    margin: 0;
+    padding: 12px 15px;
+    font-size: 18px;
+    font-weight: normal;
+
+    background: linear-gradient(#ffffff, #e9e9e9);
+    border-bottom: 1px solid #d0d0d0;
+}
+
+#loading {
+    text-align: center;
+    padding: 25px 0;
+}
+
+#loading img {
+    width: 24px;
+    height: 24px;
+    opacity: 0.7;
+}
+
+#user-content {
+    padding: 15px;
+}
+
+#user-content.hidden {
+    display: none;
+}
+
+/* Profile image */
+#user-picture {
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+
+    display: block;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+/* Labels like old admin panels */
+.label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: #777;
+
+    margin-top: 10px;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+}
+
+/* Values */
+#user-name,
+#user-email,
+#user-id {
+    font-size: 13px;
+    padding: 6px 8px;
+
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+/* Hover feel like old dashboards */
+#user-content div:not(.label):hover {
+    border-color: #bdbdbd;
+}
     </style>
 
 <div class="card">
