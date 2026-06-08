@@ -45,7 +45,7 @@ async function initAuth0() {
         domain: "sorbitol.eu.auth0.com",
         clientId: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
         authorizationParams: {
-            redirect_uri: window.location.origin + "/user.html"
+            redirect_uri: window.location.origin + "/user"
         },
         cacheLocation: "localstorage"
     });
@@ -58,7 +58,7 @@ async function loadUser() {
         // not logged in → send to login
         await auth0Client.loginWithRedirect({
             authorizationParams: {
-                redirect_uri: window.location.origin + "/user.html"
+                redirect_uri: window.location.origin + "/user"
             }
         });
         return;
@@ -85,7 +85,7 @@ window.addEventListener("load", async function () {
 
         await auth0Client.handleRedirectCallback();
 
-        window.history.replaceState({}, document.title, "/user.html");
+        window.history.replaceState({}, document.title, "/user");
     }
 
     await loadUser();
