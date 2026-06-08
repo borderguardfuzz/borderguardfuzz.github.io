@@ -6,7 +6,7 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 ---
 
 <div class="page error-page">
-    <h1>Authentication Error</h1>
+    <h2>Authentication Error</h2>
     <div id="error-box">
         <img src="/assets/i/ajax-loader.gif" alt="loading">
     </div>

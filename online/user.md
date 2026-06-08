@@ -18,7 +18,7 @@ div.loggedin-topbox {
 <div class="card">
     <h2>User Details</h2>
 
-    <div id="loading">Loading user...</div>
+    <div id="loading"><img src="/assets/i/ajax-loader.gif" alt="loading"></div>
 
     <div id="user-content" class="hidden">
         <img id="user-picture" src="" alt="Profile picture">
