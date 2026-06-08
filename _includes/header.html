@@ -3,12 +3,12 @@
                 <strong><a href="/"><span>bacsMegyeiLakos</span></a></strong>
                 <div class="smallmenu">
                     <ul>
-                        <li class="{% if page.url == '/' %}active{% endif %}"><a href="/"><b langArray="homeButton">Home</b></a></li>
-                        <li class="{% if page.url == '/about/' %}active{% endif %}"><a href="about/"><b langArray="aboutButton">About</b></a></li>
-                        <li class="{% if page.url == '/contact/' %}active{% endif %}"><a href="contact/"><b langArray="contactButton">Contact</b></a></li>
-                        <li class="{% if page.url == '/newswire/' %}active{% endif %}"><a href="newswire/"><b langArray="newswireButton">Newswire</b></a></li>
+                        <li class="{% if page.url == '/' %}active{% endif %}"><a href="/"><b>Home</b></a></li>
+                        <li class="{% if page.url == '/about/' %}active{% endif %}"><a href="about/"><b>About</b></a></li>
+                        <li class="{% if page.url == '/contact/' %}active{% endif %}"><a href="contact/"><b>Contact</b></a></li>
+                        <li class="{% if page.url == '/newswire/' %}active{% endif %}"><a href="newswire/"><b>Newswire</b></a></li>
                         <li class="accessibility"><a href="javascript: ;" class="accessibility" title="Partially sighted"><b>High-contrast mode</b></a></li>
-                        <li class="print"><a href="javascript:PerformPrint();"><b langArray="printButton"><i class="fa-solid fa-print"></i> Print this page</b></a></li>
+                        <li class="print"><a href="javascript:PerformPrint();"><b><i class="fa-solid fa-print"></i> Print this page</b></a></li>
                     </ul>
                 </div>
                 <div class="loggedin-topbox hidden">
@@ -19,53 +19,20 @@
                         <li><a href="#">Log off</a></li>
                     </ul>
                 </div>
-                <div class="language-topbox">
-                    <strong>
-                        <span class="nar"></span>
-                        <span class="flag"></span>
-                        <span langArray="language">Language</span>
-                    </strong>
+                <!--div class="language-topbox">
+                    <strong><span class="nar"></span><span class="lock"></span>Language</strong>
                     <ul>
-                        <li>
-                            <a href="#" data-lang="en">
-                                <img src="/assets/i/flags/flag_usa.png" alt="">
-                                English
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" data-lang="id">
-                                <img src="/assets/i/flags/flag_id.png" alt="">
-                                Indonesia
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" data-lang="hu">
-                                <img src="/assets/i/flags/flag_hu.png" alt="">
-                                Magyar
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" data-lang="rs-latin">
-                                <img src="/assets/i/flags/flag_rs.png" alt="">
-                                Srpski (latinica)
-                            </a>
-                        </li>
-
-                        <li>
-                            <a href="#" data-lang="rs-cyrillic">
-                                <img src="/assets/i/flags/flag_rs.png" alt="">
-                                Српски (ћирилица)
-                            </a>
-                        </li>
+                        <li><a href="#"><img src="/assets/i/flags/flag_usa.png" style="display: inline-flex; height: 20px; top: -4px;" alt="">English</a></li>
+                        <li><a href="#"><img src="/assets/i/flags/flag_id.png" style="display: inline-flex; height: 20px; top: -4px;" alt="">Indonesia</a></li>
+                        <li><a href="#"><img src="/assets/i/flags/flag_hu.png" style="display: inline-flex; height: 20px; top: -4px;" alt="">Magyar</a></li>
+                        <li><a href="#"><img src="/assets/i/flags/flag_rs.png" style="display: inline-flex; height: 20px; top: -4px;" alt="">Srpski (latinica)</a></li>
+                        <li><a href="#"><img src="/assets/i/flags/flag_rs.png" style="display: inline-flex; height: 20px; top: -4px;" alt="">Српски (ћирилица)</a></li>
                     </ul>
-                </div>
+                </div-->
                 <div class="search">
                     <form id="head_search_form" action="/search" method="get">
                         <fieldset>
-                            <div class="field keyword"><input type="text" required id="q" langPlaceholder="searchPlaceholder" name="q" class="autocomplete" value="" placeholder="Enter a search term..."/></div>
+                            <div class="field keyword"><input type="text" required id="q" name="q" class="autocomplete" value="" placeholder="Enter a search term..."/></div>
                             <div class="field submit"><input type="submit" value="Enter search term..."/></div>
                         </fieldset>
                     </form>
