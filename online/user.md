@@ -5,6 +5,11 @@ permalink: /online/user/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
+<style>
+div.side {
+    display: none;
+}
+    </style>
 
 <div class="card">
     <h2>User Details</h2>
