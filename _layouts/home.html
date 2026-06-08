@@ -73,9 +73,18 @@ title: Home
                 <section class="block white">
                     <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@pinaezredes" data-unique-id="pinaezredes" data-embed-type="creator" style="max-width: 780px; min-width: 288px;" > <section> <a target="_blank" href="https://www.tiktok.com/@pinaezredes?refer=creator_embed">@pinaezredes</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
                 </section>
-                <section class="block blue behind">
-			        <h3>MyWorld Online SSO login</h3>
-		        </section>
+                <section class="block blue behind notloggedin">
+                    <h3>MyWorld Online SSO login</h3>
+
+                    <a href="#" class="login-btn" data-connection="google-oauth2">Google</a>
+                    <a href="#" class="login-btn" data-connection="github">GitHub</a>
+                </section>
+                <section class="block blue behind loggedin hidden">
+                    <h3>MyWorld Online SSO login</h3>
+                    <li><a href="#">Profile</a></li>
+                    <li><a href="#">User details</a></li>
+                    <li><a href="#" class="logout-btn">Log off</a></li>
+                </section>
                 <section class="block white">
                     <div class="random-ad" style="border: 1px solid #c0c0c0;">
     <a href="#" target="_blank">
@@ -90,16 +99,21 @@ title: Home
                     <h3 class="iconed-black">MyWorld Online SSO login<span></span></h3>
                     <hr/>
 
+                    <a href="#" class="login-btn" data-connection="google-oauth2">Continue with Google</a>
+                    <a href="#" class="login-btn" data-connection="github">Continue with GitHub</a>
+
                     <hr/>
                 </div>
-                <div class="loginbox loggedin hidden" style="padding-top: 10px;">
-                    <h3 class="iconed-blue">MyWorld Online<span></span></h3>
+                <div class="loginbox loggedin hidden">
+                    <h3 class="iconed-blue">MyWorld Online</h3>
                     <h3><span class="black">Signed in</span></h3>
+
                     <hr/>
+
                     <ul>
                         <li><a href="#">Profile</a></li>
                         <li><a href="#">User details</a></li>
-                        <li><a href="#">Log off</a></li>
+                        <li><a href="#" class="logout-btn">Log off</a></li>
                     </ul>
                 </div>
                 <div class="indexPromo wide">
