@@ -1,140 +1,219 @@
+// Begining of fuckass Auth0 code. Don't ask why I use it, I just do. It's not like I have a choice, right? Right?
 let auth0Client = null;
 
 async function initAuth0() {
+
     auth0Client = await auth0.createAuth0Client({
         domain: "sorbitol.eu.auth0.com",
         clientId: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
+
         authorizationParams: {
             redirect_uri: window.location.origin + "/online/user/"
         },
-        cacheLocation: "localstorage"
-    });
 
-    if (
-        window.location.search.indexOf("code=") > -1 &&
-        window.location.search.indexOf("state=") > -1
-    ) {
-        try {
-            await auth0Client.handleRedirectCallback();
-
-            window.history.replaceState(
-                {},
-                document.title,
-                window.location.pathname
-            );
-        } catch (err) {
-            window.location.href = "/online/error/?error=callback";
-            return;
-        }
-    }
-
-    bindLoginButtons();
-    bindLogoutButtons();
-
-    await updateAuthUI();
-}
-
-function toggle(selector, show) {
-    const elements = document.querySelectorAll(selector);
-
-    elements.forEach(function (element) {
-        element.style.display = show ? "" : "none";
+        cacheLocation: "localstorage",
+        useRefreshTokens: true
     });
 }
 
-async function updateAuthUI() {
-    let loggedIn = false;
+function redirectError(code) {
 
-    try {
-        loggedIn = await auth0Client.isAuthenticated();
-    } catch (err) {
-        window.location.href = "/online/error/?error=session";
-        return;
-    }
-
-    toggle(".notloggedin", !loggedIn);
-    toggle(".loggedin", loggedIn);
-
-    const topbox = document.querySelector(".loggedin-topbox");
-
-    if (topbox) {
-        topbox.style.display = loggedIn ? "" : "none";
-    }
-
-    if (!loggedIn) {
-        return;
-    }
-
-    try {
-        const user = await auth0Client.getUser();
-
-        const usernames = document.querySelectorAll(".auth0-name");
-
-        usernames.forEach(function (element) {
-            element.textContent =
-                user.name ||
-                user.nickname ||
-                user.email ||
-                "User";
-        });
-
-        const avatars = document.querySelectorAll(".auth0-avatar");
-
-        avatars.forEach(function (element) {
-            element.src = user.picture;
-        });
-    } catch (err) {}
+    window.location.href =
+        "/online/error/?error=" + encodeURIComponent(code);
 }
 
 function bindLoginButtons() {
-    const buttons = document.querySelectorAll(".login-btn");
 
-    buttons.forEach(function (button) {
-        button.addEventListener("click", async function (e) {
+    var buttons = document.getElementsByClassName("login-btn");
+
+    for (var i = 0; i < buttons.length; i++) {
+
+        buttons[i].addEventListener("click", async function (e) {
+
             e.preventDefault();
 
-            const connection = button.getAttribute("data-connection");
+            var connection =
+                this.getAttribute("data-connection");
 
             try {
+
                 await auth0Client.loginWithRedirect({
                     authorizationParams: {
                         connection: connection
                     }
                 });
+
             } catch (err) {
-                window.location.href = "/online/error/?error=login";
+
+                console.error(err);
+
+                redirectError(
+                    err.error || "LOGIN_FAILED"
+                );
             }
         });
-    });
+    }
 }
 
 function bindLogoutButtons() {
-    const buttons = document.querySelectorAll(".logout-btn");
 
-    buttons.forEach(function (button) {
-        button.addEventListener("click", async function (e) {
+    var buttons = document.getElementsByClassName("logout-btn");
+
+    for (var i = 0; i < buttons.length; i++) {
+
+        buttons[i].addEventListener("click", function (e) {
+
             e.preventDefault();
 
             try {
-                localStorage.clear();
-                sessionStorage.clear();
 
-                await auth0Client.logout({
+                auth0Client.logout({
                     logoutParams: {
-                        returnTo: window.location.origin + "/"
+                        returnTo: window.location.origin
                     }
                 });
+
             } catch (err) {
-                window.location.href = "/";
+
+                console.error(err);
+
+                redirectError(
+                    err.error || "LOGOUT_FAILED"
+                );
             }
         });
-    });
+    }
 }
 
-document.addEventListener("DOMContentLoaded", async function () {
+function showLoggedIn() {
+
+    var nl =
+        document.getElementsByClassName("notloggedin");
+
+    var l =
+        document.getElementsByClassName("loggedin");
+
+    var top =
+        document.getElementsByClassName("loggedin-topbox");
+
+    for (var i = 0; i < nl.length; i++) {
+        nl[i].style.display = "none";
+    }
+
+    for (var i = 0; i < l.length; i++) {
+        l[i].style.display = "block";
+    }
+
+    for (var i = 0; i < top.length; i++) {
+        top[i].style.display = "block";
+    }
+}
+
+function showLoggedOut() {
+
+    var nl =
+        document.getElementsByClassName("notloggedin");
+
+    var l =
+        document.getElementsByClassName("loggedin");
+
+    var top =
+        document.getElementsByClassName("loggedin-topbox");
+
+    for (var i = 0; i < nl.length; i++) {
+        nl[i].style.display = "block";
+    }
+
+    for (var i = 0; i < l.length; i++) {
+        l[i].style.display = "none";
+    }
+
+    for (var i = 0; i < top.length; i++) {
+        top[i].style.display = "none";
+    }
+}
+
+async function updateUI() {
+
     try {
-        await initAuth0();
+
+        const isAuthenticated =
+            await auth0Client.isAuthenticated();
+
+        console.log(
+            "Authenticated:",
+            isAuthenticated
+        );
+
+        if (isAuthenticated) {
+
+            showLoggedIn();
+
+            const user =
+                await auth0Client.getUser();
+
+            console.log(
+                "Logged in user:",
+                user
+            );
+
+        } else {
+
+            showLoggedOut();
+        }
+
     } catch (err) {
-        window.location.href = "/online/error/?error=init";
+
+        console.error(err);
+
+        redirectError(
+            err.error || "SESSION_CHECK_FAILED"
+        );
+    }
+}
+
+window.addEventListener("load", async function () {
+
+    try {
+
+        await initAuth0();
+
+        if (
+            window.location.search.includes("code=") &&
+            window.location.search.includes("state=")
+        ) {
+
+            try {
+
+                await auth0Client.handleRedirectCallback();
+
+                window.history.replaceState(
+                    {},
+                    document.title,
+                    window.location.pathname
+                );
+
+            } catch (err) {
+
+                console.error(err);
+
+                redirectError(
+                    err.error || "AUTH_CALLBACK_FAILED"
+                );
+
+                return;
+            }
+        }
+
+        await updateUI();
+
+        bindLoginButtons();
+        bindLogoutButtons();
+
+    } catch (err) {
+
+        console.error(err);
+
+        redirectError("AUTH_INIT_FAILED");
     }
 });
