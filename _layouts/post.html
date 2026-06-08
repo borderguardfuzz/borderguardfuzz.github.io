@@ -66,46 +66,50 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 
         <li class="{% if current contains '/mma/' %}open{% endif %}">
 
-            <a href="/mma/">
-                <b>mma</b>
-            </a>
+    <a href="/mma/">
 
-            {% if current contains '/mma/' %}
+        <b>
+            <img src="https://images.squarespace-cdn.com/content/v1/672a37faac79c11efc3f4ce2/a1971be2-fda4-41fe-ada5-fdc52fe79125/KEYCHAIN_TIPOGRAFI_MMA2+copy.png" width="100px" alt="mma"> Hungarian translation
+        </b>
 
-                <ul>
+    </a>
 
-                    {% for item in site.data.menu.mma %}
+    {% if current contains '/mma/' %}
 
-                        {% unless item.url == '/mma/' %}
+        <ul>
 
-                            <li class="{% if current == item.url %}active{% endif %}">
+            {% for item in site.data.menu.mma %}
 
-                                <a href="{{ item.url }}">
+                {% unless item.url == '/mma/' %}
 
-                                    <b>
-                                        {{ item.title }}
+                    <li class="{% if current == item.url %}active{% endif %}">
 
-                                        {% if current == item.url %}
-                                            <ins class="open"></ins>
-                                            <ins class="topleft"></ins>
-                                            <ins class="botleft"></ins>
-                                        {% endif %}
+                        <a href="{{ item.url }}">
 
-                                    </b>
+                            <b>
+                                {{ item.title }}
 
-                                </a>
+                                {% if current == item.url %}
+                                    <ins class="open"></ins>
+                                    <ins class="topleft"></ins>
+                                    <ins class="botleft"></ins>
+                                {% endif %}
 
-                            </li>
+                            </b>
 
-                        {% endunless %}
+                        </a>
 
-                    {% endfor %}
+                    </li>
 
-                </ul>
+                {% endunless %}
 
-            {% endif %}
+            {% endfor %}
 
-        </li>
+        </ul>
+
+    {% endif %}
+
+</li>
 
     </ul>
 </div>
