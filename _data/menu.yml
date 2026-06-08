@@ -1,0 +1,31 @@
+home:
+  - title: Home
+    url: /
+
+  - title: About
+    url: /about/
+
+  - title: Contact
+    url: /contact/
+
+  - title: Newswire
+    url: /newswire/
+
+  - title: Help
+    url: /help/
+
+  - title: Search
+    url: /search/
+
+  - title: Sitemap
+    url: /sitemap/
+
+mma:
+  - title: Mau Makan Apa Magyar fordítás
+    url: /mma/
+
+  - title: Mau Makan Apa Epizód 1
+    url: /mma/ep1/
+
+  - title: Mau Makan Apa Epizód 2
+    url: /mma/ep2/
