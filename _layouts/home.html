@@ -31,7 +31,7 @@ title: Home
                             {% for post in site.posts limit: 9 %}
                             <li data-delay="0" class="{{ post.herotheme }}">
                                 <div class="herocontent">
-                                    <img src="{{ post.herosmallimage }}" width="200px" alt="{{ post.title}}" class="image">
+                                    <img src="{{ post.herosmallimage }}" style="display:\{{ post.herosmallimagestyle }}\;" width="200px" alt="{{ post.title}}" class="image">
                                     <h3 class="title">{{ post.heroshorttitle }}</h3>
                                     <h3 class="subtitle">{{ post.content | strip_html | truncate: 120 }}</h3>
                                     <a href="{{ post.url }}" class="bttn"><b>Read more</b></a>
