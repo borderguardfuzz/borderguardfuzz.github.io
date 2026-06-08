@@ -120,17 +120,17 @@ div.head div.smallmenu ul li.print a {color: #ff5b00;}
 
 div.head div.language-topbox{position:absolute;right:395px;top:7px;padding:0;margin:0;background:#000;border:1px solid #00425f;border-radius:4px;z-index:3000; cursor: pointer;}
 div.head div.language-topbox:hover ul{display:block;}
-div.head div.language-topbox strong {color:#FFF;position:relative;margin:0;padding:7px 35px 7px 30px;left:0;top:0;width:auto; height:auto;}
+div.head div.language-topbox strong {color:#FFF;position:relative;margin:0;padding:7px 25px 7px 25px;left:0;top:0;width:auto; height:auto;}
 div.head div.language-topbox strong .nar {display:block;background:url(/assets/i/loggedin-icos.jpg) no-repeat 0 0; width:10px; height:20px;position:absolute;right:10px;}
 div.head div.language-topbox strong .lock{display:block;background:url(/assets/i/loggedin-icos.jpg) no-repeat -13px 0; width:20px; height:20px;position:absolute;left:10px;}
 div.head div.language-topbox ul{display:none;font-size:10px;}
 div.head div.language-topbox ul > li{display:block;background:none; width:100px;}
-div.head div.language-topbox ul > li a{display:block;color:#CFCFCF;padding: 5px 20px 5px 10px; text-decoration:none;line-height:12px;font-weight: bold;}
+div.head div.language-topbox ul > li a{display:inline-flex;color:#CFCFCF;padding: 5px 20px 5px 10px; text-decoration:none;line-height:12px;font-weight: bold;}
 div.head div.language-topbox ul > li a:hover{color:#0184b2;}
 
 div.head div.loggedin-topbox{position:absolute;right:255;top:7px;padding:0;margin:0;background:#000;border:1px solid #00425f;border-radius:4px;z-index:3000; cursor: pointer;}
 div.head div.loggedin-topbox:hover ul{display:block;}
-div.head div.loggedin-topbox strong {color:#FFF;position:relative;margin:0;padding:7px 25px 7px 25px;left:0;top:0;width:auto; height:auto;}
+div.head div.loggedin-topbox strong {color:#FFF;position:relative;margin:0;padding:7px 35px 7px 30px;left:0;top:0;width:auto; height:auto;}
 div.head div.loggedin-topbox strong .nar {display:block;background:url(/assets/i/loggedin-icos.jpg) no-repeat 0 0; width:10px; height:20px;position:absolute;right:10px;}
 div.head div.loggedin-topbox strong .lock{display:block;background:url(/assets/i/loggedin-icos.jpg) no-repeat -13px 0; width:20px; height:20px;position:absolute;left:10px;}
 div.head div.loggedin-topbox ul{display:none;font-size:10px;}
