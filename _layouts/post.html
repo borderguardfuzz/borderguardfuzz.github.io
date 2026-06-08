@@ -8,17 +8,86 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 {% assign current = page.url %}
 
 <div class="side">
-    <div class="menu" style="margin-bottom: 20px;">
+    {% assign current = page.url %}
+{% assign menu_items = site.data.menu[page.menu] %}
+
+<div class="side">
+    <div class="menu">
+
         <ul>
 
-            <li class="active">
-                <a href="{{ page.url }}">
-                    <b>{{ page.title }}</b>
-                </a>
-            </li>
+            {% for item in menu_items %}
+
+                {% assign item_class = '' %}
+
+                {% if current == item.url %}
+                    {% assign item_class = 'active' %}
+                {% elsif current contains item.url %}
+                    {% assign item_class = 'open' %}
+                {% endif %}
+
+                <li class="{{ item_class }}">
+
+                    <a href="{{ item.url }}">
+                        <b>{{ item.title }}</b>
+                    </a>
+
+                    {% if item.children %}
+
+                        <ul>
+
+                            {% for child in item.children %}
+
+                                {% assign child_class = '' %}
+
+                                {% if current == child.url %}
+                                    {% assign child_class = 'open active' %}
+                                {% elsif current contains child.url %}
+                                    {% assign child_class = 'open' %}
+                                {% endif %}
+
+                                <li class="{{ child_class }}">
+
+                                    <a href="{{ child.url }}">
+                                        <b>{{ child.title }}</b>
+                                    </a>
+
+                                    {% if child.children %}
+
+                                        <ul>
+
+                                            {% for subchild in child.children %}
+
+                                                <li class="{% if current == subchild.url %}active{% endif %}">
+
+                                                    <a href="{{ subchild.url }}">
+                                                        <b>{{ subchild.title }}</b>
+                                                    </a>
+
+                                                </li>
+
+                                            {% endfor %}
+
+                                        </ul>
+
+                                    {% endif %}
+
+                                </li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% endif %}
+
+                </li>
+
+            {% endfor %}
 
         </ul>
+
     </div>
+</div>
 
     <div class="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px; margin-left: 5px; margin-right: 5px;">
     <a href="#">

@@ -3,6 +3,7 @@ layout: page
 title: Contact
 permalink: /contact/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+menu: Contact
 ---
 
 <section class="block white">

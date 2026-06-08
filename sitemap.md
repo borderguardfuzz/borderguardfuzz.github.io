@@ -3,6 +3,7 @@ layout: page
 title: Sitemap
 permalink: /sitemap/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+menu: Search
 ---
 
 <section class="block white">
