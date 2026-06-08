@@ -2,7 +2,7 @@
 layout: page
 title: Mau Makan Apa Epizód 1 - Deus Ex Machina
 robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
-menu: Mau Makan Apa Epizód 1
+menu: /mma/ep1/
 ---
 
 <style>
