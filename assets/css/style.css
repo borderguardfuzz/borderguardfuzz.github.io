@@ -122,7 +122,7 @@ div.head div.language-topbox{position:absolute;right:395px;top:7px;padding:0;mar
 div.head div.language-topbox:hover ul{display:block;}
 div.head div.language-topbox strong {color:#FFF;position:relative;margin:0;padding:7px 25px 7px 25px;left:0;top:0;width:auto; height:auto;}
 div.head div.language-topbox strong .nar {display:block;background:url(/assets/i/loggedin-icos.jpg) no-repeat 0 0; width:10px; height:20px;position:absolute;right:10px;}
-div.head div.language-topbox strong .lock{display:block;background:url(/assets/i/loggedin-icos.jpg) no-repeat -13px 0; width:20px; height:20px;position:absolute;left:10px;}
+div.head div.language-topbox strong .lock{display:block;background:url(/assets/i/flags/flag_usa.png) no-repeat; width:20px; height:20px;position:absolute;left:10px;}
 div.head div.language-topbox ul{display:none;font-size:10px;}
 div.head div.language-topbox ul > li{display:block;background:none; width:100px;}
 div.head div.language-topbox ul > li a{display:inline-flex;color:#CFCFCF;padding: 5px 20px 5px 10px; text-decoration:none;line-height:12px;font-weight: bold;}
