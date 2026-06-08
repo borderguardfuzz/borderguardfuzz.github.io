@@ -11,7 +11,7 @@ div.side {
 }
 
 div.loggedin-topbox {
-    display: block;
+    display: block !important;
 }
     </style>
 
