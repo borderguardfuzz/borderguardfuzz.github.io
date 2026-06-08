@@ -39,7 +39,7 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
         INVALID_SESSION: {
             code: 1001,
             title: "Invalid Session",
-            message: "The login session is invalid or corrupted."
+            message: "The login session is invalid."
         },
 
         SESSION_MISSING: {
