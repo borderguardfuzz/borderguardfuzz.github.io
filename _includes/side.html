@@ -11,9 +11,6 @@
 
 <div class="menu">
     <ul>
-
-        <!-- HOME SECTION -->
-
         <li class="{% unless current contains '/mma/' %}open{% endunless %}">
 
             <a href="/sitemap">
@@ -56,9 +53,6 @@
             {% endunless %}
 
         </li>
-
-        <!-- MMA SECTION -->
-
         <li class="{% if current contains '/mma/' %}open{% endif %}">
 
     <a href="/mma/">
@@ -105,16 +99,6 @@
             {% endif %}
 
         </li>
-
-        <!-- ONLINE SECTION -->
-
-<li id="online-menu" style="display:none;">
-
-    <a href="/online/user/">
-        <b>User details</b>
-    </a>
-
-</li>
 
     </ul>
 </div>

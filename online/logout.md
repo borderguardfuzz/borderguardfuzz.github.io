@@ -5,10 +5,8 @@ permalink: /online/logout/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
-<div class="box">
-    <h2>Logging off...</h2>
-    <p>Your session will end in 5 seconds.</p>
-</div>
+<h2>Logging off...</h2>
+<p>Your session will end in 5 seconds.</p>
 
 <script>
 let auth0Client = null;
