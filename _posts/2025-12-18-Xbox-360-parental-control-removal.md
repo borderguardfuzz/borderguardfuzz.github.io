@@ -4,7 +4,7 @@ title: How to remove parental controls from your Xbox 360 with Bad Update
 robots: noindex, nofollow, noimageindex, noarchive, nosnippet, notranslate, noai
 herosmallimage: 
 heroshorttitle: Xbox 360 parental control removal
-herobgimage: 
+herobgimage: /assets/upload/xboxtut251218.jpg
 herotheme: dark-theme
 category: post
 ---

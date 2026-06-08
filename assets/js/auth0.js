@@ -121,8 +121,8 @@ window.addEventListener("load", async function () {
     }
 
     var auth0Client = new auth0.WebAuth({
-        domain: 'YOUR_DOMAIN',
-        clientID: 'YOUR_CLIENT_ID',
+        domain: "sorbitol.eu.auth0.com",
+        clientID: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
         redirectUri: window.location.origin + '/online/user/',
         responseType: 'token id_token',
         scope: 'openid profile email'
