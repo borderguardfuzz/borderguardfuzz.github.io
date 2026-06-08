@@ -12,7 +12,7 @@ async function initAuth0() {
 }
 
 // LOGIN BUTTONS (works in both locations)
-$(document).on('click', '.login-btn', async function (e) {
+$(document).delegate('.login-btn', 'click', async function (e) {
     e.preventDefault();
 
     var connection = $(this).data('connection');
@@ -25,7 +25,7 @@ $(document).on('click', '.login-btn', async function (e) {
 });
 
 // LOGOUT BUTTONS
-$(document).on('click', '.logout-btn', function (e) {
+$(document).delegate('.logout-btn', 'click', function (e) {
     e.preventDefault();
 
     auth0Client.logout({
