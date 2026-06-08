@@ -11,25 +11,37 @@ async function initAuth0() {
     });
 }
 
+function bindLoginButtons() {
+    var buttons = document.getElementsByClassName("login-btn");
+
+    for (var i = 0; i < buttons.length; i++) {
+        buttons[i].addEventListener("click", async function (e) {
+            e.preventDefault();
+
+            var connection = this.getAttribute("data-connection");
+
+            await auth0Client.loginWithRedirect({
+                authorizationParams: {
+                    connection: connection
+                }
+            });
+        });
+    }
+}
+
 function bindLogoutButtons() {
     var buttons = document.getElementsByClassName("logout-btn");
 
-    console.log("Logout buttons found:", buttons.length);
-
     for (var i = 0; i < buttons.length; i++) {
-
-        buttons[i].onclick = async function (e) {
+        buttons[i].addEventListener("click", function (e) {
             e.preventDefault();
 
-            console.log("Logout clicked");
-
-            await auth0Client.logout({
+            auth0Client.logout({
                 logoutParams: {
                     returnTo: window.location.origin
                 }
             });
-        };
-
+        });
     }
 }
 
@@ -70,17 +82,29 @@ window.addEventListener("load", async function () {
 
     await initAuth0();
 
+    // Handle redirect from Auth0
     if (window.location.search.includes("code=") &&
         window.location.search.includes("state=")) {
 
         await auth0Client.handleRedirectCallback();
 
+        // Clean URL
         window.history.replaceState({}, document.title, window.location.pathname);
     }
 
-    await updateUI();
+    const isAuthenticated = await auth0Client.isAuthenticated();
 
-    // IMPORTANT
+    console.log("Authenticated:", isAuthenticated);
+
+    if (isAuthenticated) {
+        showLoggedIn();
+
+        const user = await auth0Client.getUser();
+        console.log("User:", user);
+    } else {
+        showLoggedOut();
+    }
+
     bindLoginButtons();
     bindLogoutButtons();
 });
@@ -165,33 +189,3 @@ window.addEventListener("load", async function () {
     };
 
 })();
-
-var token = localStorage.getItem("id_token");
-
-if (!token || token === "undefined" || token === "null") {
-
-    localStorage.removeItem("id_token");
-    localStorage.removeItem("access_token");
-
-    window.location.href = "/online/error/?error=LOGIN_REQUIRED";
-}
-
-localStorage.removeItem("id_token");
-localStorage.removeItem("access_token");
-
-window.location.href = "/";
-
-document.addEventListener("click", async function (e) {
-
-    if (e.target.classList.contains("logout-btn")) {
-
-        e.preventDefault();
-
-        await auth0Client.logout({
-            logoutParams: {
-                returnTo: window.location.origin
-            }
-        });
-    }
-
-});
