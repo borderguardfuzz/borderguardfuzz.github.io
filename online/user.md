@@ -9,6 +9,10 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 div.side {
     display: none;
 }
+
+div.loggedin-topbox {
+    display: block;
+}
     </style>
 
 <div class="card">
