@@ -81,7 +81,7 @@ div.footer.footer_links_disabled {
 	height: 65px;
 }
 
-div.footer div.foot {width: 980px; height: 274px; margin: 0px auto 0px 0px; overflow: visible; background-color: #FFF;}
+div.footer div.foot {width: 980px; height: 225px; margin: 0px auto 0px 0px; overflow: visible;}
 
 /* /layout */
 
@@ -2053,9 +2053,10 @@ div.footer div.foot {
 	position: relative;
 	margin: 0px auto;
 	width: 980px;
-	height: 205px;
+	height: 274px;
 	overflow: visible;
 	background: transparent url(/assets/i/bg_footer.png) no-repeat 0 -10px;
+	background-color: #FFF
 }
 
 div.footer.footer_links_disabled div.foot {height: 65px; background: transparent url(/assets/i/bg_footer-links-disabled.png) no-repeat 0 0;}
