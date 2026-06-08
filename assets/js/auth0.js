@@ -108,3 +108,63 @@ window.addEventListener("load", async function () {
     bindLoginButtons();
     bindLogoutButtons();
 });
+
+(function () {
+
+    function redirectError(code) {
+        window.location.href = "/online/error/?error=" + encodeURIComponent(code);
+    }
+
+    if (!window.auth0) {
+        redirectError("AUTH0_NOT_LOADED");
+        return;
+    }
+
+    var auth0Client = new auth0.WebAuth({
+        domain: 'YOUR_DOMAIN',
+        clientID: 'YOUR_CLIENT_ID',
+        redirectUri: window.location.origin + '/online/user/',
+        responseType: 'token id_token',
+        scope: 'openid profile email'
+    });
+
+    window.handleAuthCallback = function () {
+
+        auth0Client.parseHash(function (err, authResult) {
+
+            if (err) {
+
+                if (err.error) {
+                    redirectError(err.error.toUpperCase());
+                } else {
+                    redirectError("UNKNOWN_AUTH_ERROR");
+                }
+
+                return;
+            }
+
+            if (!authResult || !authResult.idToken) {
+                redirectError("INVALID_SESSION");
+                return;
+            }
+
+            localStorage.setItem("access_token", authResult.accessToken);
+            localStorage.setItem("id_token", authResult.idToken);
+
+            window.location.href = "/online/user/";
+        });
+    };
+
+    window.checkSession = function () {
+
+        var token = localStorage.getItem("id_token");
+
+        if (!token) {
+            redirectError("SESSION_MISSING");
+            return false;
+        }
+
+        return true;
+    };
+
+})();
