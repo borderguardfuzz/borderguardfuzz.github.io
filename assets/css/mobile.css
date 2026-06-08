@@ -274,7 +274,7 @@ html.white, html.white body {
     overflow: hidden;
     min-height: 100%;
     height: auto;
-    min-height: 300px;
+    min-height: 600px;
     position: relative;
     -moz-box-sizing: border-box;
     -webkit-box-sizing: border-box;
