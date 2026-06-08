@@ -282,3 +282,51 @@ div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
     color:#8c9399;
     margin: 0 20px 0 0;
 	padding:0; }
+
+
+    .login-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 6px 0;
+    
+    background: #1f2a37;
+    color: #ffffff;
+    
+    border: 1px solid #2d3b4a;
+    border-radius: 6px;
+    
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    
+    cursor: pointer;
+    
+    transition: all 0.2s ease;
+}
+
+/* hover state */
+.login-btn:hover {
+    background: #2b3a4a;
+    border-color: #3b4f63;
+}
+
+/* active click state */
+.login-btn:active {
+    transform: translateY(1px);
+}
+
+/* optional spacing when multiple buttons are stacked */
+.loginbox .login-btn,
+.block.behind .login-btn {
+    width: fit-content;
+}
+
+.login-btn[data-connection="google-oauth2"] {
+    background: #db4437;
+    border-color: #c23321;
+}
+
+.login-btn[data-connection="github"] {
+    background: #24292f;
+    border-color: #1b1f23;
+}
