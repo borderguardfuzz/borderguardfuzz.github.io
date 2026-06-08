@@ -82,16 +82,28 @@ window.addEventListener("load", async function () {
 
     await initAuth0();
 
-    // Handle redirect back from Auth0
-    if (window.location.search.indexOf("code=") !== -1 &&
-        window.location.search.indexOf("state=") !== -1) {
+    // Handle redirect from Auth0
+    if (window.location.search.includes("code=") &&
+        window.location.search.includes("state=")) {
 
         await auth0Client.handleRedirectCallback();
 
+        // Clean URL
         window.history.replaceState({}, document.title, window.location.pathname);
     }
+    
+    const isAuthenticated = await auth0Client.isAuthenticated();
 
-    await updateUI();
+    console.log("Authenticated:", isAuthenticated);
+
+    if (isAuthenticated) {
+        showLoggedIn();
+
+        const user = await auth0Client.getUser();
+        console.log("User:", user);
+    } else {
+        showLoggedOut();
+    }
 
     bindLoginButtons();
     bindLogoutButtons();
