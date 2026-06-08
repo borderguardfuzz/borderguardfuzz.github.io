@@ -5,166 +5,136 @@ async function initAuth0() {
         domain: "sorbitol.eu.auth0.com",
         clientId: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
         authorizationParams: {
-            redirect_uri: window.location.origin
+            redirect_uri: window.location.origin + "/online/user/"
         },
         cacheLocation: "localstorage"
     });
-}
 
-function bindLoginButtons() {
-    var buttons = document.getElementsByClassName("login-btn");
+    if (
+        window.location.search.indexOf("code=") > -1 &&
+        window.location.search.indexOf("state=") > -1
+    ) {
+        try {
+            await auth0Client.handleRedirectCallback();
 
-    for (var i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener("click", async function (e) {
-            e.preventDefault();
-
-            var connection = this.getAttribute("data-connection");
-
-            await auth0Client.loginWithRedirect({
-                authorizationParams: {
-                    connection: connection
-                }
-            });
-        });
-    }
-}
-
-function bindLogoutButtons() {
-    var buttons = document.getElementsByClassName("logout-btn");
-
-    for (var i = 0; i < buttons.length; i++) {
-        buttons[i].addEventListener("click", function (e) {
-            e.preventDefault();
-
-            auth0Client.logout({
-                logoutParams: {
-                    returnTo: window.location.origin
-                }
-            });
-        });
-    }
-}
-
-function showLoggedIn() {
-    var nl = document.getElementsByClassName("notloggedin");
-    var l = document.getElementsByClassName("loggedin");
-    var top = document.getElementsByClassName("loggedin-topbox");
-
-    for (var i = 0; i < nl.length; i++) nl[i].style.display = "none";
-    for (var i = 0; i < l.length; i++) l[i].style.display = "block";
-    for (var i = 0; i < top.length; i++) top[i].style.display = "block";
-}
-
-function showLoggedOut() {
-    var nl = document.getElementsByClassName("notloggedin");
-    var l = document.getElementsByClassName("loggedin");
-    var top = document.getElementsByClassName("loggedin-topbox");
-
-    for (var i = 0; i < nl.length; i++) nl[i].style.display = "block";
-    for (var i = 0; i < l.length; i++) l[i].style.display = "none";
-    for (var i = 0; i < top.length; i++) top[i].style.display = "none";
-}
-
-async function updateUI() {
-    const isAuthenticated = await auth0Client.isAuthenticated();
-
-    if (isAuthenticated) {
-        showLoggedIn();
-
-        const user = await auth0Client.getUser();
-        console.log("Logged in user:", user);
-    } else {
-        showLoggedOut();
-    }
-}
-
-window.addEventListener("load", async function () {
-
-    await initAuth0();
-
-    // Handle redirect from Auth0
-    if (window.location.search.includes("code=") &&
-        window.location.search.includes("state=")) {
-
-        await auth0Client.handleRedirectCallback();
-
-        // Clean URL
-        window.history.replaceState({}, document.title, window.location.pathname);
-    }
-    
-    const isAuthenticated = await auth0Client.isAuthenticated();
-
-    console.log("Authenticated:", isAuthenticated);
-
-    if (isAuthenticated) {
-        showLoggedIn();
-
-        const user = await auth0Client.getUser();
-        console.log("User:", user);
-    } else {
-        showLoggedOut();
+            window.history.replaceState(
+                {},
+                document.title,
+                window.location.pathname
+            );
+        } catch (err) {
+            window.location.href = "/online/error/?error=callback";
+            return;
+        }
     }
 
     bindLoginButtons();
     bindLogoutButtons();
-});
 
-(function () {
+    await updateAuthUI();
+}
 
-    function redirectError(code) {
-        window.location.href = "/online/error/?error=" + encodeURIComponent(code);
-    }
+function toggle(selector, show) {
+    const elements = document.querySelectorAll(selector);
 
-    if (!window.auth0) {
-        redirectError("AUTH0_NOT_LOADED");
+    elements.forEach(function (element) {
+        element.style.display = show ? "" : "none";
+    });
+}
+
+async function updateAuthUI() {
+    let loggedIn = false;
+
+    try {
+        loggedIn = await auth0Client.isAuthenticated();
+    } catch (err) {
+        window.location.href = "/online/error/?error=session";
         return;
     }
 
-    var auth0Client = new auth0.WebAuth({
-        domain: "sorbitol.eu.auth0.com",
-        clientID: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
-        redirectUri: window.location.origin + '/online/user/',
-        responseType: 'token id_token',
-        scope: 'openid profile email'
-    });
+    toggle(".notloggedin", !loggedIn);
+    toggle(".loggedin", loggedIn);
 
-    window.handleAuthCallback = function () {
+    const topbox = document.querySelector(".loggedin-topbox");
 
-        auth0Client.parseHash(function (err, authResult) {
+    if (topbox) {
+        topbox.style.display = loggedIn ? "" : "none";
+    }
 
-            if (err) {
+    if (!loggedIn) {
+        return;
+    }
 
-                if (err.error) {
-                    redirectError(err.error.toUpperCase());
-                } else {
-                    redirectError("UNKNOWN_AUTH_ERROR");
-                }
+    try {
+        const user = await auth0Client.getUser();
 
-                return;
-            }
+        const usernames = document.querySelectorAll(".auth0-name");
 
-            if (!authResult || !authResult.idToken) {
-                redirectError("INVALID_SESSION");
-                return;
-            }
-
-            localStorage.setItem("access_token", authResult.accessToken);
-            localStorage.setItem("id_token", authResult.idToken);
-
-            window.location.href = "/online/user/";
+        usernames.forEach(function (element) {
+            element.textContent =
+                user.name ||
+                user.nickname ||
+                user.email ||
+                "User";
         });
-    };
 
-    window.checkSession = function () {
+        const avatars = document.querySelectorAll(".auth0-avatar");
 
-        var token = localStorage.getItem("id_token");
+        avatars.forEach(function (element) {
+            element.src = user.picture;
+        });
+    } catch (err) {}
+}
 
-        if (!token) {
-            redirectError("SESSION_MISSING");
-            return false;
-        }
+function bindLoginButtons() {
+    const buttons = document.querySelectorAll(".login-btn");
 
-        return true;
-    };
+    buttons.forEach(function (button) {
+        button.addEventListener("click", async function (e) {
+            e.preventDefault();
 
-})();
+            const connection = button.getAttribute("data-connection");
+
+            try {
+                await auth0Client.loginWithRedirect({
+                    authorizationParams: {
+                        connection: connection
+                    }
+                });
+            } catch (err) {
+                window.location.href = "/online/error/?error=login";
+            }
+        });
+    });
+}
+
+function bindLogoutButtons() {
+    const buttons = document.querySelectorAll(".logout-btn");
+
+    buttons.forEach(function (button) {
+        button.addEventListener("click", async function (e) {
+            e.preventDefault();
+
+            try {
+                localStorage.clear();
+                sessionStorage.clear();
+
+                await auth0Client.logout({
+                    logoutParams: {
+                        returnTo: window.location.origin + "/"
+                    }
+                });
+            } catch (err) {
+                window.location.href = "/";
+            }
+        });
+    });
+}
+
+document.addEventListener("DOMContentLoaded", async function () {
+    try {
+        await initAuth0();
+    } catch (err) {
+        window.location.href = "/online/error/?error=init";
+    }
+});

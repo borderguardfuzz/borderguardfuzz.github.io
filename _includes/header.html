@@ -10,8 +10,8 @@
                         <li class="accessibility"><a href="javascript: ;" class="accessibility" title="Partially sighted"><b>High-contrast mode</b></a></li>
                         <li class="print"><a href="javascript:PerformPrint();"><b><i class="fa-solid fa-print"></i> Print this page</b></a></li>
                     </ul>
-                </div>
-                <div class="loggedin-topbox" style="display: none;">
+                </div>{% capture loggedincontent %}
+                <div class="loggedin-topbox">
                     <strong>
                         <span class="nar"></span>
                         <span class="lock"></span>
@@ -21,7 +21,7 @@
                         <li><a href="/online/user/">User details</a></li>
                         <li><a href="/online/logout/" class="logout-btn">Log off</a></li>
                     </ul>
-                </div>
+                </div>{% endcapture %}
                 <!--div class="language-topbox">
                     <strong><span class="nar"></span><span class="lock"></span>Language</strong>
                     <ul>

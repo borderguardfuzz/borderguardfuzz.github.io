@@ -1561,7 +1561,7 @@ $(document).ready(function () {
 			link: "https://telex.hu/belfold/2024/02/10/novak-katalin-koztarsasagi-elnok-lemondas-elnoki-kegyelem-bicskei-gyermekotthon-pedofilia"
 		},
 		{
-			image: "/assets/adset/3312.jpg",
+			image: "/assets/adset/3312.png",
 			link: "https://biztosvalasztas.hu/"
 		}
 	];

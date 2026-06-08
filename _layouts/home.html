@@ -2,6 +2,7 @@
 layout: default
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 title: Home
+protected: true
 ---
 
 <!-- page-specific css fix -->
@@ -73,18 +74,33 @@ title: Home
                 <section class="block white">
                     <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@pinaezredes" data-unique-id="pinaezredes" data-embed-type="creator" style="max-width: 780px; min-width: 288px;" > <section> <a target="_blank" href="https://www.tiktok.com/@pinaezredes?refer=creator_embed">@pinaezredes</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
                 </section>
-                <section class="block blue behind notloggedin">
-                    <h3>MyWorld Online SSO login</h3>
-                    <a href="#" class="login-btn" data-connection="google-oauth2"><i class="fa-brands fa-google"></i> Google</a>
-                    <a href="#" class="login-btn" data-connection="github"><i class="fa-brands fa-github"></i> GitHub</a>
-                </section>
-                <section class="block blue behind loggedin" style="display: none;">
-                    <h3>MyWorld Online SSO login</h3>
-                    <ul style="padding: 10px;">
-                        <li><a href="/online/user/">User details</a></li>
-                        <li><a href="/online/logout/" class="logout-btn">Log off</a></li>
-                    </ul>
-                </section>
+                {% capture loggedoutcontent %}
+
+<section class="block blue behind notloggedin">
+    <h3>MyWorld Online SSO login</h3>
+
+    <a href="#" class="login-btn" data-connection="google-oauth2">
+        <i class="fa-brands fa-google"></i> Google
+    </a>
+
+    <a href="#" class="login-btn" data-connection="github">
+        <i class="fa-brands fa-github"></i> GitHub
+    </a>
+</section>{% endcapture %}
+{% capture loggedincontent %}
+
+<section class="block blue behind loggedin">
+    <h3>MyWorld Online SSO login</h3>
+
+    <ul style="padding: 10px;">
+        <li><a href="/online/user/">User details</a></li>
+        <li><a href="/online/logout/" class="logout-btn">Log off</a></li>
+    </ul>
+</section>{% endcapture %}
+{% include auth-protected.html
+    loggedin=loggedincontent
+    notloggedin=loggedoutcontent
+%}
                 <section class="block white">
                     <div class="random-ad" style="border: 1px solid #c0c0c0;">
                         <a href="#" target="_blank">
@@ -95,17 +111,39 @@ title: Home
                         </a>
                     </div>
                 </section>
+                {% capture loggedoutcontent %}
+
                 <div class="loginbox notloggedin">
-                    <h3 class="iconed-black">MyWorld Online SSO login<span></span></h3>
-                    <hr/>
-                    <ul>
-                        <a href="#" class="login-btn" data-connection="google-oauth2"><i class="fa-brands fa-google"></i> Continue with Google</a>
-                        <a href="#" class="login-btn" data-connection="github"><i class="fa-brands fa-github"></i> Continue with GitHub</a>
-                    </ul>
-                    <hr/>
-                    <p style="color: #FFF;">Login managed by Auth0. <a href="https://auth0.com/privacy" target="_blank">Click here</a> to learn more about how they manage your info.</p>
-                </div>
-                <div class="loginbox loggedin" style="display: none;">
+    <h3 class="iconed-black">
+        MyWorld Online SSO login
+        <span></span>
+    </h3>
+
+    <hr/>
+
+    <ul>
+        <a href="#" class="login-btn" data-connection="google-oauth2">
+            <i class="fa-brands fa-google"></i>
+            Continue with Google
+        </a>
+
+        <a href="#" class="login-btn" data-connection="github">
+            <i class="fa-brands fa-github"></i>
+            Continue with GitHub
+        </a>
+    </ul>
+
+    <hr/>
+
+    <p style="color: #FFF;">
+        Login managed by
+        <a href="https://auth0.com/privacy" target="_blank">Auth0</a>.
+    </p>
+</div>
+
+{% endcapture %}
+{% capture loggedincontent %}
+                <div class="loginbox loggedin">
                     <h3 class="iconed-blue">MyWorld Online</h3>
                     <h3><span class="black">Logged in</span></h3>
 
@@ -115,7 +153,7 @@ title: Home
                         <li><a href="/online/user/">User details</a></li>
                         <li><a href="/online/logout/" class="logout-btn">Log off</a></li>
                     </ul>
-                </div>
+                </div>{% endcapture %}
                 <div class="indexPromo wide">
                     <blockquote class="tiktok-embed" cite="https://www.tiktok.com/@pinaezredes" data-unique-id="pinaezredes" data-embed-type="creator" style="max-width: 780px; min-width: 288px;" > <section> <a target="_blank" href="https://www.tiktok.com/@pinaezredes?refer=creator_embed">@pinaezredes</a> </section> </blockquote> <script async src="https://www.tiktok.com/embed.js"></script>
                 </div>
