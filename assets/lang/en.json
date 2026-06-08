@@ -1,0 +1,10 @@
+{
+    "language": "Language",
+    "homeButton": "Home",
+    "aboutButton": "About",
+    "contactButton": "Contact",
+    "newswireButton": "Newswire",
+    "helpButton": "Help",
+    "printButton": "Print this page",
+    "searchPlaceholder": "Enter a search term..."
+}
