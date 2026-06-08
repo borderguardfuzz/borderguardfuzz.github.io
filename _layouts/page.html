@@ -5,17 +5,33 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 
 {% assign current = page.url %}
 
+{% if current contains '/mma/' %}
+    {% assign menu_items = site.data.menu.mma %}
+{% else %}
+    {% assign menu_items = site.data.menu.home %}
+{% endif %}
+
 <div class="side">
-    <div class="menu" style="margin-bottom: 20px;">
+    <div class="menu">
+
         <ul>
 
-            <li class="active">
-                <a href="{{ page.url }}">
-                    <b>{{ page.title }}</b>
-                </a>
-            </li>
+            {% for item in menu_items %}
+
+                <li class="{% if current == item.url %}active{% endif %}">
+
+                    <a href="{{ item.url }}">
+
+                        <b>{{ item.title }}</b>
+
+                    </a>
+
+                </li>
+
+            {% endfor %}
 
         </ul>
+
     </div>
 
     <div class="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px; margin-left: 5px; margin-right: 5px">
