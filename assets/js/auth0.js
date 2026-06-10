@@ -2,8 +2,8 @@
 
     var auth0Client = null;
 
-    var AUTH0_DOMAIN = "YOUR_DOMAIN.auth0.com";
-    var AUTH0_CLIENT_ID = "YOUR_CLIENT_ID";
+    var AUTH0_DOMAIN = "sorbitol.eu.auth0.com"
+    var AUTH0_CLIENT_ID = "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw"
 
     async function showLoggedIn() {
 
