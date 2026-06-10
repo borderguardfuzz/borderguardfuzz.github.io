@@ -88,7 +88,43 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
             code: 1099,
             title: "Unknown Error",
             message: "An unknown authentication error occurred."
-        }
+        },
+
+        LOGIN_FAILED: {
+    code: 1010,
+    title: "Login Failed",
+    message: "The authentication request could not be completed."
+},
+
+LOGOUT_FAILED: {
+    code: 1011,
+    title: "Logout Failed",
+    message: "The logout request failed."
+},
+
+CALLBACK_FAILED: {
+    code: 1012,
+    title: "Authentication Callback Failed",
+    message: "The login callback could not be processed."
+},
+
+AUTH0_INIT_FAILED: {
+    code: 1013,
+    title: "Auth0 Initialization Failed",
+    message: "The authentication system could not start."
+},
+
+USER_LOAD_FAILED: {
+    code: 1014,
+    title: "User Data Failed",
+    message: "User profile information could not be loaded."
+},
+
+AUTH_CALLBACK_FAILED: {
+    code: 1015,
+    title: "Authentication Processing Failed",
+    message: "The authentication response was invalid."
+}
 
     };
 
