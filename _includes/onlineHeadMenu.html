@@ -34,11 +34,14 @@ div.headMenu ul{
     list-style: none;
     position: relative;
     display: inline-flex;
+    margin-top: 4px;
+    margin-left: 0px;
 }
 
 div.headMenu ul li {
     display: inline-block;
     margin: 0 20px;
+    background: none;
 }
 
 div.headMenu ul li a {
@@ -60,7 +63,7 @@ div.headMenu ul li a.last {
 <div class="headMenu">
     <ul>
         <li><a href="/">HOMEPAGE</a></li>
-        <li><a class="{% if page.url == '/online' %}active{% endif %}" href="/online">HIPERNET HOMEPAGE</a></li>
+        <li><a class="{% if page.url == '/online' %}active{% endif %}" href="/online">HIPERNET DASHBOARD</a></li>
         <li><a class="{% if page.url == '/online/user' %}active{% endif %}" href="/onine/user">USER DETAILS</a></li>
         <li><a class="{% if page.url == '/online/help' %}active{% endif %}" href="/online/help">HELP</a></li>
         <li><a class="last" href="/online/logout">LOG OFF</a></li>
