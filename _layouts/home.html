@@ -283,7 +283,6 @@ async function loadUser() {
     const isAuth = await auth0Client.isAuthenticated();
 
     if (!isAuth) {
-        // not logged in → send to login
         await auth0Client.loginWithRedirect({
             authorizationParams: {
                 redirect_uri: window.location.origin + "/user"
@@ -294,22 +293,23 @@ async function loadUser() {
 
     const user = await auth0Client.getUser();
 
-    document.getElementsByClass("user-picture").src = user.picture || "";
-    document.getElementsByClass("user-name").textContent = user.name || "N/A";
-    document.getElementsByClass("user-email").textContent = user.email || "N/A";
-    document.getElementsByClass("user-id").textContent = user.sub || "N/A";
+    document.getElementsByClassName("user-picture")[0].src = user.picture || "";
+    document.getElementsByClassName("user-name")[0].textContent = user.name || "N/A";
+    document.getElementsByClassName("user-email")[0].textContent = user.email || "N/A";
+    document.getElementsByClassName("user-id")[0].textContent = user.sub || "N/A";
 
-    document.getElementsByClass("loading").style.display = "none";
-    document.getElementsByClass("user-content").classList.remove("hidden");
+    document.getElementsByClassName("loading")[0].style.display = "none";
+    document.getElementsByClassName("user-content")[0].classList.remove("hidden");
 }
 
 window.addEventListener("load", async function () {
 
     await initAuth0();
 
-    // handle redirect callback
-    if (window.location.search.includes("code=") &&
-        window.location.search.includes("state=")) {
+    if (
+        window.location.search.includes("code=") &&
+        window.location.search.includes("state=")
+    ) {
 
         await auth0Client.handleRedirectCallback();
 
