@@ -1,4 +1,4 @@
-let auth0Client = null;
+var auth0Client = null;
 
 /* =========================
    INIT AUTH0
