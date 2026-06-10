@@ -55,6 +55,9 @@ function showLoggedIn() {
     for (var i = 0; i < nl.length; i++) nl[i].style.display = "none";
     for (var i = 0; i < l.length; i++) l[i].style.display = "block";
     for (var i = 0; i < top.length; i++) top[i].style.display = "block";
+
+    var hipernet = document.getElementById("hipernet");
+    if (hipernet) hipernet.style.display = "block";
 }
 
 function showLoggedOut() {
@@ -65,6 +68,9 @@ function showLoggedOut() {
     for (var i = 0; i < nl.length; i++) nl[i].style.display = "block";
     for (var i = 0; i < l.length; i++) l[i].style.display = "none";
     for (var i = 0; i < top.length; i++) top[i].style.display = "none";
+
+    var hipernet = document.getElementById("hipernet");
+    if (hipernet) hipernet.style.display = "none";
 }
 
 async function updateUI() {

@@ -26,3 +26,16 @@ mma:
 
   - title: Mau Makan Apa Epizód 2
     url: /mma/ep2/
+
+online:
+  - title: Home
+    url: /online/
+
+  - title: User details
+    url: /online/user/
+
+  - title: Help
+    url: /online/help/
+
+  - title: Log off
+    url: /online/logout/

@@ -99,7 +99,49 @@
             {% endif %}
 
         </li>
+<li id="hipernet" class="{% if current contains '/online/' %}open{% endif %}" style="display:none;">
 
+    <a href="/online/">
+
+        <b>
+            Hipernet
+        </b>
+
+    </a>
+
+    {% if current contains '/online/' %}
+
+        <ul>
+
+            {% for item in site.data.menu.online %}
+
+                <li class="{% if current == item.url %}active{% endif %}">
+
+                    <a href="{{ item.url }}">
+
+                        <b>
+
+                            {{ item.title }}
+
+                            {% if current == item.url %}
+                                <ins class="open"></ins>
+                                <ins class="topleft"></ins>
+                                <ins class="botleft"></ins>
+                            {% endif %}
+
+                        </b>
+
+                    </a>
+
+                </li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% endif %}
+
+</li>
     </ul>
 </div>
 
