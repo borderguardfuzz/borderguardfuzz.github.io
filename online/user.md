@@ -10,6 +10,24 @@ div.side {
     display: none;
 }
 
+div.content {
+    width: 980px !important
+}
+
+div.headMenu {
+	POSITION: relative;
+	PADDING-BOTTOM: 0px;
+	MARGIN: 0px;
+	PADDING-LEFT: 0px;
+	WIDTH: 980px;
+	PADDING-RIGHT: 0px;
+	DISPLAY: block;
+	background: transparent url(/assets/i/bg_horizontal-menu.jpg) no-repeat 0px -7px;
+	HEIGHT: 52px;
+	OVERFLOW: hidden;
+	PADDING-TOP: 0px
+}
+
 div.loggedin-topbox {
     display: block !important;
 }
@@ -95,6 +113,10 @@ div.loggedin-topbox {
     border-color: #bdbdbd;
 }
     </style>
+
+<div class="headMenu">
+
+</div>
 
 <div class="card">
     <h2>User Details</h2>

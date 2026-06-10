@@ -10,6 +10,10 @@ div.side {
     display: none;
 }
 
+div.content {
+    width: 980px !important
+}
+
 div.headMenu {
 	POSITION: relative;
 	PADDING-BOTTOM: 0px;
