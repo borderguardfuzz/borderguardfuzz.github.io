@@ -33,22 +33,15 @@ div.loggedin-topbox {
 div.headMenu ul{
     list-style: none;
     position: relative;
+    display: inline-flex;
     margin-top: 4px;
     margin-left: 0px;
-    display: flex;
-    padding: 0;
-    margin: 0;
-    align-items: center;
 }
 
 div.headMenu ul li {
     display: inline-block;
     margin: 0 20px;
     background: none;
-}
-
-ul li.logout {
-    margin-left: auto;
 }
 
 div.headMenu ul li a {
@@ -58,8 +51,9 @@ div.headMenu ul li a {
     padding: 15px 0;
     display: block;
 }
-a.active {
-    color: #ff5b00;
+
+ul li.logout {
+    margin-left: auto;
 }
 
 div.headMenu ul li a.last {
@@ -70,7 +64,7 @@ div.headMenu ul li a.last {
 <div class="headMenu">
     <ul>
         <li><a href="/">HOMEPAGE</a></li>
-        <li><a href="/online">HIPERNET DASHBOARD</li>
+        <li><a href="/online">HIPERNET DASHBOARD</a></li>
         <li><a href="/online/user">USER DETAILS</a></li>
         <li><a href="/online/help">HELP</a></li>
         <li><a class="last" href="/online/logout" style="color: #FF0010;">LOG OFF</a></li>
