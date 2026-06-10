@@ -1,0 +1,63 @@
+<style>
+div.side {
+    display: none;
+}
+
+div.content {
+    width: 980px !important
+}
+
+div.headMenu {
+	POSITION: relative;
+	PADDING-BOTTOM: 0px;
+	MARGIN: 0px;
+	PADDING-LEFT: 0px;
+	WIDTH: 980px;
+	PADDING-RIGHT: 0px;
+	DISPLAY: block;
+	background: transparent url(/assets/i/bg_horizontal-menu.jpg) no-repeat 0px -7px;
+	HEIGHT: 52px;
+	OVERFLOW: hidden;
+	PADDING-TOP: 0px
+}
+
+div.loggedin-topbox {
+    display: block !important;
+}
+
+div.headMenu ul{
+    list-style: none;
+    position: relative;
+    display: inline-flex;
+}
+
+div.headMenu ul li {
+    display: inline-block;
+    margin: 0 20px;
+}
+
+div.headMenu ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    padding: 15px 0;
+    display: block;
+}
+div.headMenu ul li a.active {
+    color: #ff5b00;
+}
+
+div.headMenu ul li a.last {
+    right: 0;
+}
+</style>
+
+<div class="headMenu">
+    <ul>
+        <li><a href="/">HOMEPAGE</a></li>
+        <li><a class="{% if page.url == '/online' %}active{% endif %}" href="/online">HIPERNET HOMEPAGE</a></li>
+        <li><a class="{% if page.url == '/online/user' %}active{% endif %}" href="/onine/user">USER DETAILS</a></li>
+        <li><a class="{% if page.url == '/online/help' %}active{% endif %}" href="/online/help">HELP</a></li>
+        <li><a class="last" href="/online/logout">LOG OFF</a></li>
+    </ul>
+</div>
