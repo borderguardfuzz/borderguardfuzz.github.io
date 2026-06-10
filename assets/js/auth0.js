@@ -1,9 +1,3 @@
-/*
-    Prevent redeclaration errors
-*/
-
-window.auth0Client = window.auth0Client || null;
-
 /* =========================
    INIT AUTH0
 ========================= */
