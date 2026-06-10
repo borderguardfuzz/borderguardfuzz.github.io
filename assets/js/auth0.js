@@ -1,192 +1,197 @@
-window.auth0Client = window.auth0Client || null;
+(function () {
 
-/* =========================
-   INIT AUTH0
-========================= */
+    var auth0Client = null;
 
-async function initAuth0() {
+    var AUTH0_DOMAIN = "YOUR_DOMAIN.auth0.com";
+    var AUTH0_CLIENT_ID = "YOUR_CLIENT_ID";
 
-    if (window.auth0Client) {
-        return;
-    }
+    async function showLoggedIn() {
 
-    window.auth0Client =
-        await auth0.createAuth0Client({
+    $('.loggedin').show();
+    $('.notloggedin').hide();
 
-            domain: "sorbitol.eu.auth0.com",
-
-            clientId: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
-
-            authorizationParams: {
-                redirect_uri:
-                    window.location.origin + "/online/user/"
-            },
-
-            cacheLocation: "localstorage",
-
-            useRefreshTokens: true
-
-        });
-
-    console.log("Auth0 initialized");
-
-}
-
-/* =========================
-   LOGIN HANDLER
-========================= */
-
-document.addEventListener("click", async function (e) {
-
-    var button = e.target.closest(".login-btn");
-
-    if (!button) {
-        return;
-    }
-
-    e.preventDefault();
+    $('#hipernet').show();
 
     try {
 
-        if (!window.auth0Client) {
-            await initAuth0();
+        var user = await auth0Client.getUser();
+
+        if (!user) {
+            redirectError("4000");
+            return;
         }
 
-        var connection =
-            button.getAttribute("data-connection");
+        $('.user-picture').attr(
+            'src',
+            user.picture || '/assets/i/default-avatar.png'
+        );
 
-        console.log("Logging in with:", connection);
+        $('.user-name').text(
+            user.name || 'Unknown User'
+        );
 
-        await window.auth0Client.loginWithRedirect({
+        $('.user-email').text(
+            user.email || 'No email available'
+        );
 
-            authorizationParams: {
-                connection: connection
-            }
+        $('.user-id').text(
+            user.sub || 'Unknown ID'
+        );
 
-        });
+    } catch (e) {
 
-    } catch (err) {
-
-        console.error("Login error:", err);
-
+        redirectError("4001");
     }
-
-});
-
-/* =========================
-   LOGOUT HANDLER
-========================= */
-
-document.addEventListener("click", function (e) {
-
-    var button = e.target.closest(".logout-btn");
-
-    if (!button) {
-        return;
-    }
-
-    e.preventDefault();
-
-    try {
-
-        window.auth0Client.logout({
-
-            logoutParams: {
-                returnTo: window.location.origin
-            }
-
-        });
-
-    } catch (err) {
-
-        console.error("Logout error:", err);
-
-    }
-
-});
-
-/* =========================
-   USER DATA
-========================= */
-
-async function loadUserData() {
-
-    const isAuthenticated =
-        await window.auth0Client.isAuthenticated();
-
-    if (!isAuthenticated) {
-
-        document.body.classList.add("logged-out");
-        document.body.classList.remove("logged-in");
-
-        return;
-    }
-
-    document.body.classList.add("logged-in");
-    document.body.classList.remove("logged-out");
-
-    const user =
-        await window.auth0Client.getUser();
-
-    console.log("User:", user);
-
-    if (document.querySelector(".user-picture")) {
-        document.querySelector(".user-picture").src =
-            user.picture || "";
-    }
-
-    if (document.querySelector(".user-name")) {
-        document.querySelector(".user-name").textContent =
-            user.name || "N/A";
-    }
-
-    if (document.querySelector(".user-email")) {
-        document.querySelector(".user-email").textContent =
-            user.email || "N/A";
-    }
-
-    if (document.querySelector(".user-id")) {
-        document.querySelector(".user-id").textContent =
-            user.sub || "N/A";
-    }
-
 }
 
-/* =========================
-   MAIN
-========================= */
+    function showLoggedOut() {
 
-window.addEventListener("load", async function () {
+        $('.loggedin').hide();
+        $('.notloggedin').show();
 
-    try {
-
-        await initAuth0();
-
-        /*
-            Handle callback
-        */
-
-        if (
-            window.location.search.includes("code=") &&
-            window.location.search.includes("state=")
-        ) {
-
-            await window.auth0Client.handleRedirectCallback();
-
-            window.history.replaceState(
-                {},
-                document.title,
-                window.location.pathname
-            );
-
-        }
-
-        await loadUserData();
-
-    } catch (err) {
-
-        console.error("Auth0 startup error:", err);
-
+        $('#hipernet').hide();
     }
 
-});
+    function redirectError(code) {
+
+        window.location.href = "/error/?error=" + encodeURIComponent(code);
+    }
+
+    async function initAuth() {
+
+        try {
+
+            auth0Client = await auth0.createAuth0Client({
+
+                domain: AUTH0_DOMAIN,
+                clientId: AUTH0_CLIENT_ID,
+
+                authorizationParams: {
+                    redirect_uri: window.location.origin + "/online/"
+                },
+
+                cacheLocation: "localstorage",
+                useRefreshTokens: true
+            });
+
+        } catch (e) {
+
+            redirectError("1000");
+            return;
+        }
+
+        try {
+
+            var query = window.location.search;
+
+            if (
+                query.indexOf("code=") !== -1 &&
+                query.indexOf("state=") !== -1
+            ) {
+
+                try {
+
+                    await auth0Client.handleRedirectCallback();
+
+                    window.history.replaceState(
+                        {},
+                        document.title,
+                        "/online/"
+                    );
+
+                } catch (err) {
+
+                    redirectError("1001");
+                    return;
+                }
+            }
+
+            var isAuthenticated = false;
+
+            try {
+
+                isAuthenticated = await auth0Client.isAuthenticated();
+
+            } catch (e) {
+
+                redirectError("1002");
+                return;
+            }
+
+            if (isAuthenticated) {
+
+    await showLoggedIn();
+
+                if (
+                    window.location.pathname === "/" ||
+                    window.location.pathname === "/index.html"
+                ) {
+
+                    window.location.href = "/online/";
+                    return;
+                }
+
+            } else {
+
+                showLoggedOut();
+            }
+
+        } catch (e) {
+
+            redirectError("9999");
+        }
+    }
+
+    $(document).ready(function () {
+
+        initAuth();
+
+        $('.login-btn').click(async function (e) {
+
+            e.preventDefault();
+
+            var connection = $(this).data('connection');
+
+            if (!connection) {
+
+                redirectError("2000");
+                return;
+            }
+
+            try {
+
+                await auth0Client.loginWithRedirect({
+
+                    authorizationParams: {
+                        connection: connection,
+                        redirect_uri: window.location.origin + "/online/"
+                    }
+                });
+
+            } catch (err) {
+
+                redirectError("2001");
+            }
+        });
+
+        $('.logout-btn').click(async function (e) {
+
+            e.preventDefault();
+
+            try {
+
+                await auth0Client.logout({
+
+                    logoutParams: {
+                        returnTo: window.location.origin
+                    }
+                });
+
+            } catch (err) {
+
+                redirectError("3000");
+            }
+        });
+    });
+
+})();

@@ -54,27 +54,27 @@ div.loggedin-topbox {
     border-bottom: 1px solid #d0d0d0;
 }
 
-#loading {
+.loading {
     text-align: center;
     padding: 25px 0;
 }
 
-#loading img {
+.loading img {
     width: 24px;
     height: 24px;
     opacity: 0.7;
 }
 
-#user-content {
+.user-content {
     padding: 15px;
 }
 
-#user-content.hidden {
+.user-content.hidden {
     display: none;
 }
 
 /* Profile image */
-#user-picture {
+.user-picture {
     width: 64px;
     height: 64px;
     border-radius: 4px;
@@ -97,9 +97,9 @@ div.loggedin-topbox {
 }
 
 /* Values */
-#user-name,
-#user-email,
-#user-id {
+.user-name,
+.user-email,
+.user-id {
     font-size: 13px;
     padding: 6px 8px;
 
@@ -109,7 +109,7 @@ div.loggedin-topbox {
 }
 
 /* Hover feel like old dashboards */
-#user-content div:not(.label):hover {
+.user-content div:not(.label):hover {
     border-color: #bdbdbd;
 }
     </style>
@@ -129,7 +129,7 @@ div.loggedin-topbox {
                         <div class="user-email"></div>
                         <div class="label">User ID</div>
                         <div class="user-id"></div>
-    </div>
+                    </div>
 </div>
 
 <script>
