@@ -2,59 +2,59 @@
 
     var auth0Client = null;
 
-    var AUTH0_DOMAIN = "sorbitol.eu.auth0.com"
-    var AUTH0_CLIENT_ID = "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw"
+    var AUTH0_DOMAIN = "sorbitol.eu.auth0.com";
+    var AUTH0_CLIENT_ID = "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw";
 
-    async function showLoggedIn() {
+    function redirectError(code) {
 
-    $('.loggedin').show();
-    $('.notloggedin').hide();
-
-    $('#hipernet').show();
-
-    try {
-
-        var user = await auth0Client.getUser();
-
-        if (!user) {
-            redirectError("4000");
-            return;
-        }
-
-        $('.user-picture').attr(
-            'src',
-            user.picture || '/assets/i/default-avatar.png'
-        );
-
-        $('.user-name').text(
-            user.name || 'Unknown User'
-        );
-
-        $('.user-email').text(
-            user.email || 'No email available'
-        );
-
-        $('.user-id').text(
-            user.sub || 'Unknown ID'
-        );
-
-    } catch (e) {
-
-        redirectError("4001");
+        window.location.href =
+            "/error/?error=" + encodeURIComponent(code);
     }
-}
 
     function showLoggedOut() {
 
         $('.loggedin').hide();
         $('.notloggedin').show();
-
         $('#hipernet').hide();
     }
 
-    function redirectError(code) {
+    async function showLoggedIn() {
 
-        window.location.href = "/error/?error=" + encodeURIComponent(code);
+        $('.loggedin').show();
+        $('.notloggedin').hide();
+        $('#hipernet').show();
+
+        try {
+
+            var user = await auth0Client.getUser();
+
+            if (!user) {
+                redirectError("4000");
+                return;
+            }
+
+            $('.user-picture').attr(
+                'src',
+                user.picture || '/assets/i/default-avatar.png'
+            );
+
+            $('.user-name').text(
+                user.name || 'Unknown User'
+            );
+
+            $('.user-email').text(
+                user.email || 'No email'
+            );
+
+            $('.user-id').text(
+                user.sub || 'Unknown ID'
+            );
+
+        } catch (e) {
+
+            console.error(e);
+            redirectError("4001");
+        }
     }
 
     async function initAuth() {
@@ -76,6 +76,7 @@
 
         } catch (e) {
 
+            console.error(e);
             redirectError("1000");
             return;
         }
@@ -84,10 +85,8 @@
 
             var query = window.location.search;
 
-            if (
-                query.indexOf("code=") !== -1 &&
-                query.indexOf("state=") !== -1
-            ) {
+            if (query.indexOf("code=") !== -1 &&
+                query.indexOf("state=") !== -1) {
 
                 try {
 
@@ -99,36 +98,35 @@
                         "/online/"
                     );
 
-                } catch (err) {
+                } catch (e) {
 
+                    console.error(e);
                     redirectError("1001");
                     return;
                 }
             }
 
-            var isAuthenticated = false;
+            var loggedIn = false;
 
             try {
 
-                isAuthenticated = await auth0Client.isAuthenticated();
+                loggedIn = await auth0Client.isAuthenticated();
 
             } catch (e) {
 
+                console.error(e);
                 redirectError("1002");
                 return;
             }
 
-            if (isAuthenticated) {
+            if (loggedIn) {
 
-    await showLoggedIn();
+                await showLoggedIn();
 
-                if (
-                    window.location.pathname === "/" ||
-                    window.location.pathname === "/index.html"
-                ) {
+                var path = window.location.pathname;
 
+                if (path === "/" || path === "/index.html") {
                     window.location.href = "/online/";
-                    return;
                 }
 
             } else {
@@ -138,59 +136,76 @@
 
         } catch (e) {
 
+            console.error(e);
             redirectError("9999");
         }
+
+        try {
+    console.log("AUTH DEBUG: creating client...");
+
+    auth0Client = await auth0.createAuth0Client({
+        domain: AUTH0_DOMAIN,
+        clientId: AUTH0_CLIENT_ID,
+        authorizationParams: {
+            redirect_uri: window.location.origin + "/online/"
+        },
+        cacheLocation: "localstorage",
+        useRefreshTokens: true
+    });
+
+    console.log("AUTH DEBUG: client created");
+}
+catch (e) {
+    console.log("AUTH DEBUG: client creation failed", e);
+    redirectError("1000", e);
+    return;
+}
     }
 
     $(document).ready(function () {
 
         initAuth();
 
-        $('.login-btn').click(async function (e) {
+        $('.login-btn').click(function (e) {
 
             e.preventDefault();
 
-            var connection = $(this).data('connection');
+            var connection = $(this).attr('data-connection');
 
             if (!connection) {
-
                 redirectError("2000");
                 return;
             }
 
-            try {
+            auth0Client.loginWithRedirect({
 
-                await auth0Client.loginWithRedirect({
+                authorizationParams: {
+                    connection: connection,
+                    redirect_uri: window.location.origin + "/online/"
+                }
 
-                    authorizationParams: {
-                        connection: connection,
-                        redirect_uri: window.location.origin + "/online/"
-                    }
-                });
+            }).catch(function (e) {
 
-            } catch (err) {
-
+                console.error(e);
                 redirectError("2001");
-            }
+            });
         });
 
-        $('.logout-btn').click(async function (e) {
+        $('.logout-btn').click(function (e) {
 
             e.preventDefault();
 
-            try {
+            auth0Client.logout({
 
-                await auth0Client.logout({
+                logoutParams: {
+                    returnTo: window.location.origin
+                }
 
-                    logoutParams: {
-                        returnTo: window.location.origin
-                    }
-                });
+            }).catch(function (e) {
 
-            } catch (err) {
-
+                console.error(e);
                 redirectError("3000");
-            }
+            });
         });
     });
 
