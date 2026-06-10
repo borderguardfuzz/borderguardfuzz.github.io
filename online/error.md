@@ -5,6 +5,8 @@ permalink: /online/error/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
+{%- include onlineHeadMenu.html -%}
+
 <div class="page error-page">
     <h2>Authentication Error</h2>
     <div id="error-box">
