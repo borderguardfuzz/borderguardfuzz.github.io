@@ -1,3 +1,5 @@
+window.auth0Client = window.auth0Client || null;
+
 /* =========================
    INIT AUTH0
 ========================= */
@@ -23,6 +25,7 @@ async function initAuth0() {
             cacheLocation: "localstorage",
 
             useRefreshTokens: true
+
         });
 
     console.log("Auth0 initialized");
@@ -30,125 +33,77 @@ async function initAuth0() {
 }
 
 /* =========================
-   LOGIN BUTTONS
+   LOGIN HANDLER
 ========================= */
 
-function bindLoginButtons() {
+document.addEventListener("click", async function (e) {
 
-    var buttons =
-        document.getElementsByClassName("login-btn");
+    var button = e.target.closest(".login-btn");
 
-    for (var i = 0; i < buttons.length; i++) {
+    if (!button) {
+        return;
+    }
 
-        buttons[i].addEventListener("click", async function (e) {
+    e.preventDefault();
 
-            e.preventDefault();
+    try {
 
-            var connection =
-                this.getAttribute("data-connection");
+        if (!window.auth0Client) {
+            await initAuth0();
+        }
 
-            try {
+        var connection =
+            button.getAttribute("data-connection");
 
-                await window.auth0Client.loginWithRedirect({
+        console.log("Logging in with:", connection);
 
-                    authorizationParams: {
-                        connection: connection
-                    }
+        await window.auth0Client.loginWithRedirect({
 
-                });
-
-            } catch (err) {
-
-                console.error("Login failed:", err);
-
+            authorizationParams: {
+                connection: connection
             }
 
         });
 
+    } catch (err) {
+
+        console.error("Login error:", err);
+
     }
 
-}
+});
 
 /* =========================
-   LOGOUT BUTTONS
+   LOGOUT HANDLER
 ========================= */
 
-function bindLogoutButtons() {
+document.addEventListener("click", function (e) {
 
-    var buttons =
-        document.getElementsByClassName("logout-btn");
+    var button = e.target.closest(".logout-btn");
 
-    for (var i = 0; i < buttons.length; i++) {
+    if (!button) {
+        return;
+    }
 
-        buttons[i].addEventListener("click", function (e) {
+    e.preventDefault();
 
-            e.preventDefault();
+    try {
 
-            try {
+        window.auth0Client.logout({
 
-                window.auth0Client.logout({
-
-                    logoutParams: {
-                        returnTo: window.location.origin
-                    }
-
-                });
-
-            } catch (err) {
-
-                console.error("Logout failed:", err);
-
+            logoutParams: {
+                returnTo: window.location.origin
             }
 
         });
 
+    } catch (err) {
+
+        console.error("Logout error:", err);
+
     }
 
-}
-
-/* =========================
-   LOGGED IN UI
-========================= */
-
-function showLoggedIn() {
-
-    var notLogged =
-        document.getElementsByClassName("notloggedin");
-
-    var logged =
-        document.getElementsByClassName("loggedin");
-
-    for (var i = 0; i < notLogged.length; i++) {
-        notLogged[i].style.display = "none";
-    }
-
-    for (var i = 0; i < logged.length; i++) {
-        logged[i].style.display = "block";
-    }
-
-}
-
-/* =========================
-   LOGGED OUT UI
-========================= */
-
-function showLoggedOut() {
-
-    var notLogged =
-        document.getElementsByClassName("notloggedin");
-
-    var logged =
-        document.getElementsByClassName("loggedin");
-
-    for (var i = 0; i < notLogged.length; i++) {
-        notLogged[i].style.display = "block";
-    }
-
-    for (var i = 0; i < logged.length; i++) {
-        logged[i].style.display = "none";
-    }
-
-}
+});
 
 /* =========================
    USER DATA
@@ -161,44 +116,38 @@ async function loadUserData() {
 
     if (!isAuthenticated) {
 
-        showLoggedOut();
+        document.body.classList.add("logged-out");
+        document.body.classList.remove("logged-in");
 
         return;
     }
 
-    showLoggedIn();
+    document.body.classList.add("logged-in");
+    document.body.classList.remove("logged-out");
 
     const user =
         await window.auth0Client.getUser();
 
     console.log("User:", user);
 
-    if (document.getElementsByClassName("user-picture")[0]) {
-
-        document.getElementsByClassName("user-picture")[0].src =
+    if (document.querySelector(".user-picture")) {
+        document.querySelector(".user-picture").src =
             user.picture || "";
-
     }
 
-    if (document.getElementsByClassName("user-name")[0]) {
-
-        document.getElementsByClassName("user-name")[0].textContent =
+    if (document.querySelector(".user-name")) {
+        document.querySelector(".user-name").textContent =
             user.name || "N/A";
-
     }
 
-    if (document.getElementsByClassName("user-email")[0]) {
-
-        document.getElementsByClassName("user-email")[0].textContent =
+    if (document.querySelector(".user-email")) {
+        document.querySelector(".user-email").textContent =
             user.email || "N/A";
-
     }
 
-    if (document.getElementsByClassName("user-id")[0]) {
-
-        document.getElementsByClassName("user-id")[0].textContent =
+    if (document.querySelector(".user-id")) {
+        document.querySelector(".user-id").textContent =
             user.sub || "N/A";
-
     }
 
 }
@@ -214,7 +163,7 @@ window.addEventListener("load", async function () {
         await initAuth0();
 
         /*
-            Handle Auth0 callback
+            Handle callback
         */
 
         if (
@@ -232,15 +181,11 @@ window.addEventListener("load", async function () {
 
         }
 
-        bindLoginButtons();
-
-        bindLogoutButtons();
-
         await loadUserData();
 
     } catch (err) {
 
-        console.error("Auth0 error:", err);
+        console.error("Auth0 startup error:", err);
 
     }
 
