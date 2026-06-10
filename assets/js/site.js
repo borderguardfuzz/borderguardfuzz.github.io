@@ -1,3 +1,9 @@
+/* video player */
+$(document).ready(function () {
+	$console.log('Jquery test message, Éld át a sebességet vadonatúj Hipernet hálózatunkon!');
+});
+/* / video player */
+
 var Cufon = {
 	// just for if cufon called somewhere, dont trow exception
 	replace: function () {
