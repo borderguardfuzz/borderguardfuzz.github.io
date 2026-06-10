@@ -5,7 +5,7 @@ title: Home
 ---
 
 <!-- page-specific css fix -->
- <!-- note 2: gonna kms if I have to come back here again (joking but mane...) -->
+<!-- note 2: gonna kms if I have to come back here again (joking but mane...) -->
 <style>
     @media(min-width:980px) {
 
@@ -13,77 +13,7 @@ title: Home
     section#promo, section.block.white, section.block.blue.behind {
         display: none !important;
     }
-
-
-.loading {
-    text-align: center;
-    padding: 25px 0;
 }
-
-.loading img {
-    width: 24px;
-    height: 24px;
-    opacity: 0.7;
-}
-
-.user-content {
-    padding: 15px;
-}
-
-.user-content.hidden {
-    display: none;
-}
-
-/* Profile image */
-.user-picture {
-    width: 64px;
-    height: 64px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
-
-    display: block;
-    margin-bottom: 12px;
-    background: #fff;
-}
-
-/* Labels like old admin panels */
-.label {
-    font-size: 11px;
-    text-transform: uppercase;
-    color: #777;
-
-    margin-top: 10px;
-    margin-bottom: 2px;
-    letter-spacing: 0.5px;
-}
-
-/* Values */
-.user-name,
-.user-email,
-.user-id {
-    font-size: 13px;
-    padding: 6px 8px;
-
-    background: #fff;
-    border: 1px solid #ddd;
-    border-radius: 3px;
-}
-
-.user-id, .user-email {
-    filter: blur(5px);
-}
-
-.user-id, .user-email:hover {
-    filter: blur(0px);
-}
-
-/* Hover feel like old dashboards */
-.user-content div:not(.label):hover {
-    border-color: #bdbdbd;
-}
-
-}
-
 </style>
 
 <script type="text/javascript">
@@ -145,27 +75,23 @@ title: Home
 <section class="block blue behind notloggedin">
     <h3>Hipernet SSO login</h3>
 
-    <a href="#" class="login-btn" data-connection="google-oauth2">
+    <!--a href="#" class="login-btn" data-connection="google-oauth2">
     <i class="fa-brands fa-google"></i> Google
 </a>
 
 <a href="#" class="login-btn" data-connection="github">
     <i class="fa-brands fa-github"></i> GitHub
-</a>
+</a-->
+<p>Login temporarily disabled.</p>
+
+<p style="color: #FFF;">
+        Login managed by
+        <a href="https://auth0.com/privacy" target="_blank">Auth0</a>.
+    </p>
 </section>
 
 <section class="block blue behind loggedin" style="display: none;">
     <h3>Hipernet SSO login</h3>
-<div class="loading"><img src="/assets/i/ajax-loader.gif" alt="loading"></div>
-                    <div class="user-content">
-                        <img class="user-picture" src="" alt="Profile picture">
-                        <div class="label">Name</div>
-                        <div class="user-name"></div>
-                        <div class="label">Email</div>
-                        <div class="user-email"></div>
-                        <div class="label">User ID</div>
-                        <div class="user-id"></div>
-                    </div>
     <ul style="padding: 10px;">
         <li><a href="/online/user/">User details</a></li>
         <li><a href="/online/logout/" class="logout-btn">Log off</a></li>
@@ -191,16 +117,17 @@ title: Home
     <hr/>
 
     <ul>
-        <a href="#" class="login-btn" data-connection="google-oauth2">
+        <!--a href="#" class="login-btn" data-connection="google-oauth2">
     <i class="fa-brands fa-google"></i> Google
 </a>
 
 <a href="#" class="login-btn" data-connection="github">
     <i class="fa-brands fa-github"></i> GitHub
-</a>
+</a-->
     </ul>
 
     <hr/>
+<p>Login temporarily disabled.</p>
 
     <p style="color: #FFF;">
         Login managed by
@@ -212,16 +139,6 @@ title: Home
                     <h3 class="iconed-blue">Hipernet</h3>
                     <h3><span class="black">Logged in</span></h3>
                     <hr/>
-                    <div class="loading"><img src="/assets/i/ajax-loader.gif" alt="loading"></div>
-                    <div class="user-content">
-                        <img class="user-picture" src="" alt="Profile picture">
-                        <div class="label">Name</div>
-                        <div class="user-name"></div>
-                        <div class="label">Email</div>
-                        <div class="user-email"></div>
-                        <div class="label">User ID</div>
-                        <div class="user-id"></div>
-                    </div>
                     <hr/>
 
                     <ul>
