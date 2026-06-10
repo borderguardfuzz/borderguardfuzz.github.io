@@ -1,6 +1,6 @@
 /* video player */
 $(document).ready(function () {
-	$console.log('Jquery test message, Éld át a sebességet vadonatúj Hipernet hálózatunkon!');
+	console.log('Jquery test message, Éld át a sebességet vadonatúj Hipernet hálózatunkon!');
 });
 /* / video player */
 

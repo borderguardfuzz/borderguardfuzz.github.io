@@ -1,6 +1,6 @@
 ---
 layout: page
-title: Help with MyWorld Online
+title: Help with Hipernet
 permalink: /online/help/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
