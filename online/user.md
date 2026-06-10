@@ -163,12 +163,5 @@ window.addEventListener("load", async function () {
 
     await loadUser();
 
-    document.getElementById("logout").addEventListener("click", function () {
-        auth0Client.logout({
-            logoutParams: {
-                returnTo: window.location.origin
-            }
-        });
-    });
 });
 </script>
