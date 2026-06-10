@@ -1580,13 +1580,22 @@ $(document).ready(function () {
 
 	$(".random-ad").each(function () {
 
-		var randomAd = ads[Math.floor(Math.random() * ads.length)];
+        var randomAd = ads[Math.floor(Math.random() * ads.length)];
 
-		$(this).find("img").attr("src", randomAd.image);
+        var $container = $(this);
+        var $img = $container.find(".ad-image");
 
-		$(this).find("a").attr("href", randomAd.link);
+        $container.find("a").attr("href", randomAd.link);
 
-	});
+        var preloadImage = new Image();
+
+        preloadImage.onload = function () {
+            $img.attr("src", randomAd.image);
+        };
+
+        preloadImage.src = randomAd.image;
+
+    });
 
 });
 
