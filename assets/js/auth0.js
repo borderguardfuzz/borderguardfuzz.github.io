@@ -136,6 +136,27 @@
 
             redirectError("9999");
         }
+
+        try {
+    console.log("AUTH DEBUG: creating client...");
+
+    auth0Client = await auth0.createAuth0Client({
+        domain: AUTH0_DOMAIN,
+        clientId: AUTH0_CLIENT_ID,
+        authorizationParams: {
+            redirect_uri: window.location.origin + "/online/"
+        },
+        cacheLocation: "localstorage",
+        useRefreshTokens: true
+    });
+
+    console.log("AUTH DEBUG: client created");
+}
+catch (e) {
+    console.log("AUTH DEBUG: client creation failed", e);
+    redirectError("1000", e);
+    return;
+}
     }
 
     $(document).ready(function () {
