@@ -1,11 +1,15 @@
 ---
 layout: page
-title: Hipernet | Home
+title: Hipernet
 permalink: /online/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
 <style>
+div.side {
+    display: none;
+}
+
 div.headMenu {
 	POSITION: relative;
 	PADDING-BOTTOM: 0px;
