@@ -32,3 +32,8 @@ div.headMenu {
 <div class="headMenu">
 
 </div>
+
+<div class="content">
+<a name="content"></a>
+<h1><span class="texture">Hello <div class="user-name"></div>!</span></h1>
+</div>
