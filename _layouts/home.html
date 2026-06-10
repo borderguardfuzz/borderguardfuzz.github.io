@@ -280,17 +280,20 @@ async function initAuth0() {
 }
 
 async function loadUser() {
+
     const isAuth = await auth0Client.isAuthenticated();
 
+    // user is NOT logged in
     if (!isAuth) {
-        await auth0Client.loginWithRedirect({
-            authorizationParams: {
-                redirect_uri: window.location.origin + "/user"
-            }
-        });
+
+        document.getElementsByClassName("loading")[0].style.display = "none";
+
+        document.getElementsByClassName("notloggedin")[0].classList.remove("hidden");
+
         return;
     }
 
+    // logged in user
     const user = await auth0Client.getUser();
 
     document.getElementsByClassName("user-picture")[0].src = user.picture || "";
@@ -299,6 +302,7 @@ async function loadUser() {
     document.getElementsByClassName("user-id")[0].textContent = user.sub || "N/A";
 
     document.getElementsByClassName("loading")[0].style.display = "none";
+
     document.getElementsByClassName("user-content")[0].classList.remove("hidden");
 }
 
@@ -306,6 +310,7 @@ window.addEventListener("load", async function () {
 
     await initAuth0();
 
+    // handle Auth0 callback
     if (
         window.location.search.includes("code=") &&
         window.location.search.includes("state=")
