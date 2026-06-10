@@ -1563,6 +1563,18 @@ $(document).ready(function () {
 		{
 			image: "/assets/adset/IMG_3312.png",
 			link: "https://biztosvalasztas.hu/"
+		},
+		{
+			image: "/assets/adset/IMG_0077.jpg",
+			link: "https://www.telekom.hu/lakossagi/orszagtuning"
+		},
+		{
+			image: "/assets/adset/JPEG_image.jpg",
+			link: "https://www.yettel.hu/tv"
+		},
+		{
+			image: "/assets/adset/IMG_3321.webp",
+			link: "https://www.yettel.bg/bg/tv-internet/internet-za-doma/planove"
 		}
 	];
 
