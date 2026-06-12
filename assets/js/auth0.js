@@ -88,8 +88,8 @@
     async function initAuth() {
 
         auth0Client = await auth0.createAuth0Client({
-            domain: "YOUR_DOMAIN.auth0.com",
-            clientId: "YOUR_CLIENT_ID",
+            domain: "sorbitol.eu.auth0.com",
+            clientId: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
             authorizationParams: {
                 redirect_uri: window.location.origin + "/online/"
             }
