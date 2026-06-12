@@ -1,0 +1,1 @@
+// Begining of fuckass Auth0 script because I hate my life.
