@@ -2,3 +2,16 @@ div.head, header, div.footer, footer, div.site-notice, div#popupwrp {
     display: none !important;
     visibility: hidden !important;
 }
+
+body {
+    background-color: #000;
+    color: #FFF;
+}
+
+li {
+    list-style-type: none;
+}
+
+img {
+    display: none !important;
+}
