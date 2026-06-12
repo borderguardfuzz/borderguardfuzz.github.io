@@ -9,6 +9,7 @@ sitemap: false
 {%- include onlineHeadMenu.html -%}
 
 <div class="card">
+<div class="loading"><img src="/assets/i/squareloading.gif"></div>
 <img class="user-picture" src="/assets/i/squareloading.gif" alt="Profile Picture">
             <span class="user-name"></span>
             <span class="user-email blur"></span>

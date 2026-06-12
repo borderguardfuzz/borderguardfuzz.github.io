@@ -334,7 +334,7 @@ div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
 
 .card {
     width: 500px;
-    margin: 20px;
+    margin: 40px auto;
 }
 
 .loading {
@@ -354,7 +354,6 @@ div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
     height: 64px;
     border-radius: 4px;
     border: 1px solid #ccc;
-
     display: block;
     margin-bottom: 12px;
     background: #fff;
