@@ -1,5 +1,6 @@
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" lang="{{ page.lang | default: site.lang | default: "en" }}" xml:lang="{{ page.lang | default: site.lang | default: "en" }}">
+  
   {%- include head.html -%}
 
   <body class="indexpage">
@@ -23,17 +24,23 @@
     </div>
         <!-- container -->
         <div class="container">
-      {%- include header.html -%}
-      <!-- cont -->
-      <div class="cont">
-        {{ content }}
-      </div>
-      
-      {%- include footer.html -%}
-      </div>
+
+          {%- include header.html -%}
+          
+          <!-- cont -->
+          <div class="cont">
+
+            {{ content }}
+
+          </div>
+        
+          {%- include footer.html -%}
+
+        </div>
       <!-- /container -->
       
       {%- include bottom.html -%}
+
       </div>
   </body>
 </html>

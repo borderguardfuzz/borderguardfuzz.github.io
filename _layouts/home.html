@@ -8,181 +8,166 @@ title: Home
 <!-- note 2: gonna kms if I have to come back here again (joking but mane...) -->
 <style>
     @media(min-width:980px) {
-
-
-    section#promo, section.block.white, section.block.blue.behind {
-        display: none !important;
+        section#promo, section.block.white, section.block.blue.behind {
+            display: none !important;
+        }
     }
-}
 </style>
-
+<!-- mainPromoRotator -->
 <script type="text/javascript">
-                    $(document).ready(function(){
-                        $('div.mainPromoRotator').mainPromoRotator();
-                    });
-                </script>
-                <div class="mainPromoRotator light-theme">
-                    <span class="mask maskTop">&nbsp;</span>
-                    <span class="mask maskBottom">&nbsp;</span>
-                    <div class="promos">
-                        <ul>
-                            {% for post in site.posts limit: 9 %}
-                            <li data-delay="0" class="{{ post.herotheme }}">
-                                <div class="herocontent">
-                                    <h3 class="title">{{ post.heroshorttitle }}</h3>
-                                    <h3 class="subtitle">{{ post.content | strip_html | truncate: 120 }}</h3>
-                                    <a href="{{ post.url }}" class="bttn"><b>Read more</b></a>
-                                    <img src=" {{ post.herosmallimage }} " alt="" class="image">
-                                </div>
-                                <img src="/assets/bg_default.jpg" alt="{{ post.title }}" class="promoImage"/>
-                            </li>
-                            {% endfor %}
-                        </ul>
-                    </div>
-                    <div class="menuItemsContainer">
-                        <ul class="menuItems">
-                            {% for post in site.posts limit: 9 %}
-                            <li><a href="#">{{ post.heroshorttitle }}</a></li>
-                            {% endfor %}
-                        </ul>
-                    </div>
+    $(document).ready(function(){
+        $('div.mainPromoRotator').mainPromoRotator();
+    });
+</script>
+<div class="mainPromoRotator light-theme">
+    <span class="mask maskTop">&nbsp;</span>
+    <span class="mask maskBottom">&nbsp;</span>
+    <div class="promos">
+        <ul>
+            {% for post in site.posts limit: 9 %}
+            <li data-delay="0" class="{{ post.herotheme }}">
+                <div class="herocontent">
+                    <h3 class="title">{{ post.heroshorttitle }}</h3>
+                    <h3 class="subtitle">{{ post.content | strip_html | truncate: 120 }}</h3>
+                    <a href="{{ post.url }}" class="bttn"><b>Read more</b></a>
+                    <img src=" {{ post.herosmallimage }} " alt="" class="image">
                 </div>
-                <section id="promo">
-			        <div class="wrapper">
-                            {% for post in site.posts limit: 9 %}
-						<div class="slide" data-promotext="{{ post.title }}" data-href="{{ post.url }}" data-timer="5000">
-        					<img data-src="{{ post.herobgimage }}" width="480" height="250" alt="" title="" draggable="false"/>
-                            <img data-src="{{ post.herobgimage }}" width="480" height="250" alt="" title="" draggable="false" src="{{ post.herobgimage }}" style="height: 330px; width: 633.6px; left: -86.80000000000001px; position: relative; display: inline; ">
-				        </div>
-                            {% endfor %}
-                    </div>
-                    {% for post in site.posts %}
-                    <div class="info">
-                        <p>{{ post.heroshorttitle }}</p>
-                        <a href="{{ post.url }}" class="btn">Read more</a>
-                        <span class="shine"></span>
-                    </div>
-                            {% endfor %}
-                    <nav class="pager">
-                        <ul></ul>
-                        <span class="shine"></span>
-                    </nav>
-		        </section>
-                <section class="block white">
-                    <h2>Once upon a time, there was a TikTok iframe. It slowed down the whole home page so I 360 noscoped the shi- out of it. Here's Bambang, you can watch him instead.</h2>
-                    <img src="/IMG_8845.png" width="100%" alt="">
-                </section>
-
+                <img src="/assets/bg_default.jpg" alt="{{ post.title }}" class="promoImage"/>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+    <div class="menuItemsContainer">
+        <ul class="menuItems">
+            {% for post in site.posts limit: 9 %}
+            <li><a href="#">{{ post.heroshorttitle }}</a></li>
+            {% endfor %}
+        </ul>
+    </div>
+</div>
+<!-- /mainPromoRotator -->
+<!-- mobileMainPromoRotator -->
+<section id="promo">
+	<div class="wrapper">
+        {% for post in site.posts limit: 9 %}
+		<div class="slide" data-promotext="{{ post.title }}" data-href="{{ post.url }}" data-timer="5000">
+			<img data-src="{{ post.herobgimage }}" width="480" height="250" alt="" title="" draggable="false"/>
+            <img data-src="{{ post.herobgimage }}" width="480" height="250" alt="" title="" draggable="false" src="{{ post.herobgimage }}" style="height: 330px; width: 633.6px; left: -86.80000000000001px; position: relative; display: inline; ">
+		</div>
+        {% endfor %}
+    </div>
+    {% for post in site.posts %}
+    <div class="info">
+        <p>{{ post.heroshorttitle }}</p>
+        <a href="{{ post.url }}" class="btn">Read more</a>
+        <span class="shine"></span>
+    </div>
+    {% endfor %}
+    <nav class="pager">
+        <ul></ul>
+        <span class="shine"></span>
+    </nav>
+</section>
+<!-- /mobileMainPromoRotator -->
+<!-- mobilePageContent -->
+<section class="block white">
+    <h2>Once upon a time, there was a TikTok iframe. It slowed down the whole home page so I 360 noscoped the shi- out of it. Here's Bambang, you can watch him instead.</h2>
+    <img src="/IMG_8845.png" width="100%" alt="">
+</section>
+<!-- mobileHipernetUI -->
 <section class="block blue behind notloggedin">
     <h3>Hipernet SSO login</h3>
-
     <!--a href="#" class="login-btn" data-connection="google-oauth2">
-    <i class="fa-brands fa-google"></i> Google
-</a>
-
-<a href="#" class="login-btn" data-connection="github">
-    <i class="fa-brands fa-github"></i> GitHub
-</a-->
-<p>Login temporarily disabled.</p>
-
-<p style="color: #FFF;">
-        Login managed by
-        <a href="https://auth0.com/privacy" target="_blank" style="color: #c0c0c0;">Auth0</a>.
-    </p>
+        <i class="fa-brands fa-google"></i> Google
+    </a>
+    <a href="#" class="login-btn" data-connection="github">
+        <i class="fa-brands fa-github"></i> GitHub
+    </a-->
+    <p>Login temporarily disabled.</p>
+    <p style="color: #FFF;">Login managed by <a href="https://auth0.com/privacy" target="_blank" style="color: #c0c0c0;">Auth0</a>.</p>
 </section>
-
-<section class="block blue behind loggedin" style="display: none;">
+<section class="block blue behind loggedin hidden">
     <h3>Hipernet SSO login</h3>
     <ul style="padding: 10px;">
-                        <li><a href="/online/">Hipernet Dashboard</a></li>
-                        <li><a href="/online/user/">User details</a></li>
-                        <li><a href="/online/help/">Help</a></li>
+        <li><a href="/online/">Hipernet Dashboard</a></li>
+        <li><a href="/online/user/">User details</a></li>
+        <li><a href="/online/help/">Help</a></li>
         <li><a href="/online/logout/" class="logout-btn" style="color: #FF0010;">Log off</a></li>
     </ul>
 </section>
-                <section class="block white">
-                    <div class="random-ad" style="border: 1px solid #c0c0c0;">
-                        <a href="#" target="_blank">
-                            <img class="ad-image" src="/assets/i/ajax-loader.gif" width="100%" alt="">
-                            <p style="color: #c0c0c0; padding-left: 25px; margin-top: 5px; margin-bottom: 5px;">
-                                advertisement
-                            </p>
-                        </a>
-                    </div>
-                    <a class="twitter-timeline" data-height="300" href="https://s.com/mma_sorbitol">Posts by mma_sorbitol</a> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
-                </section>
-
-                <div class="loginbox notloggedin">
-    <h3 class="iconed-black">
-        Hipernet SSO login
-        <span></span>
-    </h3>
-
+<!-- /mobileHipernetUI -->
+<section class="block white">
+    <div class="random-ad" style="border: 1px solid #c0c0c0;">
+        <a href="#" target="_blank">
+            <img class="ad-image" src="/assets/i/ajax-loader.gif" width="100%" alt="">
+            <p style="color: #c0c0c0; padding-left: 25px; margin-top: 5px; margin-bottom: 5px;">advertisement</p>
+        </a>
+    </div>
+    <a class="twitter-timeline" data-height="300" href="https://s.com/mma_sorbitol">Posts by mma_sorbitol</a> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</section>
+<!-- /mobilePageContent -->
+<!-- hipernetUI -->
+<div class="loginbox notloggedin">
+    <h3 class="iconed-black">Hipernet SSO login<span></span></h3>
     <hr/>
-
     <ul>
         <!--a href="#" class="login-btn" data-connection="google-oauth2">
-    <i class="fa-brands fa-google"></i> Google
-</a>
-
-<a href="#" class="login-btn" data-connection="github">
-    <i class="fa-brands fa-github"></i> GitHub
-</a-->
+            <i class="fa-brands fa-google"></i> Google
+        </a>
+        <a href="#" class="login-btn" data-connection="github">
+            <i class="fa-brands fa-github"></i> GitHub
+        </a-->
     </ul>
-
     <hr/>
-<p>Login temporarily disabled.</p>
-
-    <p style="color: #FFF;">
-        Login managed by
-        <a href="https://auth0.com/privacy" target="_blank">Auth0</a>.
-    </p>
+    <p>Login temporarily disabled.</p>
+    <p style="color: #FFF;">Login managed by <a href="https://auth0.com/privacy" target="_blank">Auth0</a>.</p>
 </div>
-
-                <div class="loginbox loggedin" style="display: none;">
-                    <h3 class="iconed-blue">Hipernet</h3>
-                    <h3><span class="black">Logged in</span></h3>
-                    <hr/>
-                    <hr/>
-
-                    <ul>
-                        <li><a href="/online/">Hipernet Dashboard</a></li>
-                        <li><a href="/online/user/">User details</a></li>
-                        <li><a href="/online/help/">Help</a></li>
-                        <li><a href="/online/logout/" class="logout-btn" style="color: #FF0010;">Log off</a></li>
-                    </ul>
-                </div>
-                <div class="indexPromo wide">
-                    <h2>Once upon a time, there was a TikTok iframe. It slowed down the whole home page so I 360 noscoped the shi- out of it. Here's Bambang, you can watch him instead.</h2>
-                    <img src="/IMG_8845.png" width="300px" alt="">
-                </div>
-                <div class="sideContent">
-                    <div class="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px;">
-                        <a href="#" target="_blank">
-                            <img class="ad-image" src="/assets/i/ajax-loader.gif" width="100%" alt="">
-                            <p style="color: #c0c0c0; padding-left: 50px; margin-top: 5px; margin-bottom: 5px;">
-                                advertisement
-                            </p>
-                        </a>
-                    </div>
-                    <a class="twitter-timeline" data-height="300" href="https://s.com/mma_sorbitol">Posts by mma_sorbitol</a> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
-                </div>
-                <script type="text/javascript">
-                    $(document).ready(function(){
-                        $('div.promoCarousel').jcarousel();
-                    });
-                </script>
-                <div class="promoCarousel">
-	                <ul class="promos">
-                        {% for post in site.posts limit: 9 %}
-				        <li class="imagePromo">
-			                <a href="{{ post.url }}"><h2>{{ post.heroshorttitle }}</h2></a>
-						    <a href="{{ post.url }}"><img src="{{ post.herosmallimage }}" alt="{{ post.title }}" class="promoImage"/></a>
-						    <div class="textContent">
-				                <p>{{ post.content | strip_html | truncate: 100 }}</p>
-			                </div>
-			                <a href="{{ post.url }}" class="btnMore">Read more</a>
-		                </li>
-                        {% endfor %}
-			        </ul>
-                </div>
+<div class="loginbox loggedin" style="display: none;">
+    <h3 class="iconed-blue">Hipernet</h3>
+    <h3><span class="black">Logged in</span></h3>
+    <hr/>
+    <!-- insert user details here with blur -->
+    <hr/>
+    <ul>
+        <li><a href="/online/">Hipernet Dashboard</a></li>
+        <li><a href="/online/user/">User details</a></li>
+        <li><a href="/online/help/">Help</a></li>
+        <li><a href="/online/logout/" class="logout-btn" style="color: #FF0010;">Log off</a></li>
+    </ul>
+</div>
+<!-- /hipernetUI -->
+<!-- pageContent -->
+<div class="indexPromo wide">
+    <h2>Once upon a time, there was a TikTok iframe. It slowed down the whole home page so I 360 noscoped the shi- out of it. Here's Bambang, you can watch him instead.</h2>
+    <img src="/IMG_8845.png" width="300px" alt="">
+</div>
+<div class="sideContent">
+    <div class="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px;">
+        <a href="#" target="_blank">
+            <img class="ad-image" src="/assets/i/ajax-loader.gif" width="100%" alt="">
+            <p style="color: #c0c0c0; padding-left: 50px; margin-top: 5px; margin-bottom: 5px;">advertisement</p>
+        </a>
+    </div>
+    <a class="twitter-timeline" data-height="300" href="https://s.com/mma_sorbitol">Posts by mma_sorbitol</a> <script async src="https://platform.x.com/widgets.js" charset="utf-8"></script>
+</div>
+<script type="text/javascript">
+    $(document).ready(function(){
+        $('div.promoCarousel').jcarousel();
+    });
+</script>
+<div class="promoCarousel">
+	<ul class="promos">
+        {% for post in site.posts limit: 9 %}
+	    <li class="imagePromo">
+		    <a href="{{ post.url }}"><h2>{{ post.heroshorttitle }}</h2></a>
+			<a href="{{ post.url }}"><img src="{{ post.herosmallimage }}" alt="{{ post.title }}" class="promoImage"/></a>
+			<div class="textContent">
+				<p>{{ post.content | strip_html | truncate: 100 }}</p>
+            </div>
+		    <a href="{{ post.url }}" class="btnMore">Read more</a>
+		</li>
+        {% endfor %}
+	</ul>
+</div>
+<!-- /pageContent -->
+ 
