@@ -29,75 +29,88 @@
 
     async function updateUserInterface() {
 
-    var isAuthenticated = await auth0Client.isAuthenticated();
+        var isAuthenticated = await auth0Client.isAuthenticated();
 
-    if (isAuthenticated) {
+        if (isAuthenticated) {
 
-        addClass(".notloggedin", "hidden");
+            addClass(".notloggedin", "hidden");
 
-        removeClass(".loggedin", "hidden");
-        removeClass(".loggedin-topbox", "hidden");
-        removeClass(".logout-btn", "hidden");
+            removeClass(".loggedin", "hidden");
+            removeClass(".loggedin-topbox", "hidden");
+            removeClass(".logout-btn", "hidden");
 
-        var user = await auth0Client.getUser();
+            var user = await auth0Client.getUser();
 
-        setText(".user-name", user.name);
-        setText(".user-email", user.email);
-        setText(".user-picture", user.picture);
-        setText(".user-id", user.sub);
+            setText(".user-name", user.name);
+            setText(".user-email", user.email);
+            setText(".user-picture", user.picture);
+            setText(".user-id", user.sub);
 
-        var provider = "";
+            var provider = "";
 
-        if (user.sub) {
-            provider = user.sub.split("|")[0];
-        }
-
-        setText(".user-provider", provider);
-
-        var pictures = document.querySelectorAll(".user-picture");
-
-        for (var i = 0; i < pictures.length; i++) {
-            if (pictures[i].tagName.toLowerCase() === "img") {
-                pictures[i].src = user.picture || "";
+            if (user.sub) {
+                provider = user.sub.split("|")[0];
             }
-        }
 
-    } else {
+            setText(".user-provider", provider);
 
-        removeClass(".notloggedin", "hidden");
+            var pictures = document.querySelectorAll(".user-picture");
 
-        addClass(".loggedin", "hidden");
-        addClass(".loggedin-topbox", "hidden");
-        addClass(".logout-btn", "hidden");
+            for (var i = 0; i < pictures.length; i++) {
+                if (pictures[i].tagName.toLowerCase() === "img") {
+                    pictures[i].src = user.picture || "";
+                }
+            }
 
-        setText(".user-name", "");
-        setText(".user-email", "");
-        setText(".user-id", "");
-        setText(".user-provider", "");
+        } else {
 
-        var pictures = document.querySelectorAll(".user-picture");
+            removeClass(".notloggedin", "hidden");
 
-        for (var j = 0; j < pictures.length; j++) {
-            if (pictures[j].tagName.toLowerCase() === "img") {
-                pictures[j].src = "";
+            addClass(".loggedin", "hidden");
+            addClass(".loggedin-topbox", "hidden");
+            addClass(".logout-btn", "hidden");
+
+            setText(".user-name", "");
+            setText(".user-email", "");
+            setText(".user-id", "");
+            setText(".user-provider", "");
+
+            var pictures = document.querySelectorAll(".user-picture");
+
+            for (var i = 0; i < pictures.length; i++) {
+                if (pictures[i].tagName.toLowerCase() === "img") {
+                    pictures[i].src = "";
+                }
             }
         }
     }
 
-    var loading = document.querySelector(".loading");
+    async function initAuth() {
 
-    if (loading) {
-        loading.style.display = "none";
-    }
+        var protectedRoutes = [
+    "/online",
+    "/online/",
+    "/online/user",
+    "/online/logout"
+];
 
-    var userContent = document.getElementById("user-content");
+var path = window.location.pathname;
 
-    if (userContent) {
-        userContent.style.display = "block";
+var isProtected = false;
+
+for (var i = 0; i < protectedRoutes.length; i++) {
+    if (path === protectedRoutes[i]) {
+        isProtected = true;
+        break;
     }
 }
 
-    async function initAuth() {
+var isAuthenticated = await auth0Client.isAuthenticated();
+
+if (!isAuthenticated && isProtected) {
+    window.location.replace("/online/login");
+    return;
+}
 
         auth0Client = await auth0.createAuth0Client({
             domain: "sorbitol.eu.auth0.com",

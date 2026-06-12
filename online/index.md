@@ -6,12 +6,6 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 sitemap: false
 ---
 
-{% if site.auth_required == true and page.auth == true and session.user == nil %}
-  <script>
-    window.location.replace("/online/login");
-  </script>
-{% endif %}
-
 {%- include onlineHeadMenu.html -%}
 
 
