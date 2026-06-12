@@ -23,3 +23,7 @@ div.loginbox, section.block.blue {
 a {
     color: #00a6d6;
 }
+
+iframe, div.random-ad {
+    display: none !important;
+}

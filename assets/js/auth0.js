@@ -145,7 +145,7 @@
 
                 auth0Client.logout({
                     logoutParams: {
-                        returnTo: window.location.origin
+                        returnTo: window.location.origin + "/online/logout/"
                     }
                 });
             };
