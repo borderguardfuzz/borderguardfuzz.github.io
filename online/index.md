@@ -13,3 +13,13 @@ sitemap: false
     <a name="content"></a>
     <h1><span class="texture" style="display: inline-flex">Hello <div class="user-name"> </div>!</span></h1>
 </div>
+
+<style>
+.user-name,
+.user-email,
+.user-id,
+.user-provider {
+	color: #000;
+    font-size: unset;
+}
+            </style>

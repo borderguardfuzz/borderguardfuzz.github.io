@@ -8,7 +8,7 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 {%- include onlineHeadMenu.html -%}
 
 
-<div class="content notTitle">
+<div class="content">
 <a name="content"></a>
-<h1><span class="texture" style="display: inline-flex">Help with Hipernet</span></h1>
+<h1><span class="texture"></span></h1>
 </div>
