@@ -140,6 +140,7 @@ font-size: 8px !important;
 @media(min-width:980px) {
 
 
+
     header, footer {
         display: none !important;
     }

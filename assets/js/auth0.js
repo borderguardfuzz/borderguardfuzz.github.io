@@ -169,3 +169,7 @@
     });
 
 })();
+
+window.onload = async () => {
+    await updateAuthStatus(auth0Client);
+};

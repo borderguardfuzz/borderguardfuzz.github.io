@@ -2761,3 +2761,7 @@ div.headMenu {
 	height: 52px;
 	overflow: hidden;
 }
+
+#auth-status {
+    display: none !important;
+}
