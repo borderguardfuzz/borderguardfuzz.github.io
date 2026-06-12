@@ -351,6 +351,7 @@ div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
 
 #user-content {
     display: none;
+    padding: 20px;
 }
 
 .loading img,
