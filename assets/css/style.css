@@ -2795,9 +2795,9 @@ div.headMenu {
 .user-email,
 .user-id,
 .user-provider {
-	display: inline-flex;
+	display: block;
+	color: #FFF;
     font-size: 13px;
-    border-radius: 3px;
 }
 
 /* Hover feel like old dashboards */
