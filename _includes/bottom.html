@@ -34,10 +34,9 @@
 <script>MBP.scaleFix();</script>
 <script type="text/javascript">
 $(window).load(function () {
-    $('li.loggedin').attr(
-        'style',
-        ($('li.loggedin').attr('style') || '') + '; left: 400px !important;'
-    );
+    setTimeout(function () {
+        $('li.loggedin').css('left', '400px');
+    }, 1000);
 });
 </script>
     
