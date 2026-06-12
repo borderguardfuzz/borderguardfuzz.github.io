@@ -87,31 +87,6 @@
 
     async function initAuth() {
 
-        var protectedRoutes = [
-    "/online",
-    "/online/",
-    "/online/user",
-    "/online/logout"
-];
-
-var path = window.location.pathname;
-
-var isProtected = false;
-
-for (var i = 0; i < protectedRoutes.length; i++) {
-    if (path === protectedRoutes[i]) {
-        isProtected = true;
-        break;
-    }
-}
-
-var isAuthenticated = await auth0Client.isAuthenticated();
-
-if (!isAuthenticated && isProtected) {
-    window.location.replace("/online/login");
-    return;
-}
-
         auth0Client = await auth0.createAuth0Client({
             domain: "sorbitol.eu.auth0.com",
             clientId: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
