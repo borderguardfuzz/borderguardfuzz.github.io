@@ -77,17 +77,23 @@ title: Home
 <!-- mobileHipernetUI -->
 <section class="block blue behind notloggedin">
     <h3>Hipernet SSO login</h3>
-    <!--a href="#" class="login-btn" data-connection="google-oauth2">
+    <a href="#" class="login-btn" data-connection="google-oauth2">
         <i class="fa-brands fa-google"></i> Google
     </a>
     <a href="#" class="login-btn" data-connection="github">
         <i class="fa-brands fa-github"></i> GitHub
-    </a-->
-    <p>Login temporarily disabled.</p>
+    </a>
+    <p>Login temporarily unavailable, please wait for the admins to investigate the issues.</p>
     <p style="color: #FFF;">Login managed by <a href="https://auth0.com/privacy" target="_blank" style="color: #c0c0c0;">Auth0</a>.</p>
 </section>
 <section class="block blue behind loggedin hidden">
     <h3>Hipernet SSO login</h3>
+    <span class="user-name"></span>
+<span class="user-email"></span>
+<span class="user-provider"></span>
+<span class="user-id"></span>
+
+<img class="user-picture" src="" alt="Profile Picture">
     <ul style="padding: 10px;">
         <li><a href="/online/">Hipernet Dashboard</a></li>
         <li><a href="/online/user/">User details</a></li>
@@ -111,22 +117,27 @@ title: Home
     <h3 class="iconed-black">Hipernet SSO login<span></span></h3>
     <hr/>
     <ul>
-        <!--a href="#" class="login-btn" data-connection="google-oauth2">
+        <a href="#" class="login-btn" data-connection="google-oauth2">
             <i class="fa-brands fa-google"></i> Google
         </a>
         <a href="#" class="login-btn" data-connection="github">
             <i class="fa-brands fa-github"></i> GitHub
-        </a-->
+        </a>
     </ul>
     <hr/>
-    <p>Login temporarily disabled.</p>
+    <p>Login temporarily unavailable, please wait for the admins to investigate the issues.</p>
     <p style="color: #FFF;">Login managed by <a href="https://auth0.com/privacy" target="_blank">Auth0</a>.</p>
 </div>
-<div class="loginbox loggedin" style="display: none;">
+<div class="loginbox loggedin hidden">
     <h3 class="iconed-blue">Hipernet</h3>
     <h3><span class="black">Logged in</span></h3>
     <hr/>
-    <!-- insert user details here with blur -->
+    <span class="user-name"></span>
+<span class="user-email"></span>
+<span class="user-provider"></span>
+<span class="user-id"></span>
+
+<img class="user-picture" src="" alt="Profile Picture">
     <hr/>
     <ul>
         <li><a href="/online/">Hipernet Dashboard</a></li>
