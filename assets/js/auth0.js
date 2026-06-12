@@ -3,26 +3,6 @@
 
     var auth0Client;
 
-    function requireAuthOrRedirect(isAuthenticated) {
-        if (isAuthenticated) return;
-
-        var path = window.location.pathname;
-
-        var protectedRoutes = [
-            "/online",
-            "/online/",
-            "/online/user",
-            "/online/logout"
-        ];
-
-        for (var i = 0; i < protectedRoutes.length; i++) {
-            if (path === protectedRoutes[i]) {
-                window.location.replace("/online/login");
-                return;
-            }
-        }
-    }
-
     function addClass(selector, className) {
         var elements = document.querySelectorAll(selector);
 
