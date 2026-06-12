@@ -3,7 +3,7 @@ layout: page
 title: Log off
 permalink: /online/logout/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
-sitemap: no
+sitemap: false
 ---
 
 <h2>Logging off...</h2>
