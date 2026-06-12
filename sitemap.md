@@ -2,7 +2,7 @@
 layout: page
 title: Sitemap
 permalink: /sitemap/
-robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
 <section class="block white">
@@ -14,15 +14,12 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
       or page.url contains '.json'
       or page.url == '/404.html'
       or page.url == '/sitemap/'
+      or page.sitemap == false
       or page.sitemap == 'no' %}
 
       <li>
         <a href="{{ page.url | relative_url }}">
-          {% if page.title %}
-            {{ page.title }}
-          {% else %}
-            {{ page.name }}
-          {% endif %}
+          {{ page.title | default: page.name }}
         </a>
       </li>
 
@@ -31,14 +28,10 @@ robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchiv
 
   {% for collection in site.collections %}
     {% for doc in collection.docs %}
-      {% unless doc.sitemap == 'no' %}
+      {% unless doc.sitemap == false or doc.sitemap == 'no' %}
       <li>
         <a href="{{ doc.url | relative_url }}">
-          {% if doc.title %}
-            {{ doc.title }}
-          {% else %}
-            {{ doc.name }}
-          {% endif %}
+          {{ doc.title | default: doc.name }}
         </a>
       </li>
       {% endunless %}

@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Mau Makan Apa Epizód 2 - Ez volt az utolsó hely ahol látták az apámat
-robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+robots: index, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
 <style>

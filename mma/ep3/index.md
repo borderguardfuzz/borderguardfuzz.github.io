@@ -1,7 +1,7 @@
 ---
 layout: page
 title: Mau Makan Apa Epizód 3 - Egyszer itt hagytad ezt nálam
-robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+robots: index, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
 <style>

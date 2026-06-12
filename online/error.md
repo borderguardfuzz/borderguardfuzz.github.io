@@ -2,7 +2,7 @@
 layout: page
 title: An error has occured
 permalink: /online/error/
-robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 sitemap: false
 ---
 

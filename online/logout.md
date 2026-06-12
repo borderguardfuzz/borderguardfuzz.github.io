@@ -2,7 +2,7 @@
 layout: page
 title: Log off
 permalink: /online/logout/
-robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 sitemap: false
 ---
 

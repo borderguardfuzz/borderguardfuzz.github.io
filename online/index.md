@@ -2,7 +2,7 @@
 layout: page
 title: Hipernet Dashboard
 permalink: /online/
-robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 sitemap: false
 ---
 
@@ -19,7 +19,7 @@ sitemap: false
 .user-email,
 .user-id,
 .user-provider {
-	color: #000;
+	color: #176584;
     font-size: unset;
 }
             </style>
