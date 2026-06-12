@@ -1606,15 +1606,19 @@ $(document).ready(function () {
 });
 
 function PerformPrint() {
-	var disp_setting = "toolbar=yes,location=no,directories=no,menubar=no,scrollbars=yes,resizable=no,width=650,height=600,left=25,top=25";
-	var content_vlue = document.getElementById("divPrintFriendlyContainer").innerHTML;
+    var disp_setting = "toolbar=yes,location=no,directories=no,menubar=no,scrollbars=yes,resizable=no,width=650,height=600,left=25,top=25";
+    var content_vlue = document.getElementById("divPrintFriendlyContainer").innerHTML;
 
-	var docprint = window.open("", "", disp_setting);
-	docprint.document.open();
-	docprint.document.write('<html><head><title>Print preview (beta)</title>');
-	docprint.document.write('</head><body onLoad="self.print()"><center>');
-	docprint.document.write(content_vlue);
-	docprint.document.write('</center></body></html>');
-	docprint.document.close();
-	docprint.focus();
+    var docprint = window.open("", "", disp_setting);
+    docprint.document.open();
+
+    docprint.document.write('<html><head><title>Print preview (beta)</title>');
+    docprint.document.write('<link rel="stylesheet" type="text/css" href="/assets/css/print.css" media="print">');
+    docprint.document.write('<link rel="stylesheet" type="text/css" href="/assets/css/print.css">');
+    docprint.document.write('</head><body onload="window.print();">');
+    docprint.document.write('<center>' + content_vlue + '</center>');
+    docprint.document.write('</body></html>');
+
+    docprint.document.close();
+    docprint.focus();
 }
