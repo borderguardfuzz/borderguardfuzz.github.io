@@ -152,6 +152,8 @@
         }
     }
 
-    initAuth();
+    window.addEventListener("load", function () {
+        initAuth();
+    });
 
 })();
