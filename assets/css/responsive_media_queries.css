@@ -333,19 +333,29 @@ div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
 }
 
 .card {
-    width: 500px;
+    width: 420px;
     margin: 40px auto;
+    background: #f9f9f9;
+    border: 1px solid #d9d9d9;
+    border-radius: 7px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
 }
 
-.loading {
-    text-align: center;
-    padding: 25px 0;
+.loading,
+#loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
 }
 
-.loading img {
-    width: 24px;
-    height: 24px;
-    opacity: 0.7;
+#user-content {
+    display: none;
+}
+
+.loading img,
+#loading img {
+    display: inline-block;
 }
 
 /* Profile image */
