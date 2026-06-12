@@ -119,6 +119,14 @@
         box-sizing: border-box;
     }
 
+    .card {
+        width: 100%;
+        box-sizing: border-box;
+    }
+
+    div.headMenu ul li a {
+font-size: 8px;
+    }
 }
 
 @media(max-width:340px) {
