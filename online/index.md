@@ -3,6 +3,7 @@ layout: page
 title: Hipernet Dashboard
 permalink: /online/
 robots: noindex, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
+sitemap: no
 ---
 
 {%- include onlineHeadMenu.html -%}
