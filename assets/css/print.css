@@ -1,3 +1,4 @@
-div.head, header, div.footer, footer {
+div.head, header, div.footer, footer, div.site-notice, div#popupwrp {
     display: none !important;
+    visibility: hidden !important;
 }
