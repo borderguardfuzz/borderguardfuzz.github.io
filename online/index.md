@@ -10,6 +10,6 @@ sitemap: false
 
 
 <div class="content notTitle">
-<a name="content"></a>
-<h1><span class="texture" style="display: inline-flex">Hello <div class="user-name"></div>!</span></h1>
+    <a name="content"></a>
+    <h1><span class="texture" style="display: inline-flex">Hello <div class="user-name"> </div>!</span></h1>
 </div>

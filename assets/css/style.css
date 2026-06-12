@@ -2761,3 +2761,60 @@ div.headMenu {
 	height: 52px;
 	overflow: hidden;
 }
+
+.card {
+    width: 420px;
+    margin: 40px auto;
+    background: #f9f9f9;
+    border: 1px solid #d9d9d9;
+    border-radius: 6px;color: #333;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.loading {
+    text-align: center;
+    padding: 25px 0;
+}
+
+.loading img {
+    width: 24px;
+    height: 24px;
+    opacity: 0.7;
+}
+
+/* Profile image */
+.user-picture {
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+
+    display: block;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+/* Values */
+.user-name,
+.user-email,
+.user-id {
+    font-size: 13px;
+    padding: 6px 8px;
+
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+}
+
+/* Hover feel like old dashboards */
+.user-content div:not(.label):hover {
+    border-color: #bdbdbd;
+}
+
+.blur {
+	filter: blur(5px);
+}
+
+.blur:hover {
+	filter: blur(0px);
+}

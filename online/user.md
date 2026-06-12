@@ -7,3 +7,11 @@ sitemap: false
 ---
 
 {%- include onlineHeadMenu.html -%}
+
+<div class="card">
+<img class="user-picture" src="" alt="Profile Picture">
+            <span class="user-name"></span>
+            <span class="user-email blur"></span>
+            <span class="user-provider"></span>
+            <span class="user-id blur"></span>
+            </div>
