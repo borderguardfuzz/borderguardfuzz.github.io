@@ -32,4 +32,12 @@
 <script src="/assets/js/mobile/helper.js"></script>
 <script src="/assets/js/mobile/script.js"></script>
 <script>MBP.scaleFix();</script>
+<script type="text/javascript">
+$(window).load(function () {
+    $('li.loggedin').attr(
+        'style',
+        ($('li.loggedin').attr('style') || '') + '; left: 400px !important;'
+    );
+});
+</script>
     
