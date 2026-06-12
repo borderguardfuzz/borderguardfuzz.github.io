@@ -1,0 +1,3 @@
+div.head, header, div.footer, footer {
+    display: none !important;
+}
