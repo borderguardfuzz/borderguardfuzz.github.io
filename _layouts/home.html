@@ -32,8 +32,9 @@ title: Home
                                     <h3 class="title">{{ post.heroshorttitle }}</h3>
                                     <h3 class="subtitle">{{ post.content | strip_html | truncate: 120 }}</h3>
                                     <a href="{{ post.url }}" class="bttn"><b>Read more</b></a>
+                                    <img src=" {{ post.herosmallimage }} " alt="" class="image">
                                 </div>
-                                <img src="{{ post.herobgimage }}" alt="{{ post.title }}" class="promoImage"/>
+                                <img src="/assets/bg_default.jpg" alt="{{ post.title }}" class="promoImage"/>
                             </li>
                             {% endfor %}
                         </ul>
