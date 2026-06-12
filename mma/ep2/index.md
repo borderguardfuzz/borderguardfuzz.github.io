@@ -56,8 +56,6 @@ robots: index, nofollow, nomimageindex, notranslate, noai, nosnippet, noarchive
 
 <img src="/mma/ep2/img/20.png" width="760px" alt="">
 
-<img src="/mma/ep2/img/20.png" width="760px" alt="">
-
 <img src="/mma/ep2/img/21.png" width="760px" alt="">
 
 <img src="/mma/ep2/img/22.png" width="760px" alt="">
