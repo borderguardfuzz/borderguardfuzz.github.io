@@ -2761,13 +2761,3 @@ div.headMenu {
 	height: 52px;
 	overflow: hidden;
 }
-
-.loginbox.auth0-loading .auth0-loader {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    z-index: 9999;
-    width: 48px; /* optional */
-    height: 48px; /* optional */
-}
