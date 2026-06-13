@@ -1,21 +1,3 @@
-async function updateAuthStatus(auth0Client) {
-    const statusEl = document.getElementById("auth-status");
-
-    try {
-        const isAuthenticated = await auth0Client.isAuthenticated();
-
-        if (isAuthenticated) {
-            const user = await auth0Client.getUser();
-            statusEl.textContent = "Signed in as " + (user?.name || user?.email || "user");
-        } else {
-            statusEl.textContent = "Signed out";
-        }
-    } catch (err) {
-        console.error("Auth0 status check failed:", err);
-        statusEl.textContent = "Auth status error";
-    }
-}
-
 // Get commit info
 async function loadLatestCommit() {
     const username = "bacsmegyeilakos";
