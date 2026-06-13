@@ -1,37 +1,14 @@
-// Begining of fuckass Auth0 script because I hate my life.
-(function () {
-
-    var auth0Client;
-
-    function addClass(selector, className) {
-        var elements = document.querySelectorAll(selector);
-
-        for (var i = 0; i < elements.length; i++) {
-            elements[i].classList.add(className);
-        }
-    }
-
-    function removeClass(selector, className) {
-        var elements = document.querySelectorAll(selector);
-
-        for (var i = 0; i < elements.length; i++) {
-            elements[i].classList.remove(className);
-        }
-    }
-
-    function setText(selector, value) {
-        var elements = document.querySelectorAll(selector);
-
-        for (var i = 0; i < elements.length; i++) {
-            elements[i].innerHTML = value || "";
-        }
-    }
-
-    async function updateUserInterface() {
+async function updateUserInterface() {
 
     var isAuthenticated = await auth0Client.isAuthenticated();
 
+    var authStatus = document.getElementById("auth-status");
+
     if (isAuthenticated) {
+
+        if (authStatus) {
+            authStatus.innerHTML = "Signed in";
+        }
 
         addClass(".notloggedin", "hidden");
 
@@ -63,6 +40,10 @@
         }
 
     } else {
+
+        if (authStatus) {
+            authStatus.innerHTML = "Signed out";
+        }
 
         removeClass(".notloggedin", "hidden");
 
@@ -96,76 +77,3 @@
         userContent.style.display = "block";
     }
 }
-
-    async function initAuth() {
-
-        auth0Client = await auth0.createAuth0Client({
-            domain: "sorbitol.eu.auth0.com",
-            clientId: "GMvW5VwKh8Jdwof2bpTzV391iqiD6pGw",
-            authorizationParams: {
-                redirect_uri: window.location.origin + "/online/"
-            }
-        });
-
-        if (
-            window.location.search.indexOf("code=") > -1 &&
-            window.location.search.indexOf("state=") > -1
-        ) {
-
-            try {
-
-                await auth0Client.handleRedirectCallback();
-
-                window.history.replaceState(
-                    {},
-                    document.title,
-                    window.location.pathname
-                );
-
-            } catch (e) {
-                console.log(e);
-            }
-        }
-
-        await updateUserInterface();
-
-        var loginButtons = document.querySelectorAll(".login-btn");
-
-        for (var i = 0; i < loginButtons.length; i++) {
-
-            loginButtons[i].onclick = function (e) {
-
-                e.preventDefault();
-
-                var connection = this.getAttribute("data-connection");
-
-                auth0Client.loginWithRedirect({
-                    authorizationParams: {
-                        connection: connection
-                    }
-                });
-            };
-        }
-
-        var logoutButtons = document.querySelectorAll(".logout-btn");
-
-        for (var j = 0; j < logoutButtons.length; j++) {
-
-            logoutButtons[j].onclick = function (e) {
-
-                e.preventDefault();
-
-                auth0Client.logout({
-                    logoutParams: {
-                        returnTo: window.location.origin + "/online/logout/"
-                    }
-                });
-            };
-        }
-    }
-    // This is required to place Auth0 script in <head> (doesn't speed up things so fuck you.)
-    window.addEventListener("load", function () {
-        initAuth();
-    });
-
-})();
