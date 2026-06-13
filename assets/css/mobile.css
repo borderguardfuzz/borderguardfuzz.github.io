@@ -269,6 +269,10 @@ html.white, html.white body {
     background: #fff;
 }
 
+.cont {
+    min-height: 500px;
+}
+
 .container {
     width: 100%;
     overflow: hidden;
