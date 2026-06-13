@@ -164,8 +164,12 @@
         }
     }
     // This is required to place Auth0 script in <head> (doesn't speed up things so fuck you.)
-    window.addEventListener("load", function () {
-        initAuth();
-    });
+    initAuth();
 
 })();
+
+console.log("Checking authentication...");
+
+var isAuthenticated = await auth0Client.isAuthenticated();
+
+console.log("Authenticated:", isAuthenticated);
