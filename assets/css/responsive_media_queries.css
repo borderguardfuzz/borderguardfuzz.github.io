@@ -64,4 +64,14 @@ font-size: 8px !important;
         color: #FFF;
     }
 
+    div.cont div.toolbar {
+        width: auto;
+        box-sizing: border-box;
+        margin: 27px 0px 0px 0px;
+    }
+
+    div.cont div.toolbar div.archive {
+        width: 55px;
+    }
+
 }
