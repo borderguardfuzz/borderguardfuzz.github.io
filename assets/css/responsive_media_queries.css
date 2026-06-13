@@ -1,3 +1,376 @@
+
+/* @group toolbar */
+div.cont div.toolbar { background:url('/assets/i/bg/mobilelist-pager.gif') no-repeat scroll 0 0 #FFFFFF; float: none; clear: both; width: 746px; height: 32px; margin: 27px 0px 0px 20px; padding: 0px; overflow: visible; z-index: 999}
+div.cont div.toolbar.empty { background:url('/assets/i/itemlist_bg.png') no-repeat scroll -100px -120px #FFFFFF; }
+div.cont div.toolbar.pager{ background-image: none; }
+div.cont div.toolbar label { padding: 7px 18px 7px 18px; margin: 1px 0 1px 3px;float: left; clear: none; height: 16px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; line-height: 16px; overflow: hidden; background: url("/assets/i/bg/mobilelist-pager.gif") no-repeat scroll right -200px #FFFFFF}
+div.cont div.toolbar div.order{ display:block; float:left; clear: none; font-size:11px; line-height: 14px; height: 14px; position: relative; overflow: visible; padding:5px 10px; margin: 4px 0 0 15px; cursor: default; color: #00a6d6; background: #ffffff; }
+div.cont div.toolbar div.on.order{ color: #ffffff; background: #d95900; margin: 9px 0 0 20px; }
+div.cont div.toolbar a { line-height: 16px;}
+div.cont div.toolbar a.zip { position: relative; display: block; float: left; clear: none; height: 24px; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -60px -30px transparent; padding: 0 0 0 21px; color: #fff; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; line-height:24px; text-decoration: none; margin: 4px 0 0 4px; }
+div.cont div.toolbar a.zip span { display: block; position: relative; left:0px; height: 24px; font-size: 11px; line-height:24px; padding: 0 10px 0 0; background: url('/assets/i/itemlist_bg.png') no-repeat scroll right -410px transparent; }
+div.cont div.toolbar a.order { display: block; float: left; clear: none; padding: 5px 5px 0 10px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size:11px; text-decoration: none; margin: 4px 0 0 22px; color: #00a6d6; background: #ffffff; }
+div.cont div.toolbar a.on.order{ background: #fff url(/assets/i/bg/mobilelist-pager.gif) no-repeat 0 -42px; color: #fff; margin: 4px 0 0 22px; }
+div.cont div.toolbar a.on.order span { float: right; clear: none; display: block; position: relative; width: 36px; height: 24px; left: 0; top: 0; text-indent: -9999px; overflow: hidden; margin: -5px -5px 0 10px; background: #fff url(/assets/i/bg/mobilelist-pager.gif) no-repeat right -83px; }
+div.cont div.toolbar a.order span.fixed{ float: right; clear: none; display: block; position: relative; width: 3px; height: 24px; left: 0; top: 0; text-indent: -9999px; overflow: hidden; margin: -5px -5px 0 10px; background: #fff; }
+div.cont div.toolbar a.on.order span.fixed{ background: #fff url(/assets/i/bg/mobilelist-pager.gif) no-repeat right -83px; }
+div.cont div.toolbar a.on.desc.order span { background-position: right -117px; }
+div.cont div.toolbar div.archive{ position: relative; display: block; float: left; width: 120px; margin: 9px 0 0 20px; padding: 0px; text-align: left;}
+div.cont div.toolbar div.archive.on {margin:4px 0 0;padding:5px;}
+div.cont div.toolbar div.archive.on div.archiveList {margin:1px 1px 0 0;}
+div.cont div.toolbar div.archive div.archiveList {position: absolute; display:inline-block; left: auto; right: 0px; top: 0px; width: 46px; height: auto; padding: 3px 0px 0px 10px; color: #000000; margin: -4px 0px 0px 0px; background: url('/assets/i/itemlist_bg.png') no-repeat 0px 0px; z-index: 999; cursor: pointer;}
+div.cont div.toolbar div.archive div.archiveList div.drop{ margin-bottom: 0px; }
+div.cont div.toolbar div.archive div.archiveList div.drop a,
+div.cont div.toolbar div.archive div.archiveList div.drop span{ position: relative; display: block; font-size: 11px; line-height: 16px; }
+div.cont div.toolbar div.archive div.archiveList div.drop a{ display:none; }
+div.cont div.toolbar div.archive div.archiveList div.drop.on a{ display:block; }
+div.cont div.toolbar div.archive div.archiveList div.closer{ width:56px; margin:0 0 -3px -10px; padding:0; height:3px; background:url('/assets/i/itemlist_bg.png') no-repeat scroll 0px bottom transparent; }
+
+div.cont div.toolbar a.prev { display: block; float: right; clear: none; width: 51px; height: 32px; background: url('/assets/i/bg/mobilelist-pager.gif') no-repeat scroll 0 -83px transparent; text-indent: -9999px; }
+div.cont div.toolbar a.next { display: block; float: right; clear: none; width: 51px; height: 32px; background: url('/assets/i/bg/mobilelist-pager.gif') no-repeat scroll -51px -83px transparent; text-indent: -9999px; }
+div.cont div.toolbar div.holder { float: right; clear: none; width: 10px; height: 32px; background: url('/assets/i/bg/mobilelist-pager.gif') no-repeat scroll -990px -41px #fff; padding-right: 10px; }
+div.cont div.toolbar ul { position: relative; display: block;  float: right; clear: none; height: 32px; padding: 0px; margin: 0px; overflow: hidden; }
+div.cont div.toolbar ul li { position: relative; display: block; float: left; clear: none; height: 32px; padding: 0px; margin: 0px; background: none; list-style: none; overflow: hidden; }
+div.cont div.toolbar ul li a { display: block; width: 22px; height: 32px; color:#fff; background-color: #00a6d6; text-decoration: none; font-weight: normal; text-align: center; font-size: 12px; line-height: 32px; }
+div.cont div.toolbar ul li a:hover{ text-decoration: none; }
+div.cont div.toolbar ul li.sel a{ display: block; width: 22px; height: 32px; background: url('/assets/i/bg/mobilelist-pager.gif') no-repeat scroll 0 -125px #fff; text-indent: -9999px; }
+/* @end toolbar */
+
+
+/* openable */
+.openable .inner {position: absolute; width: auto !important; margin-bottom: 20px !important; left: -9999px; top: -9999px;}
+.openable.open .inner {position: relative; left: auto; top: auto;}
+.openable .opener .closed {display: inline-block;}
+.openable .opener .opened {display: none;}
+.openable.open .opener .closed {display: none;}
+.openable.open .opener .opened {display: inline-block;}
+.openable a.opener {display: inline-block; padding-left: 34px; line-height: 28px; text-decoration: none; color: #21282e; background: url('/assets/i/opener.png') 0px -50px no-repeat;}
+.openable.open a.opener {background: url('/assets/i/opener.png') 0px 0px no-repeat;}
+/* /openable */
+
+
+/* @group popup */
+div#popupwrp{ height:0px; overflow:hidden; position:static; }
+div#popupwrp div.popup{ display:none; position:fixed; top:230px; left:50%; z-index:1010; }
+div#popupwrp div.popup a.close{ position: absolute; top:0px; right:0px; display:block; width:42px; height:12px; overflow: hidden;z-index: 20; }
+/* @end popup */
+
+/* @group imageBox */
+div#popupwrp div.imageBox{ top:50%; margin-top:-260px; margin-left:-330px; }
+div#popupwrp div.imageBox div.viewer{ position: relative; margin:0; width:571px; height:430px; padding:70px 50px 54px 40px; overflow: hidden; background: transparent url('/assets/i/popup_imagebox.png') no-repeat scroll 0 0;}
+div#popupwrp div.imageBox div.viewer a.close{ position: absolute; top:36px; right:50px; }
+div#popupwrp div.imageBox div.viewer div.info{display:block; float: left; clear: none; width: 471px; padding:0px; margin: 0px; overflow: hidden;}
+div#popupwrp div.imageBox div.viewer div.info div.image,
+div#popupwrp div.imageBox div.viewer div.info div.image img {position: relative; display: block; width: 471px; height: 322px; margin: 0px; padding: 0px; overflow: hidden;}
+div#popupwrp div.imageBox div.viewer span.title{ display:block; width:200px; float: right; left: auto; padding:20px 10px 0 10px; font-size:11px; line-height: 16px; font-weight: bold; text-align: right; letter-spacing: normal; }
+div#popupwrp div.imageBox div.viewer span.description{ display:block; width:200px; float: left; left: auto; padding:20px 10px 0 10px; font-size:11px; line-height: 16px; letter-spacing: normal; }
+div#popupwrp div.imageBox div.viewer span.counter{ color:#949ca1; text-align: right; font-size: 24px; line-height: 24px; height: 24px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; letter-spacing: normal; display: block; position: absolute; bottom:65px; right: 110px; left: auto; }
+div#popupwrp div.imageBox div.viewer a.prev,
+div#popupwrp div.imageBox div.viewer a.next{ position: relative;  height: 322px; width:50px; display:block; float: left; clear: none; overflow: hidden; background:url('/assets/i/popup_paginator.png') no-repeat scroll 0px 0px #ffffff; text-indent: -99999px;}
+div#popupwrp div.imageBox div.viewer a.next{ background-position: -50px 0px; }
+div#popupwrp div.imageBox div.viewer div.image {font-size: 12px;letter-spacing: 0;}
+div#popupwrp div.imageBox.nonav div.viewer a.prev,
+div#popupwrp div.imageBox.nonav div.viewer a.next {display: none !important;}
+div#popupwrp div.imageBox.nonav div.viewer div.info {margin-left: 50px !important;}
+html.cufon-ready div#popupwrp div.imageBox b {visibility: visible !important}
+/* @end imageBox */
+
+/* @group imageBox.big */
+div#popupwrp div.imageBox.big{ top:50%; position:absolute; margin-top:-400px; }
+div#popupwrp div.imageBox.big div.viewer {background-image: url(/assets/i/popup_imagebox_big.png); height: 670px;}
+div#popupwrp div.imageBox.big a.next,
+div#popupwrp div.imageBox.big a.prev {margin-top: 135px;text-indent: -9999px;}
+
+div#popupwrp div.imageBox.big iframe { border: 0 none;height: 650px;width: 570px;}
+/* @end imageBox.big */
+
+
+/* @group videoBox */
+div#popupwrp div.videoBox{ top:50%; margin-top:-260px; margin-left:-245px; }
+div#popupwrp div.videoBox div.viewer{ font-size: 0px; letter-spacing: -1px; position: relative; margin:0; width:491px; height:280px; padding:70px 50px 54px 40px; background:url('/assets/i/popup_videobox.png') no-repeat scroll 0 0 transparent; }
+div#popupwrp div.videoBox div.viewer a.close{ top:36px; right:50px; }
+div#popupwrp div.videoBox div.viewer div.info{ display:inline-block; width: 390px; padding: 0; margin: 0; }
+div#popupwrp div.videoBox div.viewer div.info div.video{ width: 390px; height: 220px; background: #fff; position:relative; }
+div#popupwrp div.videoBox div.viewer div.info div.video object{ display:block; }
+div#popupwrp div.videoBox div.viewer span.title{ display:block; width:390px; float: none; left: auto; padding:15px 0 0 0; font-size:14px; line-height: 16px; font-weight: bold; text-align: center; letter-spacing: normal; }
+div#popupwrp div.videoBox div.viewer a.prev,
+div#popupwrp div.videoBox div.viewer a.next{height: 220px; width:50px; display:inline-block; overflow: hidden; background:url('/assets/i/popup_paginator.png') no-repeat scroll 0px -46px #ffffff; }
+div#popupwrp div.videoBox div.viewer a.next{ background-position: -50px -56px; }
+/* @end videoBox */
+
+/* @group pressForm */
+div#popupwrp div.pressForm{ margin-left:-315px; }
+div#popupwrp div.pressForm form{ position: relative; margin:0; padding:36px 50px 54px 40px; width:541px; height:116px; background:url('/assets/i/popup_pressform.png') no-repeat scroll 0 0 transparent; }
+div#popupwrp div.pressForm form fieldset{ margin: 0; padding: 0; border:none; position: relative; display: block; }
+div#popupwrp div.pressForm form fieldset legend{ position: absolute; top:0px; left:0px; color:#22292e; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 18px; line-height: 22px; display: inline; margin: 0; padding: 0; }
+div#popupwrp div.pressForm form div.element{ display:block; float: left; height:32px; padding-top: 37px; margin-right: 15px; }
+div#popupwrp div.pressForm form div.element.button{ margin-right: 0px; margin-left: 2px; }
+div#popupwrp div.pressForm form div.element label{ display:block; float:left; color:#45555f; font-size: 11px; line-height: 32px; font-weight: bold; }
+div#popupwrp div.pressForm form div.element div.input{ padding:0 0 0 15px; margin:0; height:32px; float:left; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -92px -120px #fff; }
+div#popupwrp div.pressForm form div.element div.input input { display:block; float: none; border: none; padding:8px 6px 8px 0; margin: 0px; height:16px; font-size: 13px; line-height: 16px; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; color: #45555f; -moz-border-radius: none; -webkit-border-radius: none; border-radius: none; background: url('/assets/i/itemlist_bg.png') no-repeat scroll right -370px #fff; }
+div#popupwrp div.pressForm form div.element div.input.email{ width:192px; }
+div#popupwrp div.pressForm form div.element div.input.email input{ width:180px; }
+div#popupwrp div.pressForm form div.element div.input.password input{ width:100px; }
+div#popupwrp div.pressForm form div.element button { width: 110px; height:32px; cursor: pointer; text-align: center; font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; font-size: 11px; line-height: 32px; font-weight: bold; color: #fff; padding:0; border:0; float: none; text-transform: uppercase; background: url('/assets/i/itemlist_bg.png') no-repeat scroll -120px -160px #fff; }
+div#popupwrp div.pressForm form div.link{ display:block; float:left; width:208px; margin:15px 0 0 41px; padding:0 0 0 8px; background: url('/assets/i/bull.gif') no-repeat scroll -100px -194px transparent; }
+div#popupwrp div.pressForm form div.link a{ font-size: 11px; }
+/* @end pressForm */
+
+#yt-video-overlay {
+    display:none;
+	position:fixed;
+	left:0; top:0; right:0; bottom:0;
+	background:rgba(0,0,0,0.4);
+	z-index: 1001;
+}
+#yt-video-overlay > .vid {
+	position:absolute;
+	left:50%; top:85px;
+	width: 320px; height:410px;
+	margin:0 0 0 -490px;
+	background: url(/assets/i/popup-shadow-x-pattern.jpg) repeat-y 660px 0 #eef0f0; 
+	padding: 0 0 0 660px;
+}
+#yt-video-overlay > .vid > iframe {
+	width:640px; height:390px;
+	position:absolute;
+	left:0; top:0;
+	border:10px #FFF solid; }
+#yt-video-overlay > .vid > .close {
+	display:block;
+	width:42px; height:38px;
+	background:url(/assets/i/close-video.png) 0 0;
+	position:absolute;
+	right: 5px; 
+	top: 5px;
+	z-index:10; 
+	cursor: pointer;
+}
+#yt-video-overlay > .vid > .details-wrapper {
+	padding:20px; 
+	overflow: hidden;
+}
+#yt-video-overlay > .vid > .details-wrapper > h3 {
+    font-size: 22px;
+	padding:0; 
+    margin: 25px 0 10px 0;
+    line-height: 24px;
+}
+#yt-video-overlay > .vid > .details-wrapper > .view {
+    font-size:12px;
+    margin:5px 0;
+    display:block;
+	padding:0; }
+#yt-video-overlay > .vid > .details-wrapper > p {
+    font-size:12px;
+    color:#8c9399;
+    margin: 0 20px 0 0;
+	padding:0; }
+
+
+    .login-btn {
+    display: inline-block;
+    padding: 10px 14px;
+    margin: 6px 0;
+    
+    background: #1f2a37;
+    color: #ffffff;
+    
+    border: 1px solid #2d3b4a;
+    border-radius: 6px;
+    
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    
+    cursor: pointer;
+    
+    transition: all 0.2s ease;
+}
+
+/* hover state */
+.login-btn:hover {
+    background: #2b3a4a;
+    border-color: #3b4f63;
+}
+
+/* active click state */
+.login-btn:active {
+    transform: translateY(1px);
+}
+
+/* optional spacing when multiple buttons are stacked */
+.loginbox .login-btn,
+.block.behind .login-btn {
+    width: fit-content;
+    font-size: 13px;
+}
+
+.login-btn[data-connection="google-oauth2"] {
+    background: #db4437;
+    border-color: #c23321;
+}
+
+.login-btn[data-connection="github"] {
+    background: #24292f;
+    border-color: #1b1f23;
+}
+
+.card {
+    width: 420px;
+    margin: 40px auto;
+    background: #f9f9f9;
+    border: 1px solid #d9d9d9;
+    border-radius: 7px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.15);
+}
+
+.loading,
+#loading {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 150px;
+}
+
+#user-content {
+    display: none;
+    padding: 20px;
+}
+
+.loading img,
+#loading img {
+    display: inline-block;
+}
+
+/* Profile image */
+.user-picture {
+    width: 64px;
+    height: 64px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+    display: block;
+    margin-bottom: 12px;
+    background: #fff;
+}
+
+/* Values */
+.user-name,
+.user-email,
+.user-id,
+.user-provider {
+	display: block;
+	color: #FFF;
+    font-size: 13px;
+}
+
+/* Hover feel like old dashboards */
+.user-content div:not(.label):hover {
+    border-color: #bdbdbd;
+}
+
+.blur {
+	filter: blur(5px);
+}
+
+.blur:hover {
+	filter: blur(0px);
+}
+
+.site-notice {
+    position: relative;
+    z-index: 696969;
+    height: 34px;
+    background: #eeeeee;
+    border-bottom: 1px solid #d7d7d7;
+}
+
+.site-notice-inner {
+    max-width: 453px;
+    margin-left: 20px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+}
+
+.site-notice-content {
+    width: 500px;
+    display: flex;
+    align-items: center;
+}
+
+.site-notice-icon {
+    font-size: 14px;
+}
+
+.site-notice-text {
+    font-size: 13px;
+    color: #000;
+    width: 248px;
+    margin-left:15px
+}
+
+.site-notice-button {
+    margin-left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 196px;
+    border: 2px solid transparent;
+    background: transparent;
+    padding: 6px 10px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+    color: #004494;
+}
+
+.site-notice-button:hover {
+    border-color: #ffd617;
+    color: #004494;
+}
+
+.site-notice-button.active {
+    border-color: #ffd617;
+    color: #004494;
+}
+
+.site-notice-button.active .site-notice-arrow {
+    transform: rotate(180deg);
+}
+
+.site-notice-dropdown {
+    position: absolute;
+    top: 100%;
+    left: 101px;
+    width: 340px;
+    background: white;
+    border: 1px solid #cccccc;
+    padding: 21px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
+    display: none;
+}
+
+.site-notice-dropdown.open {
+    display: block;
+}
+
+.site-notice-dropdown p {
+    margin: 0 0 10px;
+    line-height: 1.5;
+    color: #444;
+    font-size: 14px;
+}
+
+.site-notice-dropdown a {
+    color: #004494;
+    text-decoration: none;
+}
+
+.site-notice-dropdown a:hover {
+    text-decoration: underline;
+}
+
 @media(max-width:980px) {
 
 
