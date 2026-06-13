@@ -11,7 +11,7 @@ sitemap: false
 
 <div class="content">
     <a name="content"></a>
-    <h1><span class="texture" style="display: inline-flex; color: #000;">Hello <div class="user-name"> </div>!</span></h1>
+    <h1><span class="texture" style="display: inline-flex; color: #000;">Hello </span><span class="texture" style="display: inline-flex; color: #000;"><div class="user-name"></div>!</span></h1>
 </div>
 
 <style>
