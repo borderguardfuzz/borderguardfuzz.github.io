@@ -1581,6 +1581,30 @@ $(document).ready(function () {
 		{
 			image: "/assets/adset/IMG_3321.webp",
 			link: "https://www.yettel.bg/bg/tv-internet/internet-za-doma/planove"
+		},
+		{
+			image: "/assets/adset/IMG_0759.JPG",
+			link: "#"
+		},
+		{
+			image: "/assets/adset/IMG_0765.PNG",
+			link: "#"
+		},
+		{
+			image: "/assets/adset/IMG_0777.JPG",
+			link: "#"
+		},
+		{
+			image: "/assets/adset/IMG_0790.JPG",
+			link: "#"
+		},
+		{
+			image: "/assets/adset/IMG_0808.JPG",
+			link: "https://www.accuweather.com/en/gb/london/ec4a-2/weather-forecast/328328"
+		},
+		{
+			image: "/assets/adset/IMG_0846.JPG",
+			link: "https://microsoft.com"
 		}
 	];
 
