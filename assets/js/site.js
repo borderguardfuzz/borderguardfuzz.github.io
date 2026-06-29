@@ -1605,6 +1605,10 @@ $(document).ready(function () {
 		{
 			image: "/assets/adset/IMG_0846.JPG",
 			link: "https://microsoft.com"
+		},
+		{
+			image: "/assets/adset/0845.jpg",
+			link: "https://magyartisza.hu"
 		}
 	];
 
