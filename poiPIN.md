@@ -9,26 +9,11 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.css" />
 
 <style>
-  :root {
-    --ink: #1b1f1d;
-    --paper: #f6f4ef;
-    --accent: #2f6f5e;
-    --accent-soft: rgba(47, 111, 94, 0.15);
-    --line: #d8d3c6;
-  }
- 
-  * { box-sizing: border-box; }
- 
-  html, body {
-    margin: 0;
-    height: 100%;
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-    color: var(--ink);
-    background: var(--paper);
-  }
  
   #map {
     position: absolute;
+    height: 500px;
+    width: 100%;
     inset: 0;
   }
  
