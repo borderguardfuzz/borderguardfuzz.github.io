@@ -69,9 +69,11 @@ button:disabled {
 }
 
 #overlay {
-    position: fixed;
+    position: relative;
     inset: 0;
-    background: rgba(0,0,0,0.75);
+    height: 500px;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.75);
     z-index: 5000;
     display: flex;
     align-items: center;
@@ -193,6 +195,14 @@ let markers = [];
 
 let userLocationMarker = null;
 let userPulseMarker = null;
+
+let routingControl = null;
+
+let hideRouteControl = null;
+
+let routeUpdateTimer = null;
+
+let activeRoutePoiId = null;
 
 function updateUserLocation() {
 
@@ -322,6 +332,10 @@ function renderPOIs() {
 
                 <p>${escapeHTML(poi.description)}</p>
 
+                <button onclick="showRoute(${poi.id})">
+                    Útvonal mutatása
+                </button>
+
             </div>
 
         `);
@@ -356,10 +370,10 @@ async function loadJSON() {
             jsonData =
                 JSON.parse(text);
 
-            if (!jsonData.pois) {
+            if (!Array.isArray(jsonData.pois)) {
 
                 alert(
-                    'Hibás adatblokk.'
+                    'Hibás adatblokk: hiányzik vagy nem tömb a "pois" mező.'
                 );
 
                 jsonData = null;
@@ -376,10 +390,16 @@ async function loadJSON() {
                 'Adatblokk betöltve.'
             );
 
-        } catch {
+        } catch (err) {
+
+            console.error(
+                'JSON betöltési hiba:',
+                err
+            );
 
             alert(
-                'Hibás adatblokk.'
+                'Hibás adatblokk: ' +
+                err.message
             );
 
         }
@@ -402,6 +422,8 @@ function unloadJSON() {
 
     clearMarkers();
 
+    hideRoute();
+
     showOverlay();
 
 }
@@ -414,6 +436,169 @@ function escapeHTML(text) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#039;");
+
+}
+
+function showRoute(poiId) {
+
+    if (!jsonData) return;
+
+    const poi =
+        jsonData.pois.find(
+            p => p.id === poiId
+        );
+
+    if (!poi) return;
+
+    if (!userLocationMarker) {
+
+        alert(
+            'Nincs elérhető helyzetadat, engedélyezd a helymeghatározást.'
+        );
+
+        return;
+
+    }
+
+    const start =
+        userLocationMarker.getLatLng();
+
+    if (routingControl) {
+
+        map.removeControl(routingControl);
+
+        routingControl = null;
+
+    }
+
+    routingControl = L.Routing.control({
+
+        waypoints: [
+            L.latLng(start.lat, start.lng),
+            L.latLng(poi.lat, poi.lng)
+        ],
+
+        routeWhileDragging: false,
+
+        addWaypoints: false,
+
+        draggableWaypoints: false,
+
+        show: true,
+
+        language: 'hu',
+
+        router: L.Routing.osrmv1({
+            serviceUrl:
+            'https://router.project-osrm.org/route/v1'
+        })
+
+    }).addTo(map);
+
+    activeRoutePoiId = poi.id;
+
+    addHideRouteControl();
+
+    if (routeUpdateTimer) {
+
+        clearInterval(routeUpdateTimer);
+
+    }
+
+    routeUpdateTimer = setInterval(
+        () => {
+
+            if (
+                !routingControl ||
+                !userLocationMarker
+            ) return;
+
+            const pos =
+                userLocationMarker.getLatLng();
+
+            routingControl.spliceWaypoints(
+                0,
+                1,
+                L.latLng(pos.lat, pos.lng)
+            );
+
+        },
+        10000
+    );
+
+}
+
+function hideRoute() {
+
+    if (routingControl) {
+
+        map.removeControl(routingControl);
+
+        routingControl = null;
+
+    }
+
+    if (routeUpdateTimer) {
+
+        clearInterval(routeUpdateTimer);
+
+        routeUpdateTimer = null;
+
+    }
+
+    activeRoutePoiId = null;
+
+    removeHideRouteControl();
+
+}
+
+function addHideRouteControl() {
+
+    if (hideRouteControl) return;
+
+    hideRouteControl =
+        L.control({ position: 'topright' });
+
+    hideRouteControl.onAdd = function () {
+
+        const div =
+            L.DomUtil.create(
+                'div',
+                'leaflet-bar hide-route-control'
+            );
+
+        div.innerHTML =
+            '<a href="#" title="Útvonal elrejtése" style="padding:0 8px;">✕ Útvonal</a>';
+
+        L.DomEvent.on(
+            div,
+            'click',
+            e => {
+
+                L.DomEvent.preventDefault(e);
+
+                hideRoute();
+
+            }
+        );
+
+        return div;
+
+    };
+
+    hideRouteControl.addTo(map);
+
+}
+
+function removeHideRouteControl() {
+
+    if (hideRouteControl) {
+
+        map.removeControl(hideRouteControl);
+
+        hideRouteControl = null;
+
+    }
 
 }
 
@@ -616,11 +801,12 @@ setInterval(
 
 setInterval(
     checkAllConnections,
-    15000
+    1000
 );
 
 checkAllConnections();
 
 </script>
 
-<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.js"></script>
