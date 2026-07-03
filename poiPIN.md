@@ -11,7 +11,7 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
   #map {
     position: relative;
     inset: 0;
-   width: 800px;
+   width: 100%;
    height: 500px;
    right: 0px;
   }
@@ -20,12 +20,16 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
     display: none !important;
   }
 
+  .leaflet-routing-container {
+border-radius: 10px !important;
+  }
+  
   .panel {
     position: absolute;
     top: 16px;
     left: 16px;
     z-index: 1000;
-    background: linear-gradient(to bottom, var(--panel-top), var(--panel-bottom));
+    background-color: #FFF;
     border: 1px solid var(--border);
     border-radius: 10px;
     padding: 14px;
@@ -34,16 +38,6 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
     gap: 9px;
     box-shadow: 0 3px 8px rgba(0,0,0,0.35), inset 0 1px 0 #ffffff;
     min-width: 220px;
-  }
-
-  .panel h1 {
-    margin: 0 0 3px;
-    font-size: 15px;
-    font-weight: bold;
-    color: #2a5d8f;
-    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
-    border-bottom: 1px solid #c9c9c9;
-    padding-bottom: 6px;
   }
 
   button {
@@ -103,14 +97,7 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
     font-size: 12px;
   }
 
-  .location-pulse {
-    width: 26px;
-    height: 26px;
-    background: rgba(99, 230, 190, 0.35);    border-radius: 50%;    animation: locationPulse 2s infinite;} @keyframes locationPulse {     0% {        transform: scale(0.3);        opacity: 1;    }     100% {        transform: scale(2.5);        opacity: 0;    } }
-
-  .search-wrap {
-    position: relative;
-  }
+  .location-pulse {    width: 30px;    height: 30px;    background: rgba(99, 230, 190, 0.35);    border-radius: 50%;    animation: locationPulse 2s infinite;} @keyframes locationPulse {     0% {        transform: scale(0.3);        opacity: 1;    }     100% {        transform: scale(2.5);        opacity: 0;    } 
 
   #searchInput {
     width: 100%;
@@ -120,6 +107,7 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
     font-family: inherit;
     font-size: 13px;
     background: #ffffff;
+    box-sizing: border-box;
     color: var(--text);
     box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
   }
