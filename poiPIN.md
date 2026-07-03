@@ -9,11 +9,15 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 
 <style>
   #map {
-    position: absolute;
+    position: relative;
     inset: 0;
    width: 800px
    height: 500px
    right: 0px
+  }
+
+  div.side {
+    display: none !important;
   }
 
   .panel {
