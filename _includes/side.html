@@ -60,31 +60,6 @@
                 </ul>
                 {% endif %}
             </li>
-            <li class="{% if current contains '/online/' %}open{% endif %} loggedin hidden">
-                <a href="/online/">
-                    <b>
-                        Hipernet
-                    </b>
-                </a>
-                {% if current contains '/online' %}
-                <ul>
-                    {% for item in site.data.menu.online %}
-                    <li class="{% if current == item.url %}active{% endif %}">
-                        <a href="{{ item.url }}">
-                            <b>
-                            {{ item.title }}
-                            {% if current == item.url %}
-                                <ins class="open"></ins>
-                                <ins class="topleft"></ins>
-                                <ins class="botleft"></ins>
-                            {% endif %}
-                            </b>
-                        </a>
-                    </li>
-                    {% endfor %}
-                </ul>
-                {% endif %}
-            </li>
         </ul>
     </div>
     <div class="random-ad" style="border: 1px solid #c0c0c0; margin-bottom: 20px; margin-left: 5px; margin-right: 5px">

@@ -6,6 +6,9 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 ---
 
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css"/>
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.css" />
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.js"></script>
 
 <style>
 .location-pulse {
@@ -31,10 +34,7 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 }
 
 #map {
-
     width: 100%;
-    height: 500px;
-
 }
 
 .toolbar {
@@ -56,11 +56,7 @@ button {
     border: none;
     border-radius: 6px;
     cursor: pointer;
-    background: #f0f0f0;
-}
-
-button:hover {
-    background: #dddddd;
+    background: #d95900;
 }
 
 button:disabled {
@@ -807,6 +803,3 @@ setInterval(
 checkAllConnections();
 
 </script>
-
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.css" />
-<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.js"></script>
