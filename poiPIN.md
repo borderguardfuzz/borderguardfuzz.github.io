@@ -1,7 +1,7 @@
 ---
 layout: page
-title: Merre az arra?
-permalink: /merreazarra/
+title: DirectNav
+permalink: /directnav/
 robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
 ---
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
@@ -11,9 +11,9 @@ robots: noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive
   #map {
     position: relative;
     inset: 0;
-   width: 800px
-   height: 500px
-   right: 0px
+   width: 800px;
+   height: 500px;
+   right: 0px;
   }
 
   div.side {
