@@ -179,13 +179,17 @@ const map = L.map('map', {
     9
 );
 
+L.tileLayer(
+    'https://tile.openstreetmap.org/{z}/{x}/{y}.png',
+    {
+        attribution:
+        '&copy; OpenStreetMap contributors'
+    }
+).addTo(map);
+
 let jsonData = null;
 
 let markers = [];
-
-let editMode = false;
-
-let tempMarker = null;
 
 let userLocationMarker = null;
 let userPulseMarker = null;
@@ -220,7 +224,6 @@ function updateUserLocation() {
                     'Jelenlegi helyzeted'
                 );
 
-
                 const pulseIcon = L.divIcon({
                     className: '',
                     html: `
@@ -230,7 +233,6 @@ function updateUserLocation() {
                     iconAnchor: [15, 15]
                 });
 
-
                 userPulseMarker = L.marker(
                     [lat, lng],
                     {
@@ -238,7 +240,6 @@ function updateUserLocation() {
                         interactive: false
                     }
                 ).addTo(map);
-
 
             } else {
 
@@ -307,14 +308,11 @@ function renderPOIs() {
 
     if (!jsonData) return;
 
-    editMode =
-        jsonData.editMode === true;
-
     jsonData.pois.forEach(poi => {
 
         const marker = L.marker(
-    [poi.lat, poi.lng]
-).addTo(map);
+            [poi.lat, poi.lng]
+        ).addTo(map);
 
         marker.bindPopup(`
 
@@ -323,18 +321,6 @@ function renderPOIs() {
                 <h3>${escapeHTML(poi.title)}</h3>
 
                 <p>${escapeHTML(poi.description)}</p>
-
-                ${
-                    editMode
-                    ?
-                    `
-                    <button onclick="deletePOI(${poi.id})">
-                        Törlés
-                    </button>
-                    `
-                    :
-                    ''
-                }
 
             </div>
 
@@ -369,23 +355,6 @@ async function loadJSON() {
 
             jsonData =
                 JSON.parse(text);
-                
-                if (
-    !jsonData["signed by"] ||
-    !jsonData["validated by"] ||
-    !jsonData["edited"] ||
-    !jsonData.images
-) {
-
-    alert(
-        'Hiányzó hitelesítési információ, betöltés megtagadva.'
-    );
-
-    jsonData = null;
-
-    return;
-
-}
 
             if (!jsonData.pois) {
 
@@ -398,15 +367,6 @@ async function loadJSON() {
                 return;
 
             }
-
-            editMode =
-    jsonData.editMode === true;
-
-            document
-    .getElementById(
-        'createBtn'
-    )
-    .disabled = !editMode;
 
             renderPOIs();
 
@@ -429,6 +389,7 @@ async function loadJSON() {
     input.click();
 
 }
+
 function unloadJSON() {
 
     if (
@@ -439,226 +400,9 @@ function unloadJSON() {
 
     jsonData = null;
 
-    editMode = false;
-
     clearMarkers();
-    document
-    .getElementById('jsonInfo')
-    .innerHTML = '';
-
-    document
-        .getElementById(
-            'createBtn'
-        )
-        .disabled = true;
 
     showOverlay();
-
-}
-
-
-
-function showJSONInfo(data) {
-
-    const info =
-        document.getElementById('jsonInfo');
-
-    let text = '';
-
-    if (data["signed by"]) {
-
-        text +=
-        `<b>Adatblokkot aláírta:</b><br>${data["signed by"].join(', ')}<br>`;
-
-    }
-
-    if (data["validated by"]) {
-
-        text +=
-        `<b>Validálta:</b><br>${data["validated by"].join(', ')}<br>`;
-
-    }
-
-    if (data["edited"]) {
-
-        text +=
-        `<b>Szerkesztve:</b><br>${data["edited"].join(', ')}<br>`;
-
-    }
-
-
-    let images = '';
-
-    if (
-        Array.isArray(data.images)
-        &&
-        data.images.length
-    ) {
-
-        images =
-        '<div class="jsonImages">';
-
-        data.images.forEach(url => {
-
-            images +=
-            `<img src="${url}" onerror="this.style.display='none'">`;
-
-        });
-
-        images +=
-        '</div>';
-
-    }
-
-
-    info.innerHTML =
-    `
-    <div class="jsonMeta">
-
-        ${images}
-
-        <div>
-            ${text}
-        </div>
-
-    </div>
-    `;
-
-}
-function createMarker() {
-
-    if (!editMode) return;
-
-    if (tempMarker) {
-
-        map.removeLayer(tempMarker);
-
-    }
-
-    const center =
-        map.getCenter();
-
-    tempMarker = L.marker(
-        [center.lat, center.lng],
-        {
-            draggable: true
-        }
-    ).addTo(map);
-
-    tempMarker.bindPopup(`
-
-        <button onclick="placeMarker()">
-            Célpont lehelyezése
-        </button>
-
-    `).openPopup();
-
-}
-
-function placeMarker() {
-
-    if (!editMode) return;
-
-    if (!tempMarker) return;
-
-    const pos =
-        tempMarker.getLatLng();
-
-    const title =
-        prompt('Célpont címe');
-
-    if (!title) return;
-
-    const description =
-        prompt(
-            'Célpont leírása'
-        ) || '';
-
-    const poi = {
-
-        id: Date.now(),
-
-        title,
-
-        description,
-
-        lat: pos.lat,
-
-        lng: pos.lng
-
-    };
-
-    jsonData.pois.push(poi);
-
-    map.removeLayer(tempMarker);
-
-    tempMarker = null;
-
-    renderPOIs();
-
-}
-
-function deletePOI(id) {
-
-    if (
-        !editMode ||
-        jsonData.editMode !== true
-    ) {
-        return;
-    }
-
-    if (
-        !confirm(
-            'Biztosan akarod törölni ezt a célpontot?'
-        )
-    ) return;
-
-    jsonData.pois =
-        jsonData.pois.filter(
-            poi => poi.id !== id
-        );
-
-    renderPOIs();
-
-}
-
-function downloadJSON() {
-
-    if (!jsonData) {
-
-        alert(
-            'Nincs adatblokk betöltve.'
-        );
-
-        return;
-
-    }
-
-    const blob =
-        new Blob(
-            [
-                JSON.stringify(
-                    jsonData,
-                    null,
-                    4
-                )
-            ],
-            {
-                type:
-                'application/json'
-            }
-        );
-
-    const a =
-        document.createElement('a');
-
-    a.href =
-        URL.createObjectURL(blob);
-
-    a.download =
-        'pois.json';
-
-    a.click();
 
 }
 
@@ -872,7 +616,7 @@ setInterval(
 
 setInterval(
     checkAllConnections,
-    1000
+    15000
 );
 
 checkAllConnections();
