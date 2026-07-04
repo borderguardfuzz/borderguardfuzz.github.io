@@ -12,6 +12,35 @@
 <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.css" />
 
+<script>
+  function isStandalone() {
+    return window.matchMedia('(display-mode: standalone)').matches ||
+           window.navigator.standalone === true;
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    if (!isStandalone()) {
+        document.body.innerHTML = `
+            <div style="
+                display:flex;
+                justify-content:center;
+                align-items:center;
+                height:100vh;
+                font-family:Arial,sans-serif;
+                text-align:center;
+                padding:20px;
+                box-sizing:border-box;
+            ">
+                <div>
+                    <h1>Please install this app</h1>
+                    <p>This website can only be used when launched from your home screen.</p>
+                </div>
+            </div>
+        `;
+    }
+});
+</script>
+
 <style>
   :root {
     --blue-top: #7ec6f7;
@@ -257,6 +286,10 @@
 
   /* ---------- Toast ---------- */
 
+  .leaflet-bottom, leaflet-right {
+    display: none !important;
+  }
+
   #toast {
     position: fixed;
     left: 50%;
@@ -389,7 +422,7 @@ window.addEventListener('resize', () => {
   if (typeof map !== 'undefined') map.invalidateSize();
 });
 const map = L.map('map', { zoomControl: true }).setView([46.5661, 19.4273], 9);
-L.tileLayer('/assets/i/SORBITOL.png', {
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
   attribution: '&copy; KK',
   maxZoom: 19
 }).addTo(map);
