@@ -1,105 +1,844 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
-	"http://www.w3.org/TR/2000/REC-xhtml1-20000126/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
-    <head>
-        <meta http-equiv="content-type" content="text/html; charset=utf-8"/>
-        <meta name="robots" content="noindex, nofollow, noimageindex, notranslate, noai, nosnippet, noarchive"/>
-        <title> - Moving</title>
-        <style type="text/css">
-            body {
-                font-family: Arial;
-                font-size: 12px;
-                color: #000;
-                text-align: center;
-            }
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#1e78c8">
+<meta name=""robots" content="noindex,nofollow,noimageindex,noarchive,nosnippet">
 
-            div.clear {
-                clear: both;
-            }
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.css" />
 
-            div.err_main {
-                width: 970px;
-                margin: auto;
-            }
+<style>
+  :root {
+    --blue-top: #7ec6f7;
+    --blue-bottom: #1e78c8;
+    --blue-border: #1a5c96;
+    --panel-top: #fbfbfb;
+    --panel-bottom: #dcdcdc;
+    --border: #999999;
+    --text: #333333;
+    --app-height: 100vh;
+  }
 
-            div.left_closer {
-                float: left;
-                width: 148px;
-                height: 1px;
-            }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
-            div.content_middle {
-                float: left;
-                width: 820px;
-                margin-top: 95px;
-                text-align: left;
-            }
+  html, body {
+    margin: 0;
+    height: 100%;
+    font-family: "Trebuchet MS", "Helvetica Neue", Helvetica, Arial, sans-serif;
+    color: var(--text);
+    background: #eaeaea;
+    overflow: hidden;
+    overscroll-behavior: none;
+  }
 
-            a.logo_osk {
-                display: block;
-                float: left;
-                width: 49px;
-            }
+  button, .menu-item, .search-result { touch-action: manipulation; }
 
-            div.header_txt {
-                float: left;
-                width: auto;
-                color: #ff6600;
-                font-weight: bold;
-                padding: 32px 0px 0px 20px;
-            }
+  /* ---------- App shell ---------- */
 
-            div.err_title {
-                margin-top: 50px;
-                font-size: 30px;
-                font-weight: bold;
-                color: #ff6600;
-            }
+  #app {
+    display: flex;
+    flex-direction: column;
+    height: var(--app-height);
+    width: 100%;
+    overflow: hidden;
+  }
 
-            div.err_msg_01 {
-                font-size: 18px;
-                margin-top: 15px;
-            }
+  #map {
+    flex: 1 1 auto;
+    min-height: 0;
+    width: 100%;
+  }
 
-            div.err_msg_02 {
-                margin-top: 10px;
-            }
+  /* ---------- Top bar ---------- */
 
-            a.btn_back {
-                display: block;
-                margin: 40px 0px 0px 310px;
-            }
-        </style>
-    </head>
-    <body>
-        <div class="err_main">
-            <div class="left_closer">
-            <!-- -->
-            </div>
-            <div class="content_middle">
-                <a class="logo_osk" href="/" title="home">
-                    <img width="50" src="/assets/i/SORBITOL.png" title="home" alt="home" border="0"/>
-                </a>
-                <div class="header_txt">The day could be better...</div>
-                <div class="clear">
-                <!-- -->
-                </div>
-                <div class="err_title">I'm sorry</div>
-                <div class="err_msg_01">Your request could not be processed at the moment because of an ongoing migration to a new host.</div>
-                <div class="err_msg_02">
-                    This caused by Github and their Shi¯\_(ツ)_/¯ty commiting system. Troubleshoot, troubleshoot, troubleshoot, revision after revision and still gets:
-                    <br/>
-                    <img src=https://kephost.net/p/MjQ2NzMzOA.jpg"/>
-                    </br>
-                    I move some other projects to the new host and kill this website entirely.
-                    </br>
-                    Not sincerely,<br/>
-                    <strong>Sorbitol</strong>
-                    <br/>
-                    <br/>
-                    <br/>
-                </div>
-            </div>
+  #topBar {
+    position: relative;
+    z-index: 1000;
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: calc(10px + env(safe-area-inset-top)) 10px 10px;
+    background: linear-gradient(to bottom, var(--panel-top), var(--panel-bottom));
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  .search-wrap { position: relative; flex: 1 1 auto; min-width: 0; }
+
+  #searchInput {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 16px;
+    background: #ffffff;
+    color: var(--text);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.25);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+
+  #searchInput:focus {
+    outline: none;
+    border-color: var(--blue-bottom);
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.25), 0 0 4px rgba(30,120,200,0.6);
+  }
+
+  #searchResults {
+    display: none;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.35);
+    max-height: 45vh;
+    overflow-y: auto;
+    z-index: 1400;
+  }
+
+  .search-result {
+    padding: 11px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border-bottom: 1px solid #e2e2e2;
+  }
+  .search-result:last-child { border-bottom: none; }
+  .search-result:hover, .search-result:active {
+    background: linear-gradient(to bottom, #dcecfb, #bcdcf7);
+  }
+
+  #menuToggle {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    font-size: 19px;
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #menuDropdown {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: 10px;
+    margin-top: 6px;
+    min-width: 210px;
+    background: linear-gradient(to bottom, var(--panel-top), var(--panel-bottom));
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 #ffffff;
+    overflow: hidden;
+    z-index: 1300;
+  }
+  #menuDropdown.open { display: block; }
+
+  .menu-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 12px 14px;
+    border: none;
+    border-bottom: 1px solid #c9c9c9;
+    border-radius: 0;
+    background: transparent;
+    color: var(--text);
+    text-shadow: none;
+    box-shadow: none;
+    font-size: 14px;
+    font-weight: normal;
+    text-align: left;
+  }
+  .menu-item:last-child { border-bottom: none; }
+  .menu-item:hover, .menu-item:active { background: linear-gradient(to bottom, #dcecfb, #bcdcf7); }
+  .menu-item:disabled { opacity: 0.5; }
+  .menu-icon { font-size: 15px; width: 18px; text-align: center; }
+
+  /* ---------- Bottom route bar ---------- */
+
+  #routeBar {
+    display: none;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: linear-gradient(to bottom, var(--panel-top), var(--panel-bottom));
+    border-top: 1px solid var(--border);
+    box-shadow: 0 -2px 6px rgba(0,0,0,0.3);
+    z-index: 1000;
+  }
+  #routeBar.open { display: flex; }
+
+  #routeInfo { display: flex; flex-direction: column; min-width: 0; }
+  #routeDest {
+    font-weight: bold;
+    color: #2a5d8f;
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #routeStats { font-size: 12px; color: #555555; }
+  #endRouteBtn { flex: 0 0 auto; padding: 9px 14px; font-size: 13px; }
+
+  /* ---------- Buttons (base Web 2.0 glossy style, reused everywhere) ---------- */
+
+  button {
+    padding: 8px 12px;
+    border: 1px solid var(--blue-border);
+    border-radius: 6px;
+    cursor: pointer;
+    background: linear-gradient(to bottom, var(--blue-top) 0%, var(--blue-bottom) 100%);
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    text-shadow: 0 -1px 0 rgba(0,0,0,0.35);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6), 0 1px 2px rgba(0,0,0,0.3);
+  }
+  button:hover { background: linear-gradient(to bottom, #92d1fb 0%, #2685d4 100%); }
+  button:active { background: linear-gradient(to bottom, #1e78c8 0%, #7ec6f7 100%); box-shadow: inset 0 2px 4px rgba(0,0,0,0.35); }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  button.secondary {
+    background: linear-gradient(to bottom, #fdfdfd 0%, #d6d6d6 100%);
+    color: #2a5d8f;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+    border: 1px solid #aaaaaa;
+  }
+  button.secondary:hover { background: linear-gradient(to bottom, #ffffff 0%, #e2e2e2 100%); }
+
+  /* ---------- Popups ---------- */
+
+  .popup-title { font-weight: bold; margin: 0 0 4px; color: #2a5d8f; }
+  .popup-desc { margin: 0 0 8px; font-size: 13px; }
+  .popup-buttons { display: flex; gap: 6px; flex-wrap: wrap; }
+  .popup-route-btn { padding: 6px 10px; font-size: 12px; }
+
+  .location-pulse {
+    width: 26px;
+    height: 26px;
+    background: rgba(30, 120, 200, 0.25);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse {
+    0%   { transform: scale(0.3); opacity: 1; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+
+  .pin-form input[type="text"] {
+    width: 100%;
+    padding: 8px 9px;
+    margin-bottom: 6px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    font-family: inherit;
+    font-size: 16px;
+    box-shadow: inset 0 1px 3px rgba(0,0,0,0.2);
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .pin-form-buttons { display: flex; gap: 6px; }
+
+  /* ---------- Toast ---------- */
+
+  #toast {
+    position: fixed;
+    left: 50%;
+    top: calc(70px + env(safe-area-inset-top));
+    transform: translate(-50%, -8px);
+    z-index: 2000;
+    background: linear-gradient(to bottom, #4d4d4d, #2b2b2b);
+    color: #ffffff;
+    padding: 9px 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.15);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease, transform 0.25s ease;
+    max-width: 80vw;
+    text-align: center;
+  }
+  #toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ---------- Modal (replaces native alert/confirm) ---------- */
+
+  #modalOverlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.5);
+    z-index: 3000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  #modalOverlay.open { display: flex; }
+
+  .modal-box {
+    background: linear-gradient(to bottom, var(--panel-top), var(--panel-bottom));
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.45), inset 0 1px 0 #ffffff;
+    padding: 18px;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+  }
+  .modal-message { font-size: 14px; margin: 0 0 16px; color: var(--text); }
+  .modal-buttons { display: flex; gap: 8px; justify-content: center; }
+
+  /* ---------- Leaflet control skinning ---------- */
+
+  .leaflet-control-zoom a {
+    background: linear-gradient(to bottom, var(--panel-top), var(--panel-bottom)) !important;
+    color: #2a5d8f !important;
+    border: 1px solid var(--border) !important;
+    text-shadow: 0 1px 0 rgba(255,255,255,0.8);
+  }
+  .leaflet-control-zoom a:hover { background: linear-gradient(to bottom, #ffffff, #e2e2e2) !important; }
+
+  .leaflet-popup-content-wrapper {
+    background: linear-gradient(to bottom, var(--panel-top), var(--panel-bottom));
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.35), inset 0 1px 0 #ffffff;
+  }
+  .leaflet-popup-tip { background: var(--panel-bottom) !important; border: 1px solid var(--border); }
+  .leaflet-popup-content { margin: 10px 12px; font-family: inherit; color: var(--text); }
+  .leaflet-popup-close-button { color: #2a5d8f !important; font-weight: bold; }
+
+  .leaflet-routing-container { display: none !important; }
+</style>
+</head>
+<body>
+
+<div id="app">
+
+  <header id="topBar">
+    <div class="search-wrap">
+      <input id="searchInput" type="text" placeholder="Keresés" autocomplete="off">
+      <div id="searchResults"></div>
+    </div>
+
+    <button id="menuToggle" type="button" aria-label="Menu" aria-expanded="false">☰</button>
+
+    <div id="menuDropdown">
+      <button id="loadBtn" type="button" class="menu-item"><span class="menu-icon">📂</span>JSON betöltése</button>
+      <button id="addBtn" type="button" class="menu-item"><span class="menu-icon">📍</span>Gombostű leszúrás</button>
+      <button id="saveBtn" type="button" class="menu-item"><span class="menu-icon">💾</span>Friss JSON mentése</button>
+    </div>
+  </header>
+
+  <main id="map"></main>
+
+  <footer id="routeBar">
+    <div id="routeInfo">
+      <span id="routeDest"></span>
+      <span id="routeStats"></span>
+    </div>
+    <button id="endRouteBtn" type="button" class="secondary">Út befejezése</button>
+  </footer>
+
+</div>
+
+<div id="toast"></div>
+
+<div id="modalOverlay">
+  <div class="modal-box">
+    <p class="modal-message" id="modalMessage"></p>
+    <div class="modal-buttons" id="modalButtons"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet-routing-machine/3.2.12/leaflet-routing-machine.js"></script>
+
+<script>
+/*
+  Expected JSON shape:
+  {
+    "pois": [
+      { "id": 1, "title": "Some place", "description": "Optional text", "lat": 46.5661, "lng": 19.4273 }
+    ]
+  }
+*/
+
+function setAppHeight() {
+  document.documentElement.style.setProperty('--app-height', window.innerHeight + 'px');
+}
+setAppHeight();
+window.addEventListener('resize', () => {
+  setAppHeight();
+  if (typeof map !== 'undefined') map.invalidateSize();
+});
+const map = L.map('map', { zoomControl: true }).setView([46.5661, 19.4273], 9);
+L.tileLayer('/assets/i/SORBITOL.png', {
+  attribution: '&copy; KK',
+  maxZoom: 19
+}).addTo(map);
+let pins = [];
+let markers = [];
+let userMarker = null;
+let userPulse = null;
+let routingControl = null;
+let watchId = null;
+let tempMarker = null;
+let activeRoutePoiId = null;
+const loadBtn = document.getElementById('loadBtn');
+const clearBtn = document.getElementById('clearBtn');
+const addBtn = document.getElementById('addBtn');
+const saveBtn = document.getElementById('saveBtn');
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+const menuToggle = document.getElementById('menuToggle');
+const menuDropdown = document.getElementById('menuDropdown');
+const routeBar = document.getElementById('routeBar');
+const routeDest = document.getElementById('routeDest');
+const routeStats = document.getElementById('routeStats');
+const endRouteBtn = document.getElementById('endRouteBtn');
+const toast = document.getElementById('toast');
+let toastTimer = null;
+function setStatus(text) {
+  toast.textContent = text;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2600);
+}
+function showModal(message, { confirmText = 'OK', cancelText = null } = {}) {
+  return new Promise((resolve) => {
+    const overlay = document.getElementById('modalOverlay');
+    const msgEl = document.getElementById('modalMessage');
+    const btnsEl = document.getElementById('modalButtons');
+    msgEl.textContent = message;
+    btnsEl.innerHTML = '';
+    const close = (result) => {
+      overlay.classList.remove('open');
+      overlay.onclick = null;
+      resolve(result);
+    };
+    if (cancelText) {
+      const cancelBtn = document.createElement('button');
+      cancelBtn.type = 'button';
+      cancelBtn.className = 'secondary';
+      cancelBtn.textContent = cancelText;
+      cancelBtn.onclick = () => close(false);
+      btnsEl.appendChild(cancelBtn);
+    }
+    const okBtn = document.createElement('button');
+    okBtn.type = 'button';
+    okBtn.textContent = confirmText;
+    okBtn.onclick = () => close(true);
+    btnsEl.appendChild(okBtn);
+    overlay.onclick = (e) => { if (e.target === overlay && cancelText) close(false); };
+    overlay.classList.add('open');
+  });
+}
+const showAlert = (message) => showModal(message, { confirmText: 'OK' });
+const showConfirm = (message) => showModal(message, { confirmText: 'Delete', cancelText: 'Cancel' });
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#039;');
+}
+function clearMarkers() {
+  markers.forEach(m => map.removeLayer(m));
+  markers = [];
+}
+function renderPins(fit = false) {
+  clearMarkers();
+  pins.forEach(poi => {
+    const marker = L.marker([poi.lat, poi.lng]).addTo(map);
+    marker.poiId = poi.id;
+    marker.bindPopup(`
+      <div style="min-width:180px;">
+        <p class="popup-title">${escapeHTML(poi.title || 'Untitled')}</p>
+        ${poi.description ? `<p class="popup-desc">${escapeHTML(poi.description)}</p>` : ''}
+        <div class="popup-buttons">
+          <button class="popup-route-btn" onclick="routeTo(${JSON.stringify(poi.id)})">Útvonaltervezés</button>
+          <button class="popup-route-btn secondary" onclick="deletePin(${JSON.stringify(poi.id)})">Törlés</button>
         </div>
-    </body>
+      </div>
+    `);
+    markers.push(marker);
+  });
+  if (fit && pins.length) {
+    const group = L.featureGroup(markers);
+    map.fitBounds(group.getBounds().pad(0.2));
+  }
+}
+function loadJSON() {
+  const input = document.createElement('input');
+  input.type = 'file';
+  input.accept = '.json,application/json';
+  input.onchange = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      const data = JSON.parse(text);
+      if (!Array.isArray(data.pois)) {
+        throw new Error('JSON must have a "pois" array.');
+      }
+      pins = data.pois;
+      renderPins(true);
+      setStatus(`${pins.length} pin(s) loaded from ${file.name}.`);
+    } catch (err) {
+      console.error(err);
+      await showAlert('Could not load file: ' + err.message);
+    }
+  };
+  input.click();
+}
+async function clearPins() {
+  if (!pins.length) {
+    setStatus('No pins to delete.');
+    return;
+  }
+  const ok = await showConfirm('Delete all pins? This can’t be undone.');
+  if (!ok) return;
+  pins = [];
+  clearMarkers();
+  hideRoute();
+  setStatus('All pins deleted.');
+}
+async function deletePin(poiId) {
+  const ok = await showConfirm('Delete this pin?');
+  if (!ok) return;
+  pins = pins.filter(p => p.id !== poiId);
+  renderPins();
+  setStatus('Pin deleted.');
+  if (activeRoutePoiId === poiId) hideRoute();
+}
+function nextId() {
+  return pins.length ? Math.max(...pins.map(p => p.id)) + 1 : 1;
+}
+function startAddPin() {
+  if (tempMarker) return;
+  const center = map.getCenter();
+  tempMarker = L.marker(center, { draggable: true, opacity: 0.85 }).addTo(map);
+  tempMarker.bindPopup(`
+    <div class="pin-form" style="min-width:190px;">
+      <input type="text" id="tempPinName" placeholder="Gombostű neve" maxlength="80">
+      <div class="pin-form-buttons">
+        <button class="popup-route-btn" onclick="saveTempPin()">Mentés</button>
+        <button class="popup-route-btn secondary" onclick="cancelTempPin()">Mégsem</button>
+      </div>
+    </div>
+  `, { closeOnClick: false, closeButton: false }).openPopup();
+
+  addBtn.disabled = true;
+  setStatus('Húzd megfelelő helyre a gombostűt, nevezd el és mentsd el.');
+}
+async function saveTempPin() {
+  const input = document.getElementById('tempPinName');
+  const name = input ? input.value.trim() : '';
+
+  if (!name) {
+    await showAlert('Adj meg egy nevet mentés előtt.');
+    return;
+  }
+  const pos = tempMarker.getLatLng();
+  pins.push({
+    id: nextId(),
+    title: name,
+    description: '',
+    lat: pos.lat,
+    lng: pos.lng
+  });
+  map.removeLayer(tempMarker);
+  tempMarker = null;
+  addBtn.disabled = false;
+  renderPins();
+  setStatus(`Pin "${name}" saved.`);
+}
+function cancelTempPin() {
+  if (tempMarker) {
+    map.removeLayer(tempMarker);
+    tempMarker = null;
+  }
+  addBtn.disabled = false;
+  setStatus('Add pin cancelled.');
+}
+function onSearchInput() {
+  const q = searchInput.value.trim().toLowerCase();
+  searchResults.innerHTML = '';
+
+  if (!q) {
+    searchResults.style.display = 'none';
+    return;
+  }
+
+  const matches = pins.filter(p => (p.title || '').toLowerCase().includes(q)).slice(0, 8);
+
+  if (!matches.length) {
+    searchResults.style.display = 'none';
+    return;
+  }
+
+  matches.forEach(poi => {
+    const item = document.createElement('div');
+    item.className = 'search-result';
+    item.textContent = poi.title;
+    item.onclick = () => goToPin(poi.id);
+    searchResults.appendChild(item);
+  });
+
+  searchResults.style.display = 'block';
+}
+
+function goToPin(poiId) {
+  const poi = pins.find(p => p.id === poiId);
+  if (!poi) return;
+
+  map.setView([poi.lat, poi.lng], 16);
+
+  const marker = markers.find(m => m.poiId === poiId);
+  if (marker) marker.openPopup();
+
+  searchResults.style.display = 'none';
+  searchInput.value = '';
+}
+
+// ---------- Save ----------
+
+function saveJSON() {
+  const data = { pois: pins };
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'pins.json';
+  a.click();
+
+  URL.revokeObjectURL(url);
+  setStatus('JSON file saved to downloads.');
+}
+
+// ---------- Data hygiene: nothing here is ever written to localStorage, ----------
+// sessionStorage, or a cookie. Pin data only lives in memory for this tab.
+
+function purgePinData() {
+  pins = [];
+  clearMarkers();
+  hideRoute();
+  if (tempMarker) {
+    map.removeLayer(tempMarker);
+    tempMarker = null;
+  }
+}
+
+window.addEventListener('beforeunload', (e) => {
+  if (pins.length > 0) {
+    e.preventDefault();
+    e.returnValue = '';
+  }
+});
+
+window.addEventListener('pagehide', purgePinData);
+
+window.addEventListener('pageshow', (e) => {
+  if (e.persisted) location.reload();
+});
+
+// ---------- Menu ----------
+
+function toggleMenu(forceState) {
+  const open = typeof forceState === 'boolean' ? forceState : !menuDropdown.classList.contains('open');
+  menuDropdown.classList.toggle('open', open);
+  menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+menuToggle.addEventListener('click', (e) => {
+  e.stopPropagation();
+  searchResults.style.display = 'none';
+  toggleMenu();
+});
+
+searchInput.addEventListener('focus', () => toggleMenu(false));
+
+document.addEventListener('click', (e) => {
+  if (!e.target.closest('#menuDropdown') && !e.target.closest('#menuToggle')) toggleMenu(false);
+  if (!e.target.closest('.search-wrap')) searchResults.style.display = 'none';
+});
+
+loadBtn.addEventListener('click', () => { toggleMenu(false); loadJSON(); });
+addBtn.addEventListener('click', () => { toggleMenu(false); startAddPin(); });
+clearBtn.addEventListener('click', () => { toggleMenu(false); clearPins(); });
+saveBtn.addEventListener('click', () => { toggleMenu(false); saveJSON(); });
+searchInput.addEventListener('input', onSearchInput);
+
+// ---------- Live location ----------
+
+function startLocationTracking() {
+  if (!navigator.geolocation) {
+    setStatus('Geolocation not supported by this browser.');
+    return;
+  }
+
+  watchId = navigator.geolocation.watchPosition(
+    (position) => {
+      const { latitude: lat, longitude: lng } = position.coords;
+
+      if (!userMarker) {
+        userMarker = L.circleMarker([lat, lng], {
+          radius: 6,
+          color: '#fff',
+          weight: 2,
+          fillColor: '#1e78c8',
+          fillOpacity: 1
+        }).addTo(map);
+        userMarker.bindPopup('You are here');
+
+        const pulseIcon = L.divIcon({
+          className: '',
+          html: '<div class="location-pulse"></div>',
+          iconSize: [26, 26],
+          iconAnchor: [13, 13]
+        });
+        userPulse = L.marker([lat, lng], { icon: pulseIcon, interactive: false }).addTo(map);
+      } else {
+        userMarker.setLatLng([lat, lng]);
+        userPulse.setLatLng([lat, lng]);
+      }
+
+      if (routingControl) {
+        routingControl.spliceWaypoints(0, 1, L.latLng(lat, lng));
+      }
+    },
+    (err) => console.error('Geolocation error:', err),
+    { enableHighAccuracy: true, maximumAge: 0, timeout: 10000 }
+  );
+}
+
+// ---------- Routing ----------
+
+function formatDistance(m) {
+  return m >= 1000 ? (m / 1000).toFixed(1) + ' km' : Math.round(m) + ' m';
+}
+
+function formatDuration(s) {
+  const totalMin = Math.round(s / 60);
+  if (totalMin < 60) return totalMin + ' min';
+  return Math.floor(totalMin / 60) + ' h ' + (totalMin % 60) + ' min';
+}
+
+// Maps an LRM instruction "type" to a simple directional glyph.
+// Matched by substring rather than exact string so small naming
+// differences between router/formatter versions don't break the icon.
+function turnIcon(type) {
+  const t = (type || '').toLowerCase();
+  if (t.includes('sharpright')) return '↘';
+  if (t.includes('slightright')) return '↗';
+  if (t.includes('right')) return '→';
+  if (t.includes('sharpleft')) return '↙';
+  if (t.includes('slightleft')) return '↖';
+  if (t.includes('left')) return '←';
+  if (t.includes('turnaround') || t.includes('uturn')) return '↩';
+  if (t.includes('roundabout')) return '⟳';
+  if (t.includes('destination') || t.includes('arriv')) return '🏁';
+  if (t.includes('waypoint') || t.includes('via')) return '📍';
+  return '↑';
+}
+
+// Shows the *next* maneuver (turn/continue/arrive) instead of the
+// destination name, using the instruction list the router returns.
+// Since the route is recalculated from the live GPS fix on every
+// position update, "the next maneuver" here effectively means
+// "the next maneuver from wherever you are right now".
+function updateRouteBar(route) {
+  const instructions = route.instructions || [];
+
+  if (instructions.length === 0) {
+    routeDest.textContent = 'Calculating route…';
+    routeStats.textContent = '';
+    return;
+  }
+
+  if (instructions.length === 1) {
+    // Nothing left but the arrival instruction.
+    routeDest.textContent = turnIcon(instructions[0].type) + ' ' + (instructions[0].text || 'Megérkeztél a célhoz.');
+    routeStats.textContent = '';
+    return;
+  }
+
+  const upcoming = instructions[1];
+  const distanceToTurn = instructions[0].distance;
+
+  routeDest.textContent = turnIcon(upcoming.type) + ' ' + upcoming.text;
+  routeStats.textContent = 'in ' + formatDistance(distanceToTurn) +
+    ' · ' + formatDistance(route.summary.totalDistance) + ' left';
+}
+
+function routeTo(poiId) {
+  const poi = pins.find(p => p.id === poiId);
+  if (!poi) return;
+
+  if (!userMarker) {
+    setStatus('Waiting for your location — allow location access and try again.');
+    return;
+  }
+
+  hideRoute();
+  activeRoutePoiId = poi.id;
+
+  const start = userMarker.getLatLng();
+
+  routingControl = L.Routing.control({
+    waypoints: [
+      L.latLng(start.lat, start.lng),
+      L.latLng(poi.lat, poi.lng)
+    ],
+    routeWhileDragging: false,
+    addWaypoints: false,
+    draggableWaypoints: false,
+    show: false,
+    router: L.Routing.osrmv1({ serviceUrl: 'https://router.project-osrm.org/route/v1' })
+  }).addTo(map);
+
+  routingControl.on('routesfound', (e) => {
+    updateRouteBar(e.routes[0]);
+  });
+
+  routingControl.on('routingerror', () => setStatus('Could not calculate a route.'));
+
+  routeBar.classList.add('open');
+  requestAnimationFrame(() => map.invalidateSize());
+}
+
+function hideRoute() {
+  if (routingControl) {
+    map.removeControl(routingControl);
+    routingControl = null;
+  }
+  activeRoutePoiId = null;
+  routeBar.classList.remove('open');
+  requestAnimationFrame(() => map.invalidateSize());
+}
+
+endRouteBtn.addEventListener('click', hideRoute);
+
+startLocationTracking();
+</script>
+</body>
 </html>
