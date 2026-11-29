@@ -110,7 +110,7 @@ div.head div.smallmenu ul li a b {display: block; float: left; clear: none; widt
 div.head div.smallmenu ul li.active {margin: 0px -100px 0px -100px; padding: 0px 100px 0px 100px; background: url('/assets/i/head_smallmenu.png') center 0px no-repeat; z-index: 1;}
 div.head div.smallmenu ul li.active a {color: #fff;}
 div.head div.smallmenu ul li.basket {position:absolute; right:-300px;}
-div.head div.smallmenu ul li.basket a {padding-left: 16px; color: #ff5b00; background: url('/assets/i/head_smallmenu.png') 0px -87px no-repeat;}
+div.head div.smallmenu ul li.basket a {padding-left: 16px; color: #ff5b00;}
 div.head div.smallmenu ul li.lang a {width: 46px; color: #fff; background: url('/assets/i/head_smallmenu.png') 0px -190px no-repeat;}
 div.head div.smallmenu ul li.lang a b {width: 46px; padding-left: 0px; padding-right: 0px; text-align: center;}
 div.head div.smallmenu ul li.accessibility a {width: 36px; color: #fff; background: url('/assets/i/head_smallmenu.png') -92px -186px no-repeat;}
