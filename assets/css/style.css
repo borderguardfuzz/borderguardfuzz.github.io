@@ -315,10 +315,10 @@ div.cont div.mainPromoRotator.light-theme ul.menuItems li {background: transpare
 div.cont div.mainPromoRotator.dark-theme ul.menuItems li.active {background: transparent url(/assets/i/bg_mainpromo-menuitems.png) no-repeat center 0; }
 div.cont div.mainPromoRotator.light-theme ul.menuItems li.active {background: transparent url(/assets/i/bg_mainpromo-menuitems-light.png) no-repeat center 0; }
 
-div.cont div.mainPromoRotator .description {position: absolute; top: 33px;left: 219px; }
-div.cont div.mainPromoRotator .description h3.title {color: #fee703;font-weight: bold;font-size: 31px;}
-div.cont div.mainPromoRotator .description h3.subtitle {color: #009ee0;font-size: 20px;margin:8px 20px 0px 20px}
-div.cont div.mainPromoRotator .description p.properties {font-size:12px;color:#fff;margin: 7px 20px 0px 20px;}
+div.cont div.mainPromoRotator div.description {position: absolute; top: 33px;left: 219px; }
+div.cont div.mainPromoRotator div.description h3.title {color: #fee703;font-weight: bold;font-size: 31px;}
+div.cont div.mainPromoRotator div.description h3.subtitle {color: #009ee0;font-size: 20px;margin:8px 20px 0px 20px}
+div.cont div.mainPromoRotator div.description p.properties {font-size:12px;color:#fff;margin: 7px 20px 0px 20px;}
 /* /mainpromo */
 
 /* indexpromo */
