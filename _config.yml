@@ -1,0 +1,21 @@
+title: Timon
+author: borderguardfuzz
+# email: your-email@domain.com
+description: > # this means to ignore newlines until "twitter_username:"
+  borderguardfuzz
+
+# social links
+# twitter_username:
+# github_username:
+rss: rss
+
+show_excerpts: false # set to true to show excerpts on the homepage
+
+# Minima date format
+# refer to http://shopify.github.io/liquid/filters/date/ if you want to customize this
+minima:
+  date_format: "%b %-d, %Y"
+
+plugins:
+ - jekyll-feed
+ - jekyll-seo-tag
