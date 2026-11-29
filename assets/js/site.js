@@ -374,12 +374,12 @@ var site = function() {
 						} else if (pos + sm.width() + 130 > 940) {
 							pos = pos - ((pos + sm.width() + 130) - 940);
 						}
-						if (pos + sm.width() < $(this).offset().left - $('div.head div.menu').offset().left + $(this).innerWidth()+10) {
-							pos += 40;
-						}
-//						sm.css({left: pos});
-//						sm.find('div.submenu-end').css({right: -10});
-//						sm.addClass('col' + Math.floor(sm.width() / 188));
+//						if (pos + sm.width() < $(this).offset().left - $('div.head div.menu').offset().left + $(this).innerWidth()+10) {
+//							pos += 40;
+//						}
+						sm.css({left: pos});
+						sm.find('div.submenu-end').css({right: -10});
+						sm.addClass('col' + Math.floor(sm.width() / 188));
 					}
 
 					$(this).mouseenter(function(e) {
