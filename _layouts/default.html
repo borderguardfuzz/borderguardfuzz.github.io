@@ -1,20 +1,74 @@
-<!DOCTYPE html>
-<html lang="{{ page.lang | default: site.lang | default: "en" }}">
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="multi" lang="multi">
 
-  {%- include head.html -%}
+{%- include head.html -%}
 
-  <body>
+<body class="indexpage">
+  <!--[if lt IE 7]><div id="browser"></div><![endif]-->
+  <!-- container -->
+  <div class="container">
 
     {%- include header.html -%}
 
-    <main class="page-content" aria-label="Content">
-      <div class="wrapper">
-        {{ content }}
-      </div>
-    </main>
+    <!-- cont -->
+    <div class="cont">
+
+      {{ content }}
+
+    </div>
+    <script type="text/javascript">
+      if (loggedIn) {
+        $('div.loginbox.notloggedin').hide();
+        $('div.loginbox.loggedin').removeClass('hidden');
+        $('div.loggedin-topbox').removeClass('hidden');
+      }
+    </script>
+    <!-- /cont -->
+
+    <div class="clearboth footkeeper"></div>
 
     {%- include footer.html -%}
 
-  </body>
+  </div>
+  <!-- /container -->
 
+  <!-- popuwrp -->
+  <div id="popupwrp">
+    <div class="imageBox popup">
+      <div class="viewer">
+        <a class="close" href="#">Close</a>
+        <a class="prev" href="#">Previous</a>
+        <div class="info">
+          <div class="image">
+            <div class="rounded"><img class="rounded" src="/assets/i/none.gif" alt="">
+              <div class="tl"></div>
+              <div class="bl"></div>
+              <div class="tr"></div>
+              <div class="br"></div>
+            </div>
+          </div>
+          <span class="description"></span>
+          <span class="title"></span>
+        </div>
+        <a class="next" href="#">Next</a>
+        <span class="counter"></span>
+      </div>
+    </div>
+    <div class="videoBox popup">
+      <div class="viewer">
+        <a class="close" href="#">Close</a>
+        <a class="prev" href="#">Previous</a>
+        <div class="info">
+          <div class="video">
+            <div id="flashcontent"></div>
+          </div>
+          <span class="title"></span>
+        </div>
+        <a class="next" href="#">Next</a>
+      </div>
+    </div>
+  </div>
+  <!-- /popuwrp -->
+
+</body>
 </html>

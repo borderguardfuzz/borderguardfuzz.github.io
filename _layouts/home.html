@@ -1,34 +1,82 @@
 ---
 layout: default
+robots: nonidex, nofollow, noimageindex
+title: home
 ---
 
-<div class="home">
-  {%- if page.title -%}
-    <h1 class="page-heading">{{ page.title }}</h1>
-  {%- endif -%}
+<script type="text/javascript">
+	$(document).ready(function(){
+		$('div.mainPromoRotator').mainPromoRotator();
+	});
+</script>
 
-  {{ content }}
+<div class="mainPromoRotator light-theme">
+	<span class="mask maskTop">&nbsp;</span>
+	<span class="mask maskBottom">&nbsp;</span>
+	<div class="promos">
+		<ul>
+			<li data-delay="0" class="light-theme">
+				<a href="/" class="lnkMore"><span>Details</span></a>
+				<img src="/assets/banner/_index_promo.jpg" alt="" class="promoImage"/>
+			</li>
+		</ul>
+	</div>
+	<div class="menuItemsContainer">
+		<ul class="menuItems">
+			<li><a href="#">mainpromobox itemtitle</a></li>
+		</ul>
+	</div>
+</div>
 
-  {%- if site.posts.size > 0 -%}
-    <h2 class="post-list-heading">{{ page.list_title | default: "Posts" }}</h2>
-    <ul class="post-list">
-      {%- for post in site.posts -%}
-      <li>
-        {%- assign date_format = site.minima.date_format | default: "%b %-d, %Y" -%}
-        <span class="post-meta">{{ post.date | date: date_format }}</span>
-        <h3>
-          <a class="post-link" href="{{ post.url | relative_url }}">
-            {{ post.title | escape }}
-          </a>
-        </h3>
-        {%- if site.show_excerpts -%}
-          {{ post.excerpt }}
-        {%- endif -%}
-      </li>
-      {%- endfor -%}
-    </ul>
+<div class="loginbox notloggedin">
+	<h3 class="iconed-black">Smart World<span></span></h3>
+	<hr/>
+	<ul>
+		<li><a href="#">What is Smart World?</a></li>
+		<li><a href="#">Getting started</a></li>
+		<li><a href="#">FAQ</a></li>
+	</ul>
+	<hr/>
+	<h3 class="iconed-black">Sign in <span></span></h3>
+	<hr/>
+		
+</div>
+	
+<div class="loginbox loggedin hidden">
+	<h3><span class="black">Signed in</span></h3>
+	<a class="bttn" href="/">Log off</a>
+	<hr/>
+	<ul>
+		<li><a href="/">Smart World homepage</a></li>
+    <li><a href="/">User details</a></li>
+    <li><a href="/">Log off</a></li>
+  </ul>
+	<hr/>
+</div>
 
-    <p class="rss-subscribe">subscribe <a href="{{ "/feed.xml" | relative_url }}">via RSS</a></p>
-  {%- endif -%}
+<div class="indexPromo wide">
 
+</div>
+
+<div class="sideBar">
+	
+</div>
+
+<script type="text/javascript">
+	$(document).ready(function(){
+		$('div.promoCarousel').jcarousel();
+	});
+</script>
+
+<div class="promoCarousel">
+	<ul class="promos">
+		<li class="imagePromo">
+			<a href="/"><h2>item</h2></a>
+			<a href="/"><img src="/assets/thumbnail/125x88/001/001.jpg" alt="" class="promoImage"/></a>
+			<div class="textContent">
+	  		<p>item description</p>
+		  </div>
+      <a href="/" class="btnMore">Details</a>
+		</li>
+	</ul>
 </div>

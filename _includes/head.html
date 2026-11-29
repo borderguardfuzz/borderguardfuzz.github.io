@@ -1,49 +1,51 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
-<html xmlns="http://www.w3.org/1999/xhtml" xml:lang="multi" lang="multi">
 <head>
-	<base href="/"/>
-	<title></title>
-	<meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
-	<meta http-equiv="X-UA-Compatible" content="IE=9"/>
-	<meta http-equiv="content-language" content="multi"/>
-	<meta name="owner" content="borderguardfuzz"/>
-	<meta name="generator" content="borderguardfuzz"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, minimum-scale=1.0, target-densitydpi=device-dpi, user-scalable=no"/>
-  
+	<base href="/" />
+	<title>{ page.title }</title>
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+	<meta http-equiv="X-UA-Compatible" content="IE=9" />
+	<meta http-equiv="content-language" content="multi" />
+	<meta name="owner" content="borderguardfuzz" />
+	<meta name="generator" content="borderguardfuzz" />
+	<meta name="viewport"
+		content="width=device-width, initial-scale=1.0, minimum-scale=1.0, target-densitydpi=device-dpi, user-scalable=no" />
+
 	<!--DEFAULT CONFIG VVV-->
 	<!--meta name="robots" content="noindex, nofollow, noimageindex, nosnippet, noarchive"/-->
-  <!--SET BY PAGE CONFIG VVV-->
-	<meta name="robots" content="{ page.robots }"/>
+	<!--SET BY PAGE CONFIG VVV-->
+	<meta name="robots" content="{ page.robots }" />
 
 	<script type="text/javascript">
-    var loggedIn = false;
-    loggedIn = (document.cookie.indexOf("auth0session") >= 0);
-  </script>
-  
-  {%- seo -%}
-	<link type="image/x-icon" href="{{ "/assets/i/favicon.ico" | relative_url }}" rel="icon"/>
-	<link type="image/x-icon" href="{{ "/assets/i/favicon.ico" | relative_url }}" rel="shortcut icon"/>
-	<link type="text/css" href="{{ "/assets/css/style.css" | relative_url }}" rel="stylesheet" media="screen"/>
-	<link type="text/css" href="{{ "/assets/css/style_campaigns.css" | relative_url }}" rel="stylesheet" media="screen"/>
-	<link type="text/css" href="{{ "/assets/gm/css/modules.min.css" | relative_url }}" rel="stylesheet" media="screen"/>
-	<link type="text/css" href="{{ "/assets/css/jquery-UI/start/jquery-ui-1.8.1.custom.css" | relative_url }}" rel="stylesheet"/>
+		var loggedIn = false;
+		loggedIn = (document.cookie.indexOf("auth0session") >= 0);
+	</script>
+
+	{%- seo -%}
+	<link type="image/x-icon" href="{{ " /assets/i/favicon.ico" | relative_url }}" rel="icon" />
+	<link type="image/x-icon" href="{{ " /assets/i/favicon.ico" | relative_url }}" rel="shortcut icon" />
+	<link type="text/css" href="{{ " /assets/css/style.css" | relative_url }}" rel="stylesheet" media="screen" />
+	<link type="text/css" href="{{ " /assets/css/style_campaigns.css" | relative_url }}" rel="stylesheet"
+		media="screen" />
+	<link type="text/css" href="{{ " /assets/gm/css/modules.min.css" | relative_url }}" rel="stylesheet"
+		media="screen" />
+	<link type="text/css" href="{{ " /assets/css/jquery-UI/start/jquery-ui-1.8.1.custom.css" | relative_url }}"
+		rel="stylesheet" />
 	<!--[if IE 7]><link type="text/css" href="{{ "/assets/css/style_ie7bugfix.css" | relative_url }}" rel="stylesheet" /><![endif]-->
 	<!--[if lt IE 7]><link type="text/css" href="{{ "/assets/css/style_ie6bugfix.css" | relative_url }}" rel="stylesheet" /><![endif]-->
 	<!--[if IE 8]><link type="text/css" href="{{ "/assets/css/style_ie8bugfix.css" | relative_url }}" rel="stylesheet" /><![endif]-->
-	
-  {%- feed_meta -%}
-  {%- if jekyll.environment == 'production' and site.google_analytics -%}
-    {%- include google-analytics.html -%}
-  {%- endif -%}
 
-  <script type="text/javascript" src="{{ "/assets/js/thirdparty.js" | relative_url }}"></script>
-	<script type="text/javascript" src="{{ "/assets/gm/js/modules.js" | relative_url }}"></script>
-	<script type="text/javascript" src="{{ "/assets/js/site.js" | relative_url }}"></script>
-	
+	{%- feed_meta -%}
+	{%- if jekyll.environment == 'production' and site.google_analytics -%}
+	{%- include google-analytics.html -%}
+	{%- endif -%}
+
+	<script type="text/javascript" src="{{ " /assets/js/thirdparty.js" | relative_url }}"></script>
+	<script type="text/javascript" src="{{ " /assets/gm/js/modules.js" | relative_url }}"></script>
+	<script type="text/javascript" src="{{ " /assets/js/site.js" | relative_url }}"></script>
+
 	<script type="text/javascript">
-    if (document.location.pathname == "/" && (startPage = getCookie("startPage")) && getCookie('redirected') == '') {
-      setCookie('redirected', 1, null, '/');
-      document.location = startPage+"?startPage=1";
-    }
+		if (document.location.pathname == "/" && (startPage = getCookie("startPage")) && getCookie('redirected') == '') {
+			setCookie('redirected', 1, null, '/');
+			document.location = startPage + "?startPage=1";
+		}
 	</script>
 </head>
