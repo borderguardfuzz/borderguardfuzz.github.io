@@ -315,18 +315,10 @@ div.cont div.mainPromoRotator.light-theme ul.menuItems li {background: transpare
 div.cont div.mainPromoRotator.dark-theme ul.menuItems li.active {background: transparent url(/assets/i/bg_mainpromo-menuitems.png) no-repeat center 0; }
 div.cont div.mainPromoRotator.light-theme ul.menuItems li.active {background: transparent url(/assets/i/bg_mainpromo-menuitems-light.png) no-repeat center 0; }
 
-div.cont div.mainPromoRotator li.basket {background: transparent url(/assets/i/bg/basket_front_promo_bg.jpg) no-repeat center 0; }
-div.cont div.mainPromoRotator li.basket .device-image {position: absolute; top: 33px;left: 63px; }
-div.cont div.mainPromoRotator li.basket .description {position: absolute; top: 33px;left: 219px; }
-div.cont div.mainPromoRotator li.basket .description h3.title {color: #fee703;font-weight: bold;font-size: 31px;}
-div.cont div.mainPromoRotator li.basket .description h3.subtitle {color: #009ee0;font-size: 20px;margin:8px 20px 0px 20px}
-div.cont div.mainPromoRotator li.basket .description h3.product {color: #009ee0;font-size: 20px;margin:14px 20px 0px 20px;font-size: 31px;}
-div.cont div.mainPromoRotator li.basket .description h3 a.manufacturer {color: #009ee0;font-weight: bold;}
-div.cont div.mainPromoRotator li.basket .description h3 a.model {color: #009ee0;}
-div.cont div.mainPromoRotator li.basket .description p.price {line-height: 30px;}
-div.cont div.mainPromoRotator li.basket .description p.price > span {color: #fee703;font-size: 40px;}
-div.cont div.mainPromoRotator li.basket .description a.details {width: 161px;height: 44px;text-indent: -9999px;display: block;background: url("/assets/i/buttons/btn_look_big_orange3_hu.png") 0px 0px no-repeat;position: absolute;top: 170px;left: 301px;}
-div.cont div.mainPromoRotator li.basket .description p.properties {font-size:12px;color:#fff;margin: 7px 20px 0px 20px;}
+div.cont div.mainPromoRotator .description {position: absolute; top: 33px;left: 219px; }
+div.cont div.mainPromoRotator .description h3.title {color: #fee703;font-weight: bold;font-size: 31px;}
+div.cont div.mainPromoRotator .description h3.subtitle {color: #009ee0;font-size: 20px;margin:8px 20px 0px 20px}
+div.cont div.mainPromoRotator .description p.properties {font-size:12px;color:#fff;margin: 7px 20px 0px 20px;}
 /* /mainpromo */
 
 /* indexpromo */
