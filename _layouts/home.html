@@ -78,13 +78,15 @@ robots: noindex, nofollow, noimageindex
 
 <div class="promoCarousel">
 	<ul class="promos">
+		{% for post in collections.posts %}
 		<li class="imagePromo">
-			<a href="/"><h2>item</h2></a>
-			<a href="/"><img src="/assets/thumbnail/125x88/001/001.jpg" alt="" class="promoImage"/></a>
+			<a href="{{ post.url }}"><h2>{{ post.title }}</h2></a>
+			<a href="{{ post.url }}"><img src="{{ post.image125x88 }}" alt="" class="promoImage"/></a>
 			<div class="textContent">
-	  		<p>item description</p>
+	  		<p>{{ post.description }}</p>
 		  </div>
-      <a href="/" class="btnMore">Details</a>
+      <a href="{{ post.url }}" class="btnMore">Read</a>
 		</li>
+		{% endfor %}
 	</ul>
 </div>
