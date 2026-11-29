@@ -9,72 +9,11 @@ layout: default
   <p>Please check back later, if the error persists, please contact the administrator.</p>
 </div>
 
-
-
-<div id="jekyll-debug">
-  <div class="debug-header">
-    <span>● LIVE DEBUG CONSOLE</span>
-    <button onclick="document.getElementById('jekyll-debug').remove()">
-      ×
-    </button>
-  </div>
-
-  <div class="debug-content">
+<div class="debug-content">
     <div id="debug-status">Collecting diagnostics...</div>
     <pre id="debug-output"></pre>
   </div>
 </div>
-
-<style>
-#jekyll-debug {
-  position: fixed;
-  bottom: 15px;
-  right: 15px;
-  width: min(480px, calc(100vw - 30px));
-  max-height: 65vh;
-  overflow: auto;
-  z-index: 999999;
-  background: #101318;
-  color: #d5e6dc;
-  border: 1px solid #34443b;
-  border-radius: 8px;
-  font: 12px/1.6 monospace;
-  box-shadow: 0 5px 30px #0009;
-}
-
-.debug-header {
-  display: flex;
-  justify-content: space-between;
-  padding: 10px 14px;
-  background: #1b2922;
-  color: #00ff90;
-  position: sticky;
-  top: 0;
-}
-
-.debug-header button {
-  background: none;
-  color: white;
-  border: 0;
-  cursor: pointer;
-  font-size: 18px;
-}
-
-.debug-content {
-  padding: 12px;
-}
-
-#debug-status {
-  color: #00ff90;
-  margin-bottom: 8px;
-}
-
-#debug-output {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-  margin: 0;
-}
-</style>
 
 <script>
 (() => {
@@ -112,14 +51,6 @@ layout: default
           performance.now()
         ).toFixed(2) + " ms",
 
-        "DNS lookup": nav
-          ? (nav.domainLookupEnd - nav.domainLookupStart).toFixed(2) + " ms"
-          : "N/A",
-
-        "TCP connection": nav
-          ? (nav.connectEnd - nav.connectStart).toFixed(2) + " ms"
-          : "N/A",
-
         "TLS handshake": nav && nav.secureConnectionStart
           ? (nav.connectEnd - nav.secureConnectionStart).toFixed(2) + " ms"
           : "N/A",
@@ -131,28 +62,6 @@ layout: default
         "Response download": nav
           ? (nav.responseEnd - nav.responseStart).toFixed(2) + " ms"
           : "N/A",
-
-        "DOM processing": nav
-          ? (nav.domComplete - nav.responseEnd).toFixed(2) + " ms"
-          : "N/A",
-
-        "DOM interactive": nav
-          ? nav.domInteractive.toFixed(2) + " ms"
-          : "N/A",
-
-        "Load event": nav
-          ? nav.loadEventEnd.toFixed(2) + " ms"
-          : "N/A"
-      },
-
-      "BROWSER": {
-        UserAgent: navigator.userAgent,
-        Language: navigator.language,
-        Platform: navigator.platform,
-        Online: navigator.onLine,
-        CookiesEnabled: navigator.cookieEnabled,
-        Screen: screen.width + "x" + screen.height,
-        Viewport: innerWidth + "x" + innerHeight
       },
 
       "NETWORK": {
