@@ -80,10 +80,10 @@ robots: noindex, nofollow, noimageindex
 	<ul class="promos">
 		{% for post in site.posts %}
 		<li class="imagePromo">
-			<a href="{{ post.url }}"><h2>{{ post.title }}</h2></a>
+			<a href="{{ post.url }}"><h2>{{ post.title | strip_html | truncate: 30 }}</h2></a>
 			<a href="{{ post.url }}"><img src="{{ post.image125x88 }}" alt="" class="promoImage"/></a>
 			<div class="textContent">
-	  		<p>{{ post.description }}</p>
+	  		<p>{{ post.description | strip_html | truncate: 100 }}</p>
 		  </div>
       		<a href="{{ post.url }}" class="btnMore">Read</a>
 		</li>
