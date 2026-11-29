@@ -8,3 +8,251 @@ layout: default
   <p><strong>The resource you are looking for could not be found.</strong></p>
   <p>Please check back later, if the error persists, please contact the administrator.</p>
 </div>
+
+
+
+<div id="jekyll-debug">
+  <div class="debug-header">
+    <span>● LIVE DEBUG CONSOLE</span>
+    <button onclick="document.getElementById('jekyll-debug').remove()">
+      ×
+    </button>
+  </div>
+
+  <div class="debug-content">
+    <div id="debug-status">Collecting diagnostics...</div>
+    <pre id="debug-output"></pre>
+  </div>
+</div>
+
+<style>
+#jekyll-debug {
+  position: fixed;
+  bottom: 15px;
+  right: 15px;
+  width: min(480px, calc(100vw - 30px));
+  max-height: 65vh;
+  overflow: auto;
+  z-index: 999999;
+  background: #101318;
+  color: #d5e6dc;
+  border: 1px solid #34443b;
+  border-radius: 8px;
+  font: 12px/1.6 monospace;
+  box-shadow: 0 5px 30px #0009;
+}
+
+.debug-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 14px;
+  background: #1b2922;
+  color: #00ff90;
+  position: sticky;
+  top: 0;
+}
+
+.debug-header button {
+  background: none;
+  color: white;
+  border: 0;
+  cursor: pointer;
+  font-size: 18px;
+}
+
+.debug-content {
+  padding: 12px;
+}
+
+#debug-status {
+  color: #00ff90;
+  margin-bottom: 8px;
+}
+
+#debug-output {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+</style>
+
+<script>
+(() => {
+  const output = document.getElementById("debug-output");
+  const status = document.getElementById("debug-status");
+
+  const start = performance.timeOrigin;
+
+  function getDiagnostics() {
+    const nav = performance.getEntriesByType("navigation")[0];
+    const resources = performance.getEntriesByType("resource");
+
+    const data = {
+      "PAGE INFORMATION": {
+        URL: location.href,
+        Path: location.pathname,
+        Query: location.search || "None",
+        Hash: location.hash || "None",
+        Protocol: location.protocol,
+        Referrer: document.referrer || "Direct access",
+        Timestamp: new Date().toISOString()
+      },
+
+      "HTTP INFORMATION": {
+        "Document HTTP status": nav
+          ? nav.responseStatus
+          : "Unavailable",
+        "Navigation type": nav
+          ? nav.type
+          : "Unknown"
+      },
+
+      "PERFORMANCE": {
+        "Page elapsed time": (
+          performance.now()
+        ).toFixed(2) + " ms",
+
+        "DNS lookup": nav
+          ? (nav.domainLookupEnd - nav.domainLookupStart).toFixed(2) + " ms"
+          : "N/A",
+
+        "TCP connection": nav
+          ? (nav.connectEnd - nav.connectStart).toFixed(2) + " ms"
+          : "N/A",
+
+        "TLS handshake": nav && nav.secureConnectionStart
+          ? (nav.connectEnd - nav.secureConnectionStart).toFixed(2) + " ms"
+          : "N/A",
+
+        "Server response (TTFB)": nav
+          ? (nav.responseStart - nav.requestStart).toFixed(2) + " ms"
+          : "N/A",
+
+        "Response download": nav
+          ? (nav.responseEnd - nav.responseStart).toFixed(2) + " ms"
+          : "N/A",
+
+        "DOM processing": nav
+          ? (nav.domComplete - nav.responseEnd).toFixed(2) + " ms"
+          : "N/A",
+
+        "DOM interactive": nav
+          ? nav.domInteractive.toFixed(2) + " ms"
+          : "N/A",
+
+        "Load event": nav
+          ? nav.loadEventEnd.toFixed(2) + " ms"
+          : "N/A"
+      },
+
+      "BROWSER": {
+        UserAgent: navigator.userAgent,
+        Language: navigator.language,
+        Platform: navigator.platform,
+        Online: navigator.onLine,
+        CookiesEnabled: navigator.cookieEnabled,
+        Screen: screen.width + "x" + screen.height,
+        Viewport: innerWidth + "x" + innerHeight
+      },
+
+      "NETWORK": {
+        Connection: navigator.connection
+          ? navigator.connection.effectiveType
+          : "Unavailable",
+
+        Downlink: navigator.connection
+          ? navigator.connection.downlink + " Mbps"
+          : "Unavailable",
+
+        ResourcesLoaded: resources.length
+      },
+
+      "JAVASCRIPT ERRORS": window.__debugErrors,
+
+      "FAILED REQUESTS": window.__failedRequests
+    };
+
+    output.textContent = JSON.stringify(data, null, 2);
+
+    if (nav && nav.responseStatus) {
+      status.textContent =
+        "HTTP " + nav.responseStatus + " | Diagnostics active";
+      status.style.color =
+        nav.responseStatus >= 400 ? "#ff5555" : "#00ff90";
+    } else {
+      status.textContent = "Diagnostics active | HTTP status unavailable";
+    }
+  }
+
+  window.__debugErrors = [];
+  window.__failedRequests = [];
+
+  window.addEventListener("error", (event) => {
+    window.__debugErrors.push({
+      message: event.message,
+      file: event.filename,
+      line: event.lineno,
+      column: event.colno
+    });
+    getDiagnostics();
+  });
+
+  window.addEventListener("unhandledrejection", (event) => {
+    window.__debugErrors.push({
+      type: "Unhandled Promise Rejection",
+      message: String(event.reason)
+    });
+    getDiagnostics();
+  });
+
+  window.addEventListener("online", getDiagnostics);
+  window.addEventListener("offline", getDiagnostics);
+
+  // Capture failed fetch requests
+  const originalFetch = window.fetch;
+
+  window.fetch = async (...args) => {
+    try {
+      const response = await originalFetch(...args);
+
+      if (!response.ok) {
+        window.__failedRequests.push({
+          url: String(args[0]),
+          status: response.status,
+          statusText: response.statusText
+        });
+        getDiagnostics();
+      }
+
+      return response;
+    } catch (error) {
+      window.__failedRequests.push({
+        url: String(args[0]),
+        error: error.message
+      });
+      getDiagnostics();
+      throw error;
+    }
+  };
+
+  // Capture failed images, scripts, stylesheets, etc.
+  window.addEventListener("error", (event) => {
+    if (event.target !== window && event.target.src ||
+        event.target && event.target.href) {
+      window.__failedRequests.push({
+        resource: event.target.src || event.target.href,
+        error: "Resource failed to load"
+      });
+      getDiagnostics();
+    }
+  }, true);
+
+  if (document.readyState === "complete") {
+    getDiagnostics();
+  } else {
+    window.addEventListener("load", getDiagnostics, { once: true });
+  }
+
+  getDiagnostics();
+})();
+</script>
