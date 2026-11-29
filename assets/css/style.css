@@ -2710,7 +2710,6 @@ body.indexpage div.contacts p {margin-top: 12px; font-size: 11px; line-height: 1
 body.indexpage div.gallery { width: 388px; height: 272px; float: left; margin-top: 15px; clear: left}
 
 /* @group TinyMCE bugfix */
-div.cont p {display:none;}
 div.cont div p {display:block;}
 div.cont div p.spacer {display:none;}
 /* @end TinyMCE bugfix */
