@@ -47,7 +47,7 @@ robots: noindex, nofollow, noimageindex
 	<h3 class="iconed-black">Sign in <span></span></h3>
 	<hr/>
 	<a class="bttn" href="/" style="margin: auto 58px;"><b>SSO LOGIN</b></a>
-	<p style="color: #fff;"><i>NOTE: For a more secure way of signing in, the legacy login method has beed disabled and removed after November 30th 2026.</i></p>
+	<p style="color: #fff;"><i>NOTE: For a more secure way to sign in, the legacy login method has beed disabled and removed after November 30th 2026.</i></p>
 </div>
 	
 <div class="loginbox loggedin hidden">
@@ -78,14 +78,14 @@ robots: noindex, nofollow, noimageindex
 
 <div class="promoCarousel">
 	<ul class="promos">
-		{% for post in collections.posts %}
+		{% for post in site.posts %}
 		<li class="imagePromo">
 			<a href="{{ post.url }}"><h2>{{ post.title }}</h2></a>
 			<a href="{{ post.url }}"><img src="{{ post.image125x88 }}" alt="" class="promoImage"/></a>
 			<div class="textContent">
 	  		<p>{{ post.description }}</p>
 		  </div>
-      <a href="{{ post.url }}" class="btnMore">Read</a>
+      		<a href="{{ post.url }}" class="btnMore">Read</a>
 		</li>
 		{% endfor %}
 	</ul>
