@@ -1,0 +1,166 @@
+/* survey monkey */
+#surveyMonkeyInfo {position: absolute; display: block; width: 600px !important;  left: 50%; top: 30px; margin: 0px 0px 0px -310px; background: #00a6d6 !important; padding: 10px !important; overflow: visible; border-radius: 15px !important; box-shadow: 0 0 170px #000; z-index: 999999;}
+#surveyMonkeyInfo iframe {width: 600px !important; height: 470px !important; margin:0 !important; padding: 0 !important; border-radius: 5px 5px 5px 5px !important; overflow: auto;}
+#surveyMonkeyInfo #survey-close {position: absolute; right: -45px; top: -5px; display: block; width: 42px; height: 38px; padding: 0; overflow: hidden; background: url(/assets/i/corp/webofice/close-video.png) 0 0; z-index: 1000000; text-indent: 120%; white-space: nowrap; }
+/* / survey monkey */
+
+/* tray-bar-popup */
+
+.tray-bar-popup {
+    position: fixed;
+    right: -360px;
+    bottom: 0;
+    z-index: 1000;
+    width: 340px;
+    background: #fff;
+    border-left: 1px solid #fff;
+    border-top: 1px solid #fff;
+    -webkit-box-shadow:  0px 0px 10px 0px rgba(0, 0, 0, 0.3);
+    box-shadow:  0px 0px 10px 0px rgba(0, 0, 0, 0.3);
+}
+
+.tray-bar-popup .btn-close {
+    position: absolute;
+    right: 16px;
+    top: 11px;
+    z-index: 1;
+    display: block;
+    width: 14px;
+    height: 14px;
+    background: transparent url(/assets/i/btn_tray-bar-popup-close.png) no-repeat 0 0;
+    cursor: pointer;
+}
+
+.tray-bar-popup .question {
+    margin: 0;
+    padding: 10px 46px 11px 14px;
+    width: 280px;/*340*/
+    text-transform: uppercase;
+    font-size: 15px;
+    line-height: 18px;
+    font-family: myFontBold, arial, sans-serif;
+    font-weight: normal;
+    color: #fff;
+    background: #00ace7;
+    border-bottom: 2px solid #0091d2;
+}
+
+.tray-bar-popup .answers li {
+    list-style-type: none;
+    border-bottom: 1px solid #e2e4e5;
+}
+
+.tray-bar-popup .answers a {
+    display: block;
+    padding: 16px 32px 17px 14px;
+    font-size: 13px;
+    font-family: myFontRegular, arial, sans-serif;
+    text-decoration: none;
+    color: #000;
+    background: transparent url(/assets/i/bullet_arrow-right-blue.png) no-repeat 320px center;
+}
+
+.tray-bar-popup .answers a:hover {
+    color: #00ace7;
+    background-color: #f4f4f4;
+}
+
+/* /tray-bar-popup */
+
+#yt-video-overlay {
+    display:none;
+	position:fixed;
+	left:0; top:0; right:0; bottom:0;
+	background:rgba(0,0,0,0.4);
+	z-index: 1001;
+}
+#yt-video-overlay > .vid {
+	position:absolute;
+	left:50%; top:85px;
+	width: 320px; height:410px;
+	margin:0 0 0 -490px;
+	background: url(/assets/i/popup-shadow-x-pattern.jpg) repeat-y 660px 0 #eef0f0; 
+	padding: 0 0 0 660px;
+}
+#yt-video-overlay > .vid > iframe {
+	width:640px; height:390px;
+	position:absolute;
+	left:0; top:0;
+	border:10px #FFF solid; }
+#yt-video-overlay > .vid > .close {
+	display:block;
+	width:42px; height:38px;
+	background:url(/assets/i/close-video.png) 0 0;
+	position:absolute;
+	right: 5px; 
+	top: 5px;
+	z-index:10; 
+	cursor: pointer;
+}
+#yt-video-overlay > .vid > .details-wrapper {
+	padding:20px; 
+	overflow: hidden;
+}
+#yt-video-overlay > .vid > .details-wrapper > h3 {
+    font-size: 22px;
+	padding:0; 
+    margin: 25px 0 10px 0;
+    line-height: 24px;
+}
+#yt-video-overlay > .vid > .details-wrapper > .view {
+    font-size:12px;
+    margin:5px 0;
+    display:block;
+	padding:0; }
+#yt-video-overlay > .vid > .details-wrapper > p {
+    font-size:12px;
+    color:#8c9399;
+    margin: 0 20px 0 0;
+	padding:0; }
+	
+	
+.cont .content .column-smart {width: 788px; margin-left: 12px; background: url(/assets/i/column-smart.jpg) right top no-repeat;}
+.cont .content .column-smart .col {width: 253px !important; height: 605px; margin: 0px 0px 0px 20px; padding: 5px 5px 5px 5px; overflow: hidden; background: #f6f7f7; border: solid 1px #e2e4e5; border-radius: 15px 15px 15px 15px;}
+.cont .content .column-smart .col:first-child {}
+.cont .content .column-smart .col a.img {position: relative; display: block; width: 253px; height: 248px; margin: 0px 0px 30px 0px; overflow: hidden; border-radius: 10px 10px 10px 10px;}
+.cont .content .column-smart .col img {width: 253px; margin: 0 !important; padding: 0 !important; border-radius: 10px 10px 10px 10px;}
+.cont .content .column-smart .col a.btn_details {}
+.cont .content .column-smart .col p {position: relative; margin: 10px 5px 10px 5px;}
+.cont .content .column-smart .col .hr {position: relative; margin: 10px 5px 10px 5px; background: #E3E4E6;}
+.cont .content .column-smart .col ul {position: relative; margin: 20px 5px 10px 5px;}
+.cont .content .column-smart .col ul li {padding: 8px 0px 8px 20px; margin: 0px 0px 0px 0px; border-top: solid 1px #e3e4e6; background-position: 6px 13px; font-family: myfontRegular, arial, sans-serif; font-size: 14px; line-height: 21px;}
+.cont .content .column-smart .col ul li strong {font-family: myfontBold, arial, sans-serif; font-weight: normal;}
+
+#page-rate-box {position: relative; float: none; clear: both; top: 25px; width: 420px; margin: 0px 30px 50px 200px; padding: 1px 0px 10px 0px; overflow: hidden; background: #f3f4f5; border: solid 1px #e4e5e6; /*border-radius: 10px 10px 10px 10px; box-shadow: inset 1px 1px 2px -1px #fff, inset -1px -1px 2px -1px #ddd;*/}
+#page-rate-box h6 {margin: 16px 20px 5px 30px; font-family: 'myfontLight', arial, sans-serif; font-weight: normal; font-size: 22px; line-height: 30px;}
+#page-rate-box fieldset .field .input.cbrb {background: none;}
+#page-rate-box fieldset .field .input.cbrb input {position: absolute; left: 0px; top: 3px; opacity: 0.01; filter: alpha(opacity=1);}
+#page-rate-box fieldset .field .input.cbrb label {padding-left: 23px; color: #8C9399;}
+#page-rate-box fieldset .field .input.cbrb b {position: absolute; display: block; left: 0px; top: 8px; width: 15px; height: 15px; margin: 0px; padding: 0px; overflow: hidden; background: url(/assets/i/buttons/radio-button2.png) 0px 0px no-repeat;}
+#page-rate-box fieldset .field .input.cbrb.checked label {color: #00ace8;}
+#page-rate-box fieldset .field .input.cbrb.checked b {background-position: 0px -18px;}
+#page-rate-box fieldset .field .input.button {left: 32px; width: 64px; height: 30px; margin: 0px; padding: 0px; overflow: hidden; background: none;}
+#page-rate-box fieldset .field .input.button button {position: relative; display: block; width: 64px; height: 30px; margin: 0px; padding: 0px 10px 0px 0px; overflow: hidden; font-family: myfontMedium, arial, sans-serif; font-weight: normal; font-size: 13px; line-height: 30px; text-align: center; color: #fff; background: #00ace8 url(/assets/i/bullet_arrow-right-white-glow.png) 42px 8px no-repeat; border-radius: 6px 6px 6px 6px;}
+#page-rate-box fieldset .field .input.textarea {float: none; clear: both; height: 80px; padding: 0px 0px 0px 0px; background: #fff; border: solid 1px #e4e5e6; border-radius: 0px 0px 0px 0px;}
+#page-rate-box fieldset .field .input.textarea textarea {height: 74px; color: #999;}
+#page-rate-box fieldset .field .desc {float: none; clear: both; margin: 4px 0px 0px 10px; font-size: 11px; color: #8C9399;}
+#page-rate-box fieldset .field label.labelin {position: absolute; padding: 8px 11px 8px 11px; z-index: 9; color: #bbb; width: 263px !important;}
+#page-rate-box fieldset .field label.hide {display: none !important;}
+#page-rate-box fieldset .field label.hidden {display: none !important;}
+
+a.login-widget-open-button{position: relative; display: inline-block; left: 0px; top: 0px; width: auto; height: 32px; margin: 0px 0px 0px 0px; padding: 0px 15px 0px 15px; overflow: hidden; font-family: 'myfontMedium', arial, sans-serif; font-weight: normal; font-size: 13px; line-height: 32px; text-transform: uppercase; text-align: center; color: #fff; border: solid 1px #09c; background: #00ace7; border-radius: 3px 3px 3px 3px; box-shadow: inset -1px -1px 1px 0px #069, inset 0px -30px 15px -15px #07b, inset 1px 1px 1px 0px #0cf; z-index: 2; cursor: pointer;}
+a.login-widget-open-button:hover{color: #fff;}
+div.cont div.toolbar {line-height: 31px !important;}
+.youtube-list-page .inner .toolbar .p-wrap {border-radius: 5px 5px 5px 5px !important;}
+.youtube-list-page .inner .toolbar .p-wrap .prev,
+.youtube-list-page .inner .toolbar .p-wrap .next {box-shadow: inset 0px -12px 10px -10px #369;}
+.youtube-list-page .inner .toolbar .p-wrap .prev {border-radius: 5px 0px 0px 5px;}
+.youtube-list-page .inner .toolbar .p-wrap .next {border-radius: 0px 5px 5px 0px;}
+#tb {position: relative; display: inline-block; width: 310px; margin: -3px 0px 0px 15px; padding: 0px; overflow: hidden;}
+#tb fieldset {margin: 0px; padding: 0px;}
+#tb fieldset .field {margin: 0px 0px 0px 0px; padding: 3px;}
+#tb fieldset .field label {width: auto; margin: 0px 10px 0px 0px; background: none;}
+#tb fieldset .field .select {width: 230px; margin: 0px; overflow: visible; background: #fff; border: solid 1px #c8c8c8; border-radius: 5px 5px 5px 5px !important; box-shadow: 0 0 0 2px #FDFDFD, 0 0 0 3px #E1E3E4, inset 0px -20px 12px -12px #eee;}
+#tb fieldset .field .select b {position: absolute; display: block; right: -1px; top: -1px; width: 32px; height: 30px; background: #00ACE6 url(/assets/i/inputs-sprite.png) 11px -111px no-repeat; border: solid 1px #0091D2; border-left-color: #8B9298; border-radius: 0px 5px 5px 0px; box-shadow: inset 0px -12px 10px -10px #369, inset 1px 1px 0px 0px #4BE6F8;}
+#tb fieldset .field .select input {width: 200px; background: transparent;}
+#tb fieldset .field .select select {width: 100%; height: 100%;}
