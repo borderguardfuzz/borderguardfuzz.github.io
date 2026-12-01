@@ -164,3 +164,5 @@ div.cont div.toolbar {line-height: 31px !important;}
 #tb fieldset .field .select b {position: absolute; display: block; right: -1px; top: -1px; width: 32px; height: 30px; background: #00ACE6 url(/assets/i/inputs-sprite.png) 11px -111px no-repeat; border: solid 1px #0091D2; border-left-color: #8B9298; border-radius: 0px 5px 5px 0px; box-shadow: inset 0px -12px 10px -10px #369, inset 1px 1px 0px 0px #4BE6F8;}
 #tb fieldset .field .select input {width: 200px; background: transparent;}
 #tb fieldset .field .select select {width: 100%; height: 100%;}
+
+p.blurredText { blur: 10px; position: inline-flex;}
