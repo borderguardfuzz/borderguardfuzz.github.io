@@ -165,4 +165,4 @@ div.cont div.toolbar {line-height: 31px !important;}
 #tb fieldset .field .select input {width: 200px; background: transparent;}
 #tb fieldset .field .select select {width: 100%; height: 100%;}
 
-p.blurredText { filter: blur(10px); position: inline;}
+p.blurredText { filter: blur(10px); display: inline; position: relative;}
