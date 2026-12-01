@@ -5,4 +5,4 @@ permalink: /about/
 ---
 
 <p>hello</p>
-<img src="/assets/i/" alt="">
+<img src="/assets/i/ajax_loader.gif" alt="">
