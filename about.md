@@ -21,7 +21,7 @@ That's my story until now.</p>
     // <![CDATA[
         $(function() {
             $("#serbiaStrong img").click(function() {
-                swfobject.embedSWF("assets/swf/player.swf", "serbiaStrong", "454", "268", "9.0.0","assets/swf/expressInstall.swf",
+                swfobject.embedSWF("assets/swf/player.swf", "serbiaStrong", "300", "258", "9.0.0","assets/swf/expressInstall.swf",
                 {video: "/assets/swf/click.swf", thumb: "/assets/i/flash1-300x258.png", title: "serbiaStrong", colors: "0B9CD5,FFFFFF", autoplay: 0},
                 {allowfullscreen: false, wmode: "transparent", bgcolor: "#FFFFFF", menu: false});
             });
