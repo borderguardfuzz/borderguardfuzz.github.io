@@ -4,15 +4,15 @@ title: About
 permalink: /about/
 ---
 
-<p style="display: inline !important">Hi my name is <p class="blurredText">Wdyt notGonnaTellIt</p> a.k.a. BorderGuardFuzz or Michael Wolp. I'm a 20 year old male from Hungary, working as a <p class="blurredText">Can't tell you either (would break a rule in my contract)</p> since 2025.
+<p style="display: inline !important">Hi my name is <p class="blurredText">Wdyt notGonnaTellIt</p> a.k.a. BorderGuardFuzz or Michael Wolp. I'm a 20 year old male from Hungary, working as a <p class="blurredText">Can't tell you either (would break a rule in my contract)</p> since 2025.</p>
 
-I write code in HTML, CSS, JavaScript, PHP and ASP.NET as a hobby. I'm obsessed with older website designs as you can see... I play a lot of GTA, Rayman and Call of Duty.
+<p>I write code in HTML, CSS, JavaScript, PHP and ASP.NET as a hobby. I'm obsessed with older website designs as you can see... I play a lot of GTA, Rayman and Call of Duty.</p>
 
-Fan of David Guetta, Kid Cudi, The Weeknd, George Michael, Michael Jackson etc...
+<p>Fan of David Guetta, Kid Cudi, The Weeknd, George Michael, Michael Jackson etc...</p>
 
-I'm a blue wolf guarding the state border of the Republic of Hungary. I don't pay for commissions since I have a drawing tablet but not the minimum skills to actually draw... 
+<p>I'm a blue wolf guarding the state border of the Republic of Hungary. I don't pay for commissions since I have a drawing tablet but not the minimum skills to actually draw...</p>
 
-That's my story until now.</p>
+<p>That's my story until now.</p>
 <img src="/assets/i/ajax-loader.gif" alt="">
 
 <div id="serbiaStrong"><img style="cursor: pointer;" src="/assets/i/flash1-300x258.png" alt="" width="300" height="258"></div>
