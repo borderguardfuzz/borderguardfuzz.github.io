@@ -1834,3 +1834,109 @@ String.prototype.number_format = function(decimals, dec_point, thousands_sep) {
         s[1] += new Array(prec - s[1].length + 1).join('0');    }
     return s.join(dec);
 }
+
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const ads = [
+        {
+            image: "/assets/adset/IMG_0077.jpg",
+            link: "https://telekom.hu"
+        },
+        {
+            image: "/assets/adset/IMG_0759.JPG",
+            link: "https://fidesz.hu"
+        },
+		{
+            image: "/assets/adset/IMG_0765.PNG",
+            link: "#"
+        },
+		{
+            image: "/assets/adset/IMG_0790.JPG",
+            link: "https://orbanviktor.hu"
+        },
+		{
+            image: "/assets/adset/IMG_0808.JPG",
+            link: "https://accuweather.com"
+        },
+		{
+            image: "/assets/adset/IMG_0845.jpg",
+            link: "https://magyarorszag.hu"
+        },
+		{
+            image: "/assets/adset/IMG_0846.JPG",
+            link: "https://xbox.com"
+        },
+		//{
+        //    image: "/assets/adset/IMG_1614.jpg",
+        //    link: "https://yettel.hu"
+        //},
+		// wide img
+		{
+            image: "/assets/adset/IMG_3312.png",
+            link: "https://fidesz.hu"
+        },
+		{
+            image: "/assets/adset/IMG_3321.webp",
+            link: "https://yettel.bg"
+        },
+		{
+            image: "/assets/adset/IMG_6062.jpg",
+            link: "#"
+        },
+		{
+            image: "/assets/adset/IMG_9103.jpg",
+            link: "#"
+        },
+		{
+            image: "/assets/adset/IMG_9436.jpg",
+            link: "#"
+        },
+		{
+            image: "/assets/adset/IMG_9519.jpg",
+            link: "#"
+        },
+		{
+            image: "/assets/adset/JPEG_image.jpg",
+            link: "https://yettel.hu"
+        }
+    ];
+
+    const loader = "/assets/i/ajax-loader.gif";
+    const containers = document.querySelectorAll(".advertisement");
+
+    const shuffledAds = [...ads].sort(() => Math.random() - 0.5);
+
+    containers.forEach((container, index) => {
+
+        if (index >= shuffledAds.length) return;
+
+        const ad = shuffledAds[index];
+
+        const link = container.querySelector("a");
+        const img = container.querySelector("img");
+
+        if (!link || !img) return;
+
+        link.href = ad.link;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+
+        img.src = loader;
+
+        const newImage = new Image();
+
+        newImage.onload = function () {
+            img.src = ad.image;
+            img.alt = "Advertisement";
+        };
+
+        newImage.onerror = function () {
+            img.src = loader;
+        };
+
+        newImage.src = ad.image;
+
+    });
+
+});

@@ -166,3 +166,24 @@ div.cont div.toolbar {line-height: 31px !important;}
 #tb fieldset .field .select select {width: 100%; height: 100%;}
 
 p.blurredText { filter: blur(5px); display: inline !important; position: relative; margin: 0 0 0 0 !important;}
+
+
+div.advertisement {
+    border: 1px solid #ccc;
+    margin: 10px 0;
+    text-align: center;
+    background: #fff;
+}
+
+div.advertisement img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+div.advertisement p {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin: 8px 0 0;
+}
