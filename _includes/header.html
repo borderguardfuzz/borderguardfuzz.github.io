@@ -3,11 +3,25 @@
 	<strong><a href="/"><span>home</span></a></strong>
   <div class="smallmenu">
 		<ul>
-			<li class="active"><a href="/"><b>Home</b></a></li>
-			<li><a href="about/"><b>About</b></a></li>
-			<li><a href="contact/"><b>Get in touch</b></a></li>
-			<li><a href="newswire/"><b>Newswire</b></a></li>
-			<li class="basket"><a href="/language"><b>Language</b></a></li>
+			
+<li class="{% if page.url == '/' %}active{% endif %}">
+  <a href="/"><b>Home</b></a>
+</li>
+
+<li class="{% if page.url contains '/about' %}active{% endif %}">
+  <a href="/about/"><b>About</b></a>
+</li>
+
+<li class="{% if page.url contains '/contact' %}active{% endif %}">
+  <a href="/contact/"><b>Get in touch</b></a>
+</li>
+
+<li class="{% if page.url contains '/newswire' %}active{% endif %}">
+  <a href="/newswire/"><b>Newswire</b></a>
+</li>
+<li class="basket">
+  <a href="/language"><b>Language</b></a>
+</li>
     </ul>
 	</div>
 	<div class="loggedin-topbox hidden">
