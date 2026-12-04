@@ -193,3 +193,11 @@ div.advertisement p {
     font-size: 12px;
     margin: 0 0 0 0 !important;
 }
+
+div.advertisement-footer {
+    border: 1px solid #ccc;
+    text-align: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
