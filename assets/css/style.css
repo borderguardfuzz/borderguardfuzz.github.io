@@ -2081,9 +2081,10 @@ div.footer div.foot {
 	position: relative;
 	margin: 0px auto;
 	width: 980px;
-	height: 205px;
+	height: 316px;
+	background-color: #fff !important;
 	overflow: visible;
-	background: transparent url(/assets/i/bg_footer.png) no-repeat 0 -10px;
+	background: url(/assets/i/bg_footer.png) no-repeat 0 -10px;
 }
 
 div.footer.footer_links_disabled div.foot {height: 65px; background: transparent url(/assets/i/bg_footer-links-disabled.png) no-repeat 0 0;}
@@ -2191,7 +2192,7 @@ div.footer div.foot div.contentBottom div.rights {
 
 div.footer div.foot div.contentBottom div.share {
 	position: absolute;
-	left: 475px;
+	left: 605px;
 }
 
 div.footer div.foot div.contentBottom div.share ul {

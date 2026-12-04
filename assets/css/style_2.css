@@ -198,6 +198,15 @@ div.advertisement-footer {
     border: 1px solid #ccc;
     text-align: center;
     display: flex;
+    width: 728px;
+    margin: auto;
     align-items: center;
     justify-content: center;
+}
+
+div.advertisement-footer p {
+    text-align: center;
+    color: #888;
+    font-size: 12px;
+    margin: 0 0 0 0 !important;
 }
