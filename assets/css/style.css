@@ -2564,41 +2564,41 @@ div.external-news div.news div.item div.meta a {
 	color: #d6d800;
 }
 
-div.android div.recommended {
+div.recommended {
 	float: left;
 	margin: 10px 30px 0 20px;
 	width: 460px;
 }
 
-div.android div.recommended ul {
+div.recommended ul {
 	margin: 0;
 	padding: 0;
 }
 
-div.android div.recommended ul li {
+div.recommended ul li {
 	margin: 0 0 10px 0;
 	padding: 0 0 20px;
 	background: transparent url(/assets/i/bg_android-recommended.png) no-repeat 0 bottom;
 }
 
-div.android div.recommended ul li div.box-content {
+div.recommended ul li div.box-content {
 	background: transparent url(/assets/i/bg_android-recommended.png) no-repeat 0 top;
 }
 
-div.android div.recommended ul li div.box-content h4 {
+div.recommended ul li div.box-content h4 {
 	margin: 0;
 	padding: 20px;
 	font-size: 16px;
 	color: #fff;
 }
 
-div.android div.recommended ul li div.box-content p {
+div.recommended ul li div.box-content p {
 	margin: 0 20px 20px 20px;
 	font-size: 13px;
 	color: #fff;
 }
 
-div.android div.recommended ul li div.box-content a.more {
+div.recommended ul li div.box-content a.more {
 	margin: 0 20px;
 	padding-right: 15px;
 	color: #fff;
@@ -2607,7 +2607,7 @@ div.android div.recommended ul li div.box-content a.more {
 	background: transparent url(/assets/i/bullet_arrow-right-blue-glow.png) no-repeat right 0;
 }
 
-div.android div.recommended ul li div.box-content a.more:hover {
+div.recommended ul li div.box-content a.more:hover {
 	text-decoration: underline;
 }
 
