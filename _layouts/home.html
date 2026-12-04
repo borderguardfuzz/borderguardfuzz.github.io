@@ -26,11 +26,24 @@ robots: noindex, nofollow, noimageindex
 				</div>
 				<img src="/assets/banner/_index_promo.jpg" style="background-color: #c0c0c0;" alt="" class="promoImage"/>
 			</li>
+			{% for post in mainpromo.posts %}
+			<li data-delay="0" class="light-theme">
+				<div class="description">
+					<img src="/" alt="" class="sprite">
+					<h3 class="title">{{ post.title | strip_html | truncate: 30 }}</h3>
+					<a href="{{ post.url }}" class="bttn"><b>Read</b></a>
+				</div>
+			<img src="{{ post.mainpromoimg }}" alt="" class="promoImage"/>
+		</li>
+		{% endfor %}
 		</ul>
 	</div>
 	<div class="menuItemsContainer">
 		<ul class="menuItems">
 			<li><a href="#">Hello again!</a></li>
+			{% for post in mainpromo.posts %}
+			<li><a href="#">{{ post.title | strip_html | truncate: 30 }}</a></li>
+		{% endfor %}
 		</ul>
 	</div>
 </div>
@@ -94,7 +107,7 @@ robots: noindex, nofollow, noimageindex
 			<a href="{{ post.url }}"><h2>{{ post.title | strip_html | truncate: 30 }}</h2></a>
 			<a href="{{ post.url }}"><img src="{{ post.image125x88 }}" alt="" class="promoImage"/></a>
 			<div class="textContent">
-	  		<p>{{ post.description | strip_html | truncate: 100 }}</p>
+	  		<p>{{ post.content | strip_html | truncate: 100 }}</p>
 		  </div>
       		<a href="{{ post.url }}" class="btnMore">Read</a>
 		</li>
