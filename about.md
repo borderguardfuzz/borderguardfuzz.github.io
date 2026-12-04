@@ -4,7 +4,7 @@ title: About
 permalink: /about/
 ---
 
-<img src="/assets/i/fursuit_sprites/" align="right" width="200px" alt="">
+<img src="/assets/i/fursuit_sprites/sprite_salute.webp" align="right" width="200px" alt="">
 
 <p style="display: inline !important">Hi my name is <p class="blurredText">Wdyt notGonnaTellIt</p> a.k.a. BorderGuardFuzz or Michael Wolp. I'm a 20 year old male from Hungary, working as a <p class="blurredText">Can't tell you either (would break a rule in my contract)</p> since 2025.</p>
 
