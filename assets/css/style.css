@@ -323,7 +323,7 @@ div.cont div.mainPromoRotator div.description img.sprite {position: absolute; to
 /* /mainpromo */
 
 /* indexpromo */
-div.cont div.indexPromo {float: left; width: 340px; height: 180px; margin: 10px 20px 0px 0px;}
+div.cont div.indexPromo {float: left; width: 340px; height: auto; margin: 10px 20px 0px 0px;}
 div.cont div.indexPromo.wide {width: 705px; margin: 10px 20px 15px 15px;}
 /* /indexpromo */
 
