@@ -1,0 +1,884 @@
+---
+layout: page
+title: borderNAV
+permalink: /bordernav
+---
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+<style>
+    
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #111827;
+    color: #e5e7eb;
+    overflow: hidden;
+}
+
+.app {
+    display: flex;
+    height: 100vh;
+}
+
+/* Sidebar */
+
+.sidebar {
+    width: 310px;
+    min-width: 310px;
+    background: #1f2937;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 1px solid #374151;
+}
+
+.brand {
+    margin-bottom: 30px;
+}
+
+.brand h2 {
+    font-size: 23px;
+    color: #ffffff;
+}
+
+.brand span {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.section {
+    margin-bottom: 25px;
+}
+
+.section h3 {
+    font-size: 13px;
+    color: #9ca3af;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+}
+
+/* Upload */
+
+.upload-box {
+    border: 2px dashed #4b5563;
+    border-radius: 10px;
+    padding: 20px 10px;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.upload-box:hover {
+    border-color: #3b82f6;
+    background: #263449;
+}
+
+.upload-box label {
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.upload-icon {
+    font-size: 28px;
+}
+
+.upload-box strong {
+    font-size: 13px;
+}
+
+.upload-box small {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+#binFile {
+    display: none;
+}
+
+.status {
+    margin-top: 10px;
+    font-size: 12px;
+    color: #fbbf24;
+}
+
+/* Inputs */
+
+input[type="text"],
+select {
+    width: 100%;
+    padding: 11px;
+    border-radius: 6px;
+    border: 1px solid #4b5563;
+    background: #111827;
+    color: white;
+    outline: none;
+}
+
+input:focus,
+select:focus {
+    border-color: #3b82f6;
+}
+
+/* Statistics */
+
+.stat-card {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #111827;
+    border-radius: 8px;
+}
+
+.stat-card span {
+    color: #9ca3af;
+    font-size: 13px;
+}
+
+.stat-card strong {
+    color: #60a5fa;
+    font-size: 18px;
+}
+
+/* POI List */
+
+.poi-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.poi-item {
+    padding: 12px;
+    border-radius: 7px;
+    background: #111827;
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.poi-item:hover {
+    border-color: #3b82f6;
+    background: #263449;
+}
+
+.poi-item strong {
+    font-size: 13px;
+    display: block;
+}
+
+.poi-item span {
+    color: #9ca3af;
+    font-size: 11px;
+}
+
+.empty {
+    color: #6b7280;
+    font-size: 12px;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 20px;
+    font-size: 10px;
+    color: #6b7280;
+}
+
+/* Main */
+
+.main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    min-width: 0;
+}
+
+.topbar {
+    height: 75px;
+    background: #1f2937;
+    padding: 12px 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.topbar h1 {
+    font-size: 18px;
+}
+
+.topbar p {
+    color: #9ca3af;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.map-status {
+    font-size: 12px;
+    color: #9ca3af;
+}
+
+.online-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #22c55e;
+    margin-right: 5px;
+}
+
+/* Map */
+
+#map {
+    flex: 1;
+    width: 100%;
+    background: #d1d5db;
+    z-index: 1;
+}
+
+/* Popup */
+
+.poi-popup {
+    position: absolute;
+    z-index: 1000;
+    right: 25px;
+    bottom: 25px;
+    width: 280px;
+    background: #1f2937;
+    border: 1px solid #374151;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px #0005;
+}
+
+.poi-popup h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.poi-popup p {
+    font-size: 12px;
+    color: #9ca3af;
+    margin-top: 8px;
+}
+
+.hidden {
+    display: none;
+}
+
+.close-btn {
+    float: right;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+/* Mobile */
+
+@media (max-width: 700px) {
+    .sidebar {
+        width: 240px;
+        min-width: 240px;
+        padding: 12px;
+    }
+
+    .topbar {
+        padding: 10px;
+    }
+
+    .map-status {
+        display: none;
+    }
+}
+
+</style>
+
+<div class="app">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>POI Explorer</h2>
+            <span>OpenStreetMap</span>
+        </div>
+
+        <div class="section">
+            <h3>Map Data</h3>
+
+            <div class="upload-box">
+                <label for="binFile">
+                    <span class="upload-icon">📁</span>
+                    <strong>Load POI BIN file</strong>
+                    <small>Select your binary POI database</small>
+                </label>
+
+                <input type="file" id="binFile" accept=".json,application/json">
+            </div>
+
+            <div id="fileStatus" class="status">
+                No BIN file loaded
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>Search POIs</h3>
+
+            <input
+                type="text"
+                id="searchInput"
+                placeholder="Search locations..."
+            >
+        </div>
+
+        <div class="section">
+            <h3>Categories</h3>
+
+            <select id="categoryFilter">
+                <option value="all">All categories</option>
+            </select>
+        </div>
+
+        <div class="section">
+            <h3>POI Statistics</h3>
+
+            <div class="stat-card">
+                <span>Total POIs</span>
+                <strong id="poiCount">0</strong>
+            </div>
+        </div>
+
+        <div class="section">
+            <h3>POI List</h3>
+
+            <div id="poiList" class="poi-list">
+                <p class="empty">Load a BIN file to see POIs.</p>
+            </div>
+        </div>
+
+        <div class="sidebar-footer">
+            Map data © OpenStreetMap contributors
+        </div>
+
+    </aside>
+
+    <!-- Main content -->
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Map Viewer</h1>
+                <p>Explore your custom points of interest</p>
+            </div>
+
+            <div class="map-status">
+                <span class="online-dot"></span>
+                Map connected
+            </div>
+        </header>
+
+        <div id="map"></div>
+
+        <div id="poiPopup" class="poi-popup hidden">
+            <button id="closePopup" class="close-btn">×</button>
+
+            <h3 id="popupName"></h3>
+            <p id="popupCategory"></p>
+            <p id="popupCoordinates"></p>
+            <p id="popupDescription"></p>
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+
+const map = L.map("map").setView([46.19, 18.95], 12);
+
+// OpenStreetMap layer
+L.tileLayer(
+    "https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",
+    {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }
+).addTo(map);
+
+// Application data
+
+let pois = [];
+let fileLocked = false;
+let originalJSONName = "";
+
+function parsePOIJSON(text) {
+
+    const data = JSON.parse(text);
+
+    if (!data || data.format !== "POI_MAP") {
+        throw new Error("Invalid POI JSON format.");
+    }
+
+    if (data.version !== 1) {
+        throw new Error("Unsupported JSON version.");
+    }
+
+    if (typeof data.locked !== "boolean") {
+        throw new Error("Invalid lock setting.");
+    }
+
+    if (!Array.isArray(data.pois)) {
+        throw new Error("Invalid POI collection.");
+    }
+
+    if (data.pois.length > 100000) {
+        throw new Error("Too many POIs.");
+    }
+
+    const ids = new Set();
+
+    const parsedPOIs = data.pois.map((poi, index) => {
+
+        if (
+            !poi ||
+            !Number.isSafeInteger(poi.id) ||
+            ids.has(poi.id)
+        ) {
+            throw new Error(`Invalid or duplicate POI ID at record ${index + 1}.`);
+        }
+
+        ids.add(poi.id);
+
+        if (
+            typeof poi.name !== "string" ||
+            typeof poi.category !== "string" ||
+            typeof poi.description !== "string" ||
+            typeof poi.lat !== "number" ||
+            typeof poi.lng !== "number" ||
+            !Number.isFinite(poi.lat) ||
+            !Number.isFinite(poi.lng) ||
+            poi.lat < -90 || poi.lat > 90 ||
+            poi.lng < -180 || poi.lng > 180
+        ) {
+            throw new Error(`Invalid POI record ${index + 1}.`);
+        }
+
+        return {
+            id: poi.id,
+            name: poi.name,
+            category: poi.category,
+            description: poi.description,
+            lat: poi.lat,
+            lng: poi.lng
+        };
+    });
+
+    return {
+        locked: data.locked,
+        pois: parsedPOIs
+    };
+}
+
+
+// DOM elements
+const fileInput = document.getElementById("binFile");
+const fileStatus = document.getElementById("fileStatus");
+const poiCount = document.getElementById("poiCount");
+const poiList = document.getElementById("poiList");
+const searchInput = document.getElementById("searchInput");
+const categoryFilter = document.getElementById("categoryFilter");
+
+const popup = document.getElementById("poiPopup");
+
+// Binary reader
+class BinaryReader {
+    constructor(buffer) {
+        this.view = new DataView(buffer);
+        this.offset = 0;
+        this.decoder = new TextDecoder("utf-8", {
+            fatal: true
+        });
+    }
+
+    requireBytes(length) {
+        if (length > this.view.byteLength - this.offset) {
+            throw new Error("Unexpected end of BIN file.");
+        }
+    }
+
+    readBytes(length) {
+        this.requireBytes(length);
+
+        const bytes = new Uint8Array(
+            this.view.buffer,
+            this.view.byteOffset + this.offset,
+            length
+        );
+
+        this.offset += length;
+
+        return bytes;
+    }
+
+    readString(length) {
+        return this.decoder.decode(this.readBytes(length));
+    }
+
+    readUInt16() {
+        this.requireBytes(2);
+
+        const value = this.view.getUint16(
+            this.offset,
+            true
+        );
+
+        this.offset += 2;
+
+        return value;
+    }
+
+    readUInt32() {
+        this.requireBytes(4);
+
+        const value = this.view.getUint32(
+            this.offset,
+            true
+        );
+
+        this.offset += 4;
+
+        return value;
+    }
+
+    readFloat64() {
+        this.requireBytes(8);
+
+        const value = this.view.getFloat64(
+            this.offset,
+            true
+        );
+
+        this.offset += 8;
+
+        return value;
+    }
+}
+
+// Parse BIN file
+function parsePOIBinary(buffer) {
+
+    const reader = new BinaryReader(buffer);
+
+    // Check magic header
+    const signature = reader.readString(4);
+
+    if (signature !== "POI1") {
+        throw new Error("Invalid POI BIN file format.");
+    }
+
+    const count = reader.readUInt32();
+
+    // Prevent excessive allocations from malformed files
+    if (count > 100000) {
+        throw new Error("Too many POI records.");
+    }
+
+    const result = [];
+
+    for (let i = 0; i < count; i++) {
+
+        const nameLength = reader.readUInt16();
+        const name = reader.readString(nameLength);
+
+        const lat = reader.readFloat64();
+        const lng = reader.readFloat64();
+
+        const categoryLength = reader.readUInt16();
+        const category = reader.readString(categoryLength);
+
+        const descriptionLength = reader.readUInt16();
+        const description = reader.readString(descriptionLength);
+
+        if (
+            !Number.isFinite(lat) ||
+            !Number.isFinite(lng) ||
+            lat < -90 ||
+            lat > 90 ||
+            lng < -180 ||
+            lng > 180
+        ) {
+            throw new Error(`Invalid coordinates in POI ${i + 1}.`);
+        }
+
+        result.push({
+            id: i,
+            name,
+            lat,
+            lng,
+            category,
+            description
+        });
+    }
+
+    if (reader.offset !== reader.view.byteLength) {
+        throw new Error("Unexpected extra data in BIN file.");
+    }
+
+    return result;
+}
+
+// Load BIN file
+
+fileInput.addEventListener("change", async (event) => {
+
+    const file = event.target.files[0];
+
+    if (!file) return;
+
+    fileStatus.textContent = "Loading JSON...";
+
+    try {
+
+        const text = await file.text();
+        const parsed = parsePOIJSON(text);
+
+        // Only replace existing data after validation
+        pois = parsed.pois;
+        fileLocked = parsed.locked;
+        originalJSONName = file.name;
+
+        clearMarkers();
+        cancelEditing();
+
+        createCategoryOptions();
+        renderPOIs();
+
+        poiCount.textContent = pois.length;
+
+        fileStatus.textContent =
+            `Loaded: ${file.name}`;
+
+        fileStatus.style.color = "#22c55e";
+
+        updateEditorAvailability();
+
+        if (pois.length > 0) {
+
+            const bounds = L.latLngBounds(
+                pois.map(poi => [poi.lat, poi.lng])
+            );
+
+            map.fitBounds(bounds, {
+                padding: [40, 40],
+                maxZoom: 15
+            });
+        }
+
+    } catch (error) {
+
+        unloadBIN();
+
+        fileStatus.textContent = error.message;
+        fileStatus.style.color = "#ef4444";
+
+    }
+
+});
+
+// Remove old markers
+function clearMarkers() {
+
+    markers.forEach(marker => {
+        map.removeLayer(marker);
+    });
+
+    markers = [];
+}
+
+// Category dropdown
+function createCategoryOptions() {
+
+    const categories = [
+        ...new Set(pois.map(poi => poi.category))
+    ].sort();
+
+    categoryFilter.innerHTML =
+        '<option value="all">All categories</option>';
+
+    categories.forEach(category => {
+
+        const option = document.createElement("option");
+
+        option.value = category;
+        option.textContent = category;
+
+        categoryFilter.appendChild(option);
+    });
+}
+
+// Render POIs
+function renderPOIs() {
+
+    clearMarkers();
+
+    poiList.innerHTML = "";
+
+    const search = searchInput.value.toLowerCase();
+    const category = categoryFilter.value;
+
+    const filtered = pois.filter(poi => {
+
+        const matchesSearch =
+            poi.name.toLowerCase().includes(search) ||
+            poi.description.toLowerCase().includes(search);
+
+        const matchesCategory =
+            category === "all" ||
+            poi.category === category;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    filtered.forEach(poi => {
+
+        // Map marker
+        const marker = L.marker([
+            poi.lat,
+            poi.lng
+        ]).addTo(map);
+
+        marker.bindTooltip(poi.name);
+
+        marker.on("click", () => {
+            showPOI(poi);
+        });
+
+        markers.push(marker);
+
+        // Sidebar entry
+        const item = document.createElement("div");
+
+        item.className = "poi-item";
+
+        const title = document.createElement("strong");
+        title.textContent = poi.name;
+
+        const subtitle = document.createElement("span");
+        subtitle.textContent = poi.category;
+
+        item.append(title, subtitle);
+
+        item.addEventListener("click", () => {
+
+            map.setView([
+                poi.lat,
+                poi.lng
+            ], 16);
+
+            showPOI(poi);
+
+            marker.openTooltip();
+        });
+
+        poiList.appendChild(item);
+    });
+
+    if (filtered.length === 0) {
+        poiList.innerHTML =
+            '<p class="empty">No matching POIs found.</p>';
+    }
+}
+
+// Show POI information
+function showPOI(poi) {
+
+    document.getElementById("popupName").textContent =
+        poi.name;
+
+    document.getElementById("popupCategory").textContent =
+        "Category: " + poi.category;
+
+    document.getElementById("popupCoordinates").textContent =
+        `Coordinates: ${poi.lat}, ${poi.lng}`;
+
+    document.getElementById("popupDescription").textContent =
+        poi.description;
+
+    popup.classList.remove("hidden");
+}
+
+// Close popup
+document.getElementById("closePopup")
+    .addEventListener("click", () => {
+        popup.classList.add("hidden");
+    });
+
+// Search
+searchInput.addEventListener("input", renderPOIs);
+
+// Category filtering
+categoryFilter.addEventListener("change", renderPOIs);
+
+
+function downloadJSON() {
+
+    if (!fileInput.files.length) {
+        alert("Load a JSON file first.");
+        return;
+    }
+
+    if (fileLocked) {
+        alert("This JSON file is locked.");
+        return;
+    }
+
+    const output = {
+        format: "POI_MAP",
+        version: 1,
+        locked: false,
+        pois: pois.map(poi => ({
+            id: poi.id,
+            name: poi.name,
+            category: poi.category,
+            description: poi.description,
+            lat: poi.lat,
+            lng: poi.lng
+        }))
+    };
+
+    const json = JSON.stringify(output, null, 2);
+
+    const blob = new Blob(
+        [json],
+        { type: "application/json" }
+    );
+
+    const url = URL.createObjectURL(blob);
+
+    const link = document.createElement("a");
+
+    link.href = url;
+    link.download = "poi_data.json";
+
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+document.getElementById("saveBIN")
+    .addEventListener("click", downloadJSON);
+
+
+</script>
