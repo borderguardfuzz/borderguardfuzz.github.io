@@ -1,0 +1,257 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+
+    <meta name="theme-color" content="#182638">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <title>borderNAV</title>
+
+    <link rel="manifest" href="/bordernav/assets/manifest.json">
+    
+
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <link rel="stylesheet" href="/bordernav/assets/css/style.css">
+
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="loadingScreen">
+
+    <div class="loading-content">
+        <img src="/bordernav/assets/logo.svg" class="app-logo" alt="">
+
+        <h1>borderNAV v1.3</h1>
+        <p>Tölts be egy adatbázist.</p>
+
+        
+<div class="file-options">
+
+    <label class="file-label">
+        Adatbázis betöltése (BIN)
+        <input type="file" id="binFile" accept=".bin">
+    </label>
+
+    <label class="file-label secondary">
+        Admin fájl betöltése (JSON)
+        <input type="file" id="jsonFile" accept=".json">
+    </label>
+
+</div>
+
+
+        <div id="fileStatus">
+            Waiting for files...
+        </div>
+
+        <button id="loadButton" disabled>
+            Folytatás
+        </button>
+    </div>
+
+</div>
+
+
+<!-- MAIN APPLICATION -->
+<div id="application" class="hidden">
+
+    <!-- TOP STATUS BAR -->
+    <header class="topbar">
+
+        <div class="brand" style="display: flex; align-items: center; gap: 10px;">
+            <img src="/bordernav/assets/logo.svg" height="40" alt="">
+            <p>borderNAV v1.3</p>
+        </div>
+
+        <div class="indicators">
+
+            <div class="indicator">
+                <i id="gpsStatus" class="fa-solid fa-location-dot status-yellow"></i>
+                <span>GPS</span>
+            </div>
+
+            <div class="indicator">
+                <i id="dataStatus" class="fa-solid fa-signal status-yellow"></i>
+                <span>Adatforgalom</span>
+            </div>
+
+            <div class="indicator">
+                <i id="serverStatus" class="fa-solid fa-server status-yellow"></i>
+                <span>Kiszolgáló</span>
+            </div>
+
+        </div>
+
+    </header>
+    <main id="map"></main>
+    <div id="navigationPanel">
+
+        <div class="navigation-header">
+            <strong>
+                <i class="fa-solid fa-route"></i>
+                Navigáció
+            </strong>
+
+            <button id="closeNavigation" type="button">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div id="routeSummary">
+            Válassz ki egy TP-t.
+        </div>
+
+        <div id="routeInstructions"></div>
+
+        <button id="startNavigation" type="button">
+            <i class="fa-solid fa-location-arrow"></i>
+            Navigálás a kiválasztott TP-hez.
+        </button>
+
+        <button id="clearNavigation" type="button">
+            Útvonal törlése
+        </button>
+
+    </div>
+    <section id="sidebar" class="collapsed">
+        <div id="sidebarHandle">
+            <div class="handle"></div>
+            <span>Menü</span>
+        </div>
+        <div class="sidebar-content">
+            <section class="panel">
+                <h3>
+                    <i class="fa-solid fa-user"></i>Felhasználó
+                </h3>
+                <div class="info-row">
+                    <span>Fájl tulajdonos</span>
+                    <strong id="ownerName">-</strong>
+                </div>
+                <div class="info-row">
+                    <span>Jelvényszám</span>
+                    <strong id="badgeNumber">-</strong>
+                </div>
+                <div class="info-row">
+                    <span>Rendfokozat</span>
+                    <strong id="ownerRank">-</strong>
+                </div>
+                <div class="info-row">
+                    <span>Szolgálati hely</span>
+                    <strong id="servingLocation">-</strong>
+                </div>
+                <button id="editProfile" class="secondary-button">
+                    <i class="fa-solid fa-pen"></i>Adatok szerkesztése
+                </button>
+            </section>
+            <section class="panel">
+                <h3>
+                    <i class="fa-solid fa-magnifying-glass"></i>Tájékozódási pontok
+                </h3>
+                <input type="search" id="poiSearch" placeholder="TP keresés">
+                <div class="filter-row">
+                    <p>Szűrés:</p>
+                    <select id="sectorFilter">
+                        <option value="">Szektor</option>
+                    </select>
+                    <select id="categoryFilter">
+                        <option value="">Elhelyezkedés</option>
+                    </select>
+                </div>
+                <div class="openable">
+                    <p><a class="opener" href="#"><strong>Találatok:</strong></a></p>
+                    <div class="inner">
+                        <div id="poiList"></div>
+                    </div>
+                </div>
+            </section>
+            <section class="panel admin-panel">
+                <h3>
+                    <i class="fa-solid fa-screwdriver-wrench"></i>Admin panel
+                </h3>
+                <button id="addPoi" class="primary-button">
+                    <i class="fa-solid fa-plus"></i>TP hozzáadás
+                </button>
+                <button id="editPoi" class="secondary-button">
+                    <i class="fa-solid fa-pen"></i>Kiv. TP szerkesztése
+                </button>
+                <button id="deletePoi" class="danger-button">
+                    <i class="fa-solid fa-trash"></i>Kiv. TP törlése
+                </button>
+                <button id="saveJson" class="success-button">
+                    <i class="fa-solid fa-floppy-disk"></i>Friss JSON mentése
+                </button>
+                <button id="exportBin" type="button" class="admin-action">
+                    <i class="fa-solid fa-file-export"></i>Mentés BIN formátumként
+                </button>
+            </section>
+            <section class="panel">
+                <h3><i class="fa-solid fa-compass"></i>Lokáció</h3>
+                <button id="requestGps" class="secondary-button">
+                    <i class="fa-solid fa-location-crosshairs"></i>GPS használata
+                </button>
+                <button id="navigatePoi" class="primary-button">
+                    <i class="fa-solid fa-route"></i>Kiv. TP-hez navigálás
+                </button>
+                <div id="locationMessage"></div>
+            </section>
+        </div>
+    </section>
+    <button id="sidebarReopen" type="button" aria-label="Open sidebar">
+        <i class="fa-solid fa-angles-right"></i>
+    </button>
+</div>
+<div id="poiModal" class="modal hidden">
+    <div class="modal-content">
+        <h2 id="modalTitle">TP hozzáadás</h2>
+        <label>TP név</label>
+        <input id="poiName" type="text">
+        <label>Leírás</label>
+        <textarea id="poiDescription"></textarea>
+        <label>Szektor / mélység</label>
+        <input id="poiSector" type="text">
+        <label>Elhelyezkedés (pl.: Csátalja és környéke)</label>
+        <input id="poiCategory" type="text">
+        <label>Szélesség (tiltott)</label>
+        <input id="poiLat" type="number" step="any">
+        <label>Hosszúság (tiltott)</label>
+        <input id="poiLng" type="number" step="any">
+        <div class="modal-buttons">
+            <button id="confirmPoi" class="success-button">Save</button>
+            <button id="cancelPoi" class="danger-button">Cancel</button>
+        </div>
+    </div>
+</div>
+<div id="profileModal" class="modal hidden">
+    <div class="modal-content">
+        <h2>BIN aláírás</h2>
+        <label>Név</label>
+        <input id="profileOwner">
+        <label>Jelvényszám</label>
+        <input id="profileBadge">
+        <label>Rendfokozat</label>
+        <input id="profileRank">
+        <label>Szolgálati hely</label>
+        <input id="profileLocation">
+        <div class="modal-buttons">
+            <button id="confirmProfile" class="success-button">Save</button>
+            <button id="cancelProfile" class="danger-button">Cancel</button>
+        </div>
+    </div>
+</div>
+<script src="/bordernav/assets/js/app.js"></script>
+</body>
+</html>
