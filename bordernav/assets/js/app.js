@@ -1,5 +1,5 @@
 $(document).ready(function () {
-
+    // strict useolasa
     "use strict";
 
     // ==========================================
@@ -56,7 +56,6 @@ $(document).ready(function () {
     // 3. CORE FUNCTIONS
     // ==========================================
 
-    // FUNCTION 1
     // Create an empty administrator database.
 
     function emptyAdminData() {
@@ -72,8 +71,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 2
     // Calculate remaining lockout time.
 
     function getLockoutRemaining() {
@@ -93,8 +90,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 3
     // Update file selection status.
 
     function updateFileStatus() {
@@ -136,8 +131,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 4
     // Reset the current file selection.
 
     function resetFileSelection() {
