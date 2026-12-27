@@ -294,8 +294,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 8
     // Check whether a previous lockout is active.
 
     function checkExistingLockout() {
@@ -322,8 +320,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 9
     // Validate individual POI objects.
 
     function validatePoi(poi) {
@@ -364,8 +360,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 10
     // Validate and normalize a POI database.
 
     function normalizePois(pois, source) {
@@ -413,14 +407,6 @@ $(document).ready(function () {
 
     }
 
-    // CONTINUED IN PART 3
-
-        // ==========================================
-    // PART 3 — DATABASE AND MAP
-    // ==========================================
-
-
-    // FUNCTION 11
     // Decode and validate BIN database.
 
     function decodeBinPois(buffer) {
@@ -464,8 +450,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 12
     // Return POIs from the active database.
 
     function getAllPois() {
@@ -476,8 +460,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 13
     // Safely escape HTML content.
 
     function escapeHTML(value) {
@@ -505,8 +487,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 14
     // Initialize Leaflet map.
 
     function initializeMap() {
@@ -573,8 +553,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 15
     // Render all database markers.
 
     function renderMarkers() {
@@ -710,14 +688,6 @@ $(document).ready(function () {
 
     }
 
-    // CONTINUED IN PART 4
-
-        // ==========================================
-    // PART 4 — POI DISPLAY AND PROFILE
-    // ==========================================
-
-
-    // FUNCTION 16
     // Automatically fit map to all POIs.
 
     function fitAllPois() {
@@ -769,8 +739,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 17
     // Refresh all map and POI interface elements.
 
     function refreshMap() {
@@ -783,8 +751,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 18
     // Update administrator or BIN profile.
 
     function updateProfile() {
@@ -811,8 +777,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 19
     // Populate sector and category filters.
 
     function populateFilters() {
@@ -902,8 +866,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 20
     // Render searchable and filterable POI list.
 
     function renderPois() {
@@ -1085,14 +1047,6 @@ $(document).ready(function () {
 
     }
 
-    // CONTINUED IN PART 5
-    
-        // ==========================================
-    // PART 5 — POI EDITING AND NAVIGATION
-    // ==========================================
-
-
-    // FUNCTION 21
     // Open the POI editor and create temporary marker.
 
     function openPoiEditor(poi) {
@@ -1242,8 +1196,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 22
     // Get currently selected POI.
 
     function getSelectedPoi() {
@@ -1256,8 +1208,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 23
     // Display navigation panel.
 
     function showNavigation() {
@@ -1270,8 +1220,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 24
     // Hide navigation panel.
 
     function hideNavigation() {
@@ -1284,8 +1232,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 25
     // Convert routing maneuvers into readable instructions.
 
     function getManeuverText(maneuver) {
@@ -1344,14 +1290,6 @@ $(document).ready(function () {
 
     }
 
-    // CONTINUED IN PART 6
-
-        // ==========================================
-    // PART 6 — GPS, ROUTING AND CONNECTIVITY
-    // ==========================================
-
-
-    // FUNCTION 26
     // Calculate and display route to selected POI.
 
     async function calculateRoute() {
@@ -1616,8 +1554,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 27
     // Change visual connection status.
 
     function setStatus(selector, status) {
@@ -1654,8 +1590,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 28
     // Request current GPS position.
 
     function requestGPS() {
@@ -1788,8 +1722,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 29
     // Check browser internet connectivity.
 
     function checkData() {
@@ -1806,8 +1738,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 30
     // Check whether the configured server is reachable.
 
     async function checkServer() {
@@ -1867,14 +1797,6 @@ $(document).ready(function () {
 
     }
 
-    // CONTINUED IN PART 7
-
-        // ==========================================
-    // PART 7 — SIDEBAR AND CONNECTIVITY
-    // ==========================================
-
-
-    // FUNCTION 31
     // Start internet and server monitoring.
 
     function startConnectivityChecks() {
@@ -1909,8 +1831,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 32
     // Update sidebar layout for desktop and mobile.
 
     function updateSidebarLayout() {
@@ -1950,8 +1870,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 33
     // Open sidebar.
 
     function openSidebar() {
@@ -1962,8 +1880,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 34
     // Close sidebar.
 
     function closeSidebar() {
@@ -1974,8 +1890,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 35
     // Toggle sidebar visibility.
 
     function toggleSidebar() {
@@ -1992,14 +1906,6 @@ $(document).ready(function () {
 
     }
 
-    // CONTINUED IN PART 8
-
-        // ==========================================
-    // PART 8 — PERMISSIONS AND EXPORTS
-    // ==========================================
-
-
-    // FUNCTION 36
     // Apply administrator or read-only interface.
 
     function applyUserMode() {
@@ -2016,8 +1922,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 37
     // Enforce administrator permissions.
 
     function enforcePermissions() {
@@ -2042,8 +1946,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 38
     // Prepare administrator database for JSON export.
 
     function createExportData() {
@@ -2087,8 +1989,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 39
     // Generate and download a file.
 
     function downloadFile(data, filename, mimeType) {
@@ -2130,8 +2030,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 40
     // Initialize application interface after database loading.
 
     function initializeApplicationInterface() {
@@ -2173,14 +2071,6 @@ $(document).ready(function () {
 
     }
 
-    // CONTINUED IN PART 9
-
-        // ==========================================
-    // PART 9 — FILE HANDLING
-    // ==========================================
-
-
-    // EVENT 1
     // BIN file selection.
 
     $("#binFile").off("change").on("change", function () {
@@ -2252,8 +2142,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 2
     // Trusted JSON file selection.
 
     $("#jsonFile").off("change").on("change", function () {
@@ -2375,8 +2263,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 3
     // Load selected database.
 
     $("#loadButton").off("click").on("click", function () {
@@ -2465,8 +2351,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 4
     // Open profile editor.
 
     $("#editProfile").off("click").on("click", function () {
@@ -2497,8 +2381,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 5
     // Save profile changes.
 
     $("#confirmProfile").off("click").on("click", function () {
@@ -2532,14 +2414,6 @@ $(document).ready(function () {
 
     });
 
-    // CONTINUED IN PART 10
-
-        // ==========================================
-    // PART 10 — PROFILE AND POI FILTERS
-    // ==========================================
-
-
-    // EVENT 6
     // Cancel profile editing.
 
     $("#cancelProfile").off("click").on("click", function () {
@@ -2548,8 +2422,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 7
     // Search POIs.
 
     $("#poiSearch").off("input").on("input", function () {
@@ -2558,8 +2430,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 8
     // Filter POIs by sector.
 
     $("#sectorFilter").off("change").on("change", function () {
@@ -2568,8 +2438,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 9
     // Filter POIs by category.
 
     $("#categoryFilter").off("change").on("change", function () {
@@ -2578,8 +2446,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 10
     // Clear all POI filters.
 
     $("#clearFilters").off("click").on("click", function () {
@@ -2594,14 +2460,6 @@ $(document).ready(function () {
 
     });
 
-    // CONTINUED IN PART 11
-
-        // ==========================================
-    // PART 11 — POI MANAGEMENT
-    // ==========================================
-
-
-    // EVENT 11
     // Focus selected POI on map.
 
     $("#focusPoi").off("click").on("click", function () {
@@ -2622,8 +2480,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 12
     // Start adding a new POI.
 
     $("#addPoi").off("click").on("click", function () {
@@ -2655,8 +2511,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 13
     // Edit selected JSON POI.
 
     $("#editPoi").off("click").on("click", function () {
@@ -2688,8 +2542,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 14
     // Save new or edited POI.
 
     $("#confirmPoi").off("click").on("click", function () {
@@ -2749,7 +2601,7 @@ $(document).ready(function () {
         }
 
 
-        // Validate coordinates.
+        // Koordinata validalas.
 
         if (
 
@@ -2866,8 +2718,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 15
     // Cancel POI editing.
 
     $("#cancelPoi").off("click").on("click", function () {
@@ -2892,14 +2742,6 @@ $(document).ready(function () {
 
     });
 
-    // CONTINUED IN PART 12
-
-        // ==========================================
-    // PART 12 — DELETE, MODALS AND EXPORTS
-    // ==========================================
-
-
-    // EVENT 16
     // Delete selected JSON POI.
 
     $("#deletePoi").off("click").on("click", function () {
@@ -2949,8 +2791,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 17
     // Close modals.
 
     $(".modal-close").off("click").on("click", function () {
@@ -2971,8 +2811,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 18
     // Synchronize coordinate inputs with temporary marker.
 
     $("#poiLat, #poiLng").off("input").on("input", function () {
@@ -3013,8 +2851,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 19
     // Export administrator database as JSON.
 
     $("#saveJson").off("click").on("click", function () {
@@ -3041,8 +2877,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 20
     // Export administrator database as BIN.
 
     $("#exportBin").off("click").on("click", function () {
@@ -3115,14 +2949,6 @@ $(document).ready(function () {
 
     });
 
-    // CONTINUED IN PART 13
-
-        // ==========================================
-    // PART 13 — GPS AND NAVIGATION CONTROLS
-    // ==========================================
-
-
-    // EVENT 21
     // Request GPS location.
 
     $("#requestGps").off("click").on("click", function () {
@@ -3131,8 +2957,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 22
     // Center map on current location.
 
     $("#myLocation").off("click").on("click", function () {
@@ -3141,8 +2965,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 23
     // Show navigation panel.
 
     $("#showNavigation").off("click").on("click", function () {
@@ -3151,8 +2973,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 24
     // Close navigation panel.
 
     $("#closeNavigation").off("click").on("click", function () {
@@ -3161,8 +2981,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 25
     // Start navigation to selected POI.
 
     $("#startNavigation").off("click").on("click", function () {
@@ -3171,21 +2989,13 @@ $(document).ready(function () {
 
     });
 
-    // CONTINUED IN PART 14
-
-        // ==========================================
-    // PART 14 — MAP AND NAVIGATION CONTROLS
-    // ==========================================
-
-
-    // EVENT 26
     // Navigate to selected POI.
 
     $("#navigatePoi").off("click").on("click", function () {
 
         if (!selectedPoiId) {
 
-            alert("Kérem válasszon ki egy TP-t.");
+            alert("Válassz ki egy TP-t.");
 
             return;
 
@@ -3203,8 +3013,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 27
     // Clear current navigation route.
 
     $("#clearNavigation").off("click").on("click", function () {
@@ -3229,8 +3037,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 28
     // Zoom map in.
 
     $("#zoomIn").off("click").on("click", function () {
@@ -3243,8 +3049,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 29
     // Zoom map out.
 
     $("#zoomOut").off("click").on("click", function () {
@@ -3257,8 +3061,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 30
     // Toggle sidebar.
 
     $("#sidebarHandle").off("click").on("click", function () {
@@ -3268,8 +3070,8 @@ $(document).ready(function () {
     });
 
 
-    // EVENT 31
     // Reopen sidebar.
+    // Fix erre a szarra
 
     $("#sidebarReopen").off("click").on("click", function () {
 
@@ -3277,15 +3079,6 @@ $(document).ready(function () {
 
     });
 
-
-    // CONTINUED IN PART 15
-
-        // ==========================================
-    // PART 15 — FINAL INITIALIZATION
-    // ==========================================
-
-
-    // EVENT 32
     // Update sidebar when window is resized.
 
     $(window).off("resize.sidebar").on(
@@ -3297,8 +3090,6 @@ $(document).ready(function () {
         }
     );
 
-
-    // EVENT 33
     // Monitor internet connection.
 
     window.addEventListener("online", function () {
@@ -3314,8 +3105,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 34
     // Clear application data when leaving page.
 
     window.addEventListener("pagehide", function () {
@@ -3324,8 +3113,6 @@ $(document).ready(function () {
 
     });
 
-
-    // EVENT 35
     // Restore application state after browser cache navigation.
 
     window.addEventListener("pageshow", function (event) {
@@ -3378,6 +3165,7 @@ $(document).ready(function () {
     // INITIAL APPLICATION STATUS
     // ==========================================
 
+    // Kurva anyad
     setStatus("#gpsStatus", "red");
 
     setStatus("#dataStatus", "red");
@@ -3406,12 +3194,8 @@ $(document).ready(function () {
     // ==========================================
 
     console.log(
-        "FieldMap application initialized."
+        "borderNAV application initialized."
     );
-
-
-}); // END DOCUMENT READY
-
 // .opener
 			$('.opener').click(function() {
 				this.blur();
