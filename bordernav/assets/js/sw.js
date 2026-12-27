@@ -2,8 +2,8 @@
 const CACHE_NAME = "field-map-v1";
 
 const APP_FILES = [
-    "./bordernav",
-    "./bordernav/index.html",
+    "./",
+    "./index.html",
     "./bordernav/assets/css/style.css",
     "./bordernav/assets/js/app.js",
     "./bordernav/assets/manifest.json"
