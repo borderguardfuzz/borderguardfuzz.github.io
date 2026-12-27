@@ -3128,7 +3128,7 @@ $(document).ready(function () {
 
     if ("serviceWorker" in navigator) {
 
-        navigator.serviceWorker.register("/assets/js/sw.js")
+        navigator.serviceWorker.register("/bordernav/assets/js/sw.js")
 
             .catch(function (error) {
 
