@@ -4,9 +4,9 @@ const CACHE_NAME = "field-map-v1";
 const APP_FILES = [
     "./",
     "./index.html",
-    "./bordernav/assets/css/style.css",
-    "./bordernav/assets/js/app.js",
-    "./bordernav/assets/manifest.json"
+    "./assets/css/style.css",
+    "./assets/js/app.js",
+    "./assets/manifest.json"
 ];
 
 self.addEventListener("install", event => {
