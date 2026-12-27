@@ -156,9 +156,7 @@ $(document).ready(function () {
         updateFileStatus();
 
     }
-
-
-    // FUNCTION 5
+    // nincs mentes
     // Completely clear the loaded database.
 
     function clearLoadedDatabase() {
@@ -189,15 +187,7 @@ $(document).ready(function () {
         updateFileStatus();
 
     }
-
-    // CONTINUED IN PART 2
-
-        // ==========================================
-    // PART 2 — SECURITY AND VALIDATION
-    // ==========================================
-
-
-    // FUNCTION 6
+    // mocskok kizarasa
     // Activate temporary file access lockout.
 
     function activateLockout() {
@@ -221,8 +211,6 @@ $(document).ready(function () {
 
     }
 
-
-    // FUNCTION 7
     // Display and manage the lockout countdown.
 
     function startLockoutCountdown() {
