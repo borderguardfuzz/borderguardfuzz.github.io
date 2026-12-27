@@ -772,6 +772,6 @@ body.sidebar-closed #map {
 .openable .opener .opened {display: none;}
 .openable.open .opener .closed {display: none;}
 .openable.open .opener .opened {display: inline-block;}
-.openable a.opener {display: inline-block; padding-left: 34px; line-height: 28px; text-decoration: none; color: #21282e; background: url('/assets/i/opener.png') 0px -50px no-repeat;}
-.openable.open a.opener {background: url('/assets/i/opener.png') 0px 0px no-repeat;}
+.openable a.opener {display: inline-block; padding-left: 34px; line-height: 28px; text-decoration: none; color: #21282e; background: url('/bordernav/assets/i/opener.png') 0px -50px no-repeat;}
+.openable.open a.opener {background: url('/bordernav/assets/i/opener.png') 0px 0px no-repeat;}
 /* /openable */
