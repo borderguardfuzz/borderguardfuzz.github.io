@@ -3177,6 +3177,9 @@ $(document).ready(function () {
     console.log(
         "borderNAV application initialized."
     );
+    
+    
+    });
 // .opener
 			$('.opener').click(function() {
 				this.blur();
