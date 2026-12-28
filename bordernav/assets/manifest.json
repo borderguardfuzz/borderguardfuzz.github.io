@@ -1,6 +1,6 @@
 
 {
-    "name": "borderNAV",
+    "name": "app.bordernav.native",
     "short_name": "borderNAV",
     "description": "POI mapping application",
     "start_url": "./",
